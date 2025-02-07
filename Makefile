@@ -1,6 +1,7 @@
 NAME		=	minishell
 
 SRCS		=	main.c\
+				libft.c\
 				input.c\
 				command.c
 

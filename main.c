@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/01/27 18:06:55 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/02/07 22:42:40 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,18 +25,6 @@ void	free_split(char **array_string)
 		i++;
 	}
 	free(array_string);
-}
-
-int	ft_strncmp(const char *s1, const char *s2, int n)
-{
-	int	i;
-
-	if (n <= 0)
-		return (0);
-	i = 0;
-	while (i < n - 1 && s1[i] && s2[i] && s1[i] == s2[i])
-		i++;
-	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
 
 int	is_valid_identifier(const char *str)
@@ -62,34 +50,6 @@ int	is_valid_identifier(const char *str)
 		i++;
 	}
 	return (1);
-}
-
-char	*ft_strncpy(char *dst, const char *src, size_t len)
-{
-	size_t	i;
-
-	i = 0;
-	while (src[i] && i < len)
-	{
-		dst[i] = src[i];
-		i++;
-	}
-	while (i < len)
-	{
-		dst[i] = '\0';
-		i++;
-	}
-	return (dst);
-}
-
-int	ft_strlen(const char *input)
-{
-	int	i;
-
-	i = 0;
-	while (input[i])
-		i++;
-	return (i);
 }
 
 int	parse_export(const char *input, char **key, char **value)
@@ -137,15 +97,17 @@ int	unset_command(char **args, char ***env)
 		if (!is_valid_identifier(args[i]))
 		{
 			printf("unset: `%s`: not a valid identifier\n", args[i]);
+			i++;
 			continue ;
 		}
 		j = 0;
 		while ((*env)[j])
 		{
 			var = (*env)[j];
-			if (ft_strncmp(var, args[i], ft_strlen(args[i]))
+			if (ft_strncmp(var, args[i], ft_strlen(args[i])) == 0
 				&& var[ft_strlen(args[i])] == '=')
 			{
+				printf("??");
 				free(var);
 				while ((*env)[j + 1])
 				{
@@ -166,6 +128,7 @@ char	**duplicate_env(char **envp)
 {
 	char	**new_env;
 	int		len;
+	int		i;
 
 	len = 0;
 	while (envp[len])
@@ -173,23 +136,80 @@ char	**duplicate_env(char **envp)
 	new_env = malloc(sizeof(char *) * (len + 1));
 	if (!new_env)
 		return (NULL);
-
-	int i = 0;
-	while(i<len)
+	i = 0;
+	while (i < len)
 	{
-		
-		
+		new_env[i] = ft_strdup(envp[i]);
+		if (!new_env[i])
+		{
+			while (i-- && i > 0)
+				free(new_env[i]);
+			free(new_env);
+			return (NULL);
+		}
 		i++;
 	}
+	new_env[i] = NULL;
+	return (new_env);
+}
+
+char	**realloc_env(char **env, int new_size)
+{
+	char	**new_env;
+	int		i;
+
+	new_env = malloc((sizeof(char *) * (new_size + 1)));
+	if (!new_env)
+		return (NULL);
+	i = 0;
+	while (env[i] && i < new_size)
+	{
+		new_env[i] = env[i];
+		i++;
+	}
+	new_env[i] = NULL;
+	free(env);
 	return (new_env);
 }
 
 int	set_env_var(char ***env, const char *key, const char *value)
 {
-	(void)env;
-	(void)key;
-	(void)value;
+	int		key_len;
+	int		i;
+	char	**new_env;
+
+	key_len = ft_strlen(key);
+	i = 0;
+	while ((*env)[i])
+	{
+		if (ft_strncmp((*env)[i], key, key_len) == 0
+			&& (*env)[i][key_len] == '=')
+		{
+			free((*env)[i]);
+			(*env)[i] = ft_strdup(value);
+			return (1);
+		}
+		i++;
+	}
+	new_env = realloc_env(*env, i + 1);
+	if (!new_env)
+		return (0);
+	new_env[i] = ft_strdup(value);
+	new_env[i + 1] = NULL;
+	*env = new_env;
 	return (1);
+}
+
+void	print_env(char **env)
+{
+	int	i;
+
+	i = 0;
+	while (env[i])
+	{
+		printf("%s\n", env[i]);
+		i++;
+	}
 }
 
 int	main(int argc, char **argv, char **envp)
@@ -223,9 +243,13 @@ int	main(int argc, char **argv, char **envp)
 				}
 				else if (ft_strncmp(args[0], "export", 6) == 0)
 				{
-					if (parse_export(args[1], &key, &value))
+					if (!args[1])
 					{
-						set_env_var(&env, key, value);
+						print_env(env);
+					}
+					else if (parse_export(args[1], &key, &value))
+					{
+						set_env_var(&env, key, args[1]);
 						printf("Key: %s, Value: %s\n", key, value);
 						free(key);
 						free(value);

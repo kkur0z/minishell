@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/01/22 13:43:03 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/02/05 17:16:48 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,12 @@
 # include <stdlib.h>
 # include <sys/wait.h>
 # include <unistd.h>
+
+char	*ft_strncpy(char *dst, const char *src, size_t len);
+char	*ft_strdup(const char *s1);
+void	*ft_memcpy(void *dst, const void *src, size_t n);
+int		ft_strlen(const char *input);
+int		ft_strncmp(const char *s1, const char *s2, int n);
 
 char	**split_input(const char *input);
 void	cd_command(char **args);

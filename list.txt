@@ -1,3 +1,27 @@
+1. split_input("aaa bbb"->"aaa","bbb)
+2. command:pwd,ls,cat... (fork,execvp使い)
+
+fork,execvpについて
+pipexであり
+
+fork、waitpid(一緒に使う)
+
+
+
+
+
+3. command:exit(breakすればいい)
+4. command:cd(chdir,getenv使い)
+
+
+
+
+
+
+
+
+
+
 第一週，
 1. 切割輸入的命令 ("aaa bbb"->"aaa","bbb)
 2. 實作命令pwd,ls,cat... (使用 fork,execvp)

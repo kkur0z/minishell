@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/02/09 15:38:06 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/02/09 18:25:20 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,5 +36,8 @@ void	print_env(char **env);
 int		set_env_var(char ***env, const char *key, const char *value);
 char	**duplicate_env(char **envp);
 int		parse_export(const char *input, char **key, char **value);
+void	free_split(char **array_string);
 
+void	pipe_command(char *input, char **env);
+void	check_command(char *input, char **env);
 #endif

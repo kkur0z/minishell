@@ -4,7 +4,8 @@ SRCS		=	main.c\
 				libft.c\
 				input.c\
 				command.c\
-				env.c
+				env.c\
+				pipe.c
 
 OBJS 		=	$(SRCS:.c=.o)
 

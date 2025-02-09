@@ -1,21 +1,41 @@
 1. split_input("aaa bbb"->"aaa","bbb)
+2/9update　＊libftであり、、、ft_splitです
+
 2. command:pwd,ls,cat... (fork,execvp使い)
 
-fork,execvpについて
+fork(),execvp()について(2/9update　＊PS使えない)
 pipexであり
 
-fork、waitpid(一緒に使う)
+fork()、waitpid()(一緒に使う)
 
+execl() execlp() execle() execv() execvp() execve()
+六兄弟！！
+42で使えますのは　execve　！
 
-
+access(cmd, X_OK) == 0 できるか？確認用
+F_OK → ある？
+R_OK → 読める？
+W_OK → 書ける？
+X_OK → できる？
 
 
 3. command:exit(breakすればいい)
 4. command:cd(chdir,getenv使い)
+5. 環境変数
+    5-1. print command:export
+    5-2. set (change or add) command: export aaa=123
+    5-3. del command: unset aaa
+
+export key=valueって
+keyの最初の文字は必ず 英字 or _
 
 
+進行中：
+6. command: echo hello > file.txt
+7. command: ls | grep txt
 
-
+fork(),waitpid()
+pipe(),close(),dup2()
 
 
 
@@ -23,9 +43,31 @@ fork、waitpid(一緒に使う)
 
 
 第一週，
-1. 切割輸入的命令 ("aaa bbb"->"aaa","bbb)
-2. 實作命令pwd,ls,cat... (使用 fork,execvp)
-3. 實作命令exit(離開)
+> 切割輸入的命令 ("aaa bbb"->"aaa","bbb)
+> 實作命令pwd,ls,cat... (使用 fork,execvp)
+> 實作命令exit(離開)
+
+第二週，
+> 實作命令cd(chdir,getenv)
+> 環境變數：export aaa=123，判斷輸入的aaa是否為"合法變數"
+> 解析成key=aaa,value=123
+
+第三週，
+> 實作unset：刪除環境變數。
+> env：顯示所有環境變數。
+
+-----------
+
+> 輸出重導向：例如 echo hello > file.txt。
+> 輸入重導向：例如 cat < file.txt。
+> 追加重導向：例如 echo world >> file.txt。
+
+> 管道（Pipeline）,支援 | 符號，例如：ls | grep txt。
+> 信號處理,處理 Ctrl+C、Ctrl+D、Ctrl+\，讓 shell 的行為符合預期。
+> 擴展功能,環境變數展開：例如輸入 echo $HOME 顯示對應的環境變數值。
+~ 展開：例如輸入 cd ~ 切換到家目錄。
+> 錯誤處理
+> 確保所有動態記憶體分配（malloc）都有對應的釋放（free）。
 
 ===memo===
 **execvp 是用來執行外部程式的，這些程式通常位於系統的 PATH 環境變數 中指定的目錄裡，例如 /bin 或 /usr/bin。
@@ -41,76 +83,7 @@ exit：退出 shell。
 export：設定環境變數。
 unset：移除環境變數。
 
-第二週，
-4. 實作命令cd(chdir,getenv)
-5. 環境變數：export aaa=123，判斷輸入的aaa是否為"合法變數"
-6. 解析成key=aaa,value=123
-
 ===memo===
 普通訊息: 用 printf。
-錯誤訊息: 用 fprintf(stderr, ...) 或 perror。
-自訂輸出到檔案: 用 fprintf，將輸出導向檔案指標。
+錯誤訊息: 用 perror。
 
-下一個預計：
-實作unset：刪除環境變數。
-
-
-7. env：顯示所有環境變數。
-8. pwd：顯示當前工作目錄。
-
-9. 輸出重導向：例如 echo hello > file.txt。
-10. 輸入重導向：例如 cat < file.txt。
-11. 追加重導向：例如 echo world >> file.txt。
-
-12. 管道（Pipeline）,支援 | 符號，例如：ls | grep txt。
-13. 信號處理,處理 Ctrl+C、Ctrl+D、Ctrl+\，讓 shell 的行為符合預期。
-14. 擴展功能,環境變數展開：例如輸入 echo $HOME 顯示對應的環境變數值。
-~ 展開：例如輸入 cd ~ 切換到家目錄。
-15. 錯誤處理
-16. 確保所有動態記憶體分配（malloc）都有對應的釋放（free）。
-
-
-**execvp 是用來執行外部程式的，這些程式通常位於系統的 PATH 環境變數 中指定的目錄裡，例如 /bin 或 /usr/bin。
-
-常見範例
-系統指令：
-ls
-pwd
-echo
-cat
-程式執行：
-/usr/bin/python3
-/bin/bash
-在 PATH 內的其他可執行檔案。
-條件
-指令或程式必須存在於系統中。
-該檔案必須有可執行權限。
-
-**一些內建指令（built-in commands）或需要 shell 特殊處理的指令不能直接透過 execvp 執行，例如：
-
-內建指令
-這些是由 shell 自己實作的：
-
-cd：改變工作目錄（因為進程改變目錄後，父進程不會受影響）。
-exit：退出 shell。
-export：設定環境變數。
-unset：移除環境變數。
-
-**需要 shell 解釋的特殊語法
-重導向符號：
-ls > output.txt 或 echo hello >> file.txt（需要處理檔案描述符）。
-管道（|）：
-ls | grep txt。
-條件執行符號：
-cmd1 && cmd2 或 cmd1 || cmd2。
-背景執行符號：
-cmd &。
-
-函數	用途	輸出位置	格式化能力	額外功能
-printf	格式化輸出到螢幕（stdout）	stdout	有	無
-fprintf	格式化輸出到指定檔案指標	自定義檔案	有	無
-perror	輸出最近的錯誤訊息	stderr	無	自動從 errno 獲取錯誤訊息
-
-普通訊息: 用 printf。
-錯誤訊息: 用 fprintf(stderr, ...) 或 perror。
-自訂輸出到檔案: 用 fprintf，將輸出導向檔案指標。

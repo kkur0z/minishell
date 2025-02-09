@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/02/05 17:16:48 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/02/09 15:38:06 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,16 @@ char	*ft_strdup(const char *s1);
 void	*ft_memcpy(void *dst, const void *src, size_t n);
 int		ft_strlen(const char *input);
 int		ft_strncmp(const char *s1, const char *s2, int n);
+char	*ft_strchr(const char *s, int c);
 
-char	**split_input(const char *input);
+char	**split_input(const char *input, int c);
 void	cd_command(char **args);
 int		execute_command(char **args);
-int		word_length(const char *input, int pos);
+
+int		unset_command(char **args, char ***env);
+void	print_env(char **env);
+int		set_env_var(char ***env, const char *key, const char *value);
+char	**duplicate_env(char **envp);
+int		parse_export(const char *input, char **key, char **value);
 
 #endif

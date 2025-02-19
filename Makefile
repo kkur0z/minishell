@@ -9,6 +9,12 @@ SRCS		=	main.c\
 
 OBJS 		=	$(SRCS:.c=.o)
 
+
+LIBFT_DIR = libft/
+LIBFT = $(LIBFT_DIR)/libft.a
+LIBFT_INC = -I$(LIBFT_DIR)
+LIBFT_LIB = -L$(LIBFT_DIR) -lft
+
 # Compiler
 CC			=	cc
 CFLAGS = -Wall -Wextra
@@ -16,14 +22,22 @@ CFLAGS = -Wall -Wextra
 # Rules
 all: $(NAME)
 
-$(NAME):	$(OBJS)
-	$(CC) $(CFLAGS) $(OBJS) -lreadline -o $(NAME)
+$(NAME): $(OBJS) $(LIBFT)
+	$(CC) $(CFLAGS) $(OBJS) -lreadline $(LIBFT_LIB) -o $(NAME)
 
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
+
+%.o: %.c
+	$(CC) $(CFLAGS) $(LIBFT_INC) -c $< -o $@
+	
 clean:
 	$(RM) $(OBJS)
+	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	$(RM) $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re:			fclean all
 

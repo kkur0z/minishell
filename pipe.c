@@ -1,56 +1,79 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   pipe.c                                             :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/02/09 18:24:20 by lchuang           #+#    #+#             */
-/*   Updated: 2025/02/09 18:57:09 by lchuang          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "minishell.h"
 
 void	pipe_command(char *input, char **env)
 {
-	char **cmp;
-	int pipefd[2];
-	pid_t pid1;
-	pid_t pid2;
+	char	**cmp;
+	pid_t	*pid;
+	int		**pipefd;
+	int		i;
+	int		len;
+	int		j;
 
 	cmp = split_input(input, '|');
-	printf("HERE cmp1:%s,cmp2:%s", cmp[0], cmp[1]);
-
-	if (pipe(pipefd) == -1)
-	{
-		perror("pipe failed");
+	len = 0;
+	while (cmp[len])
+		len++;
+	pid = malloc(sizeof(pid_t) * len);
+	if (!pid)
 		exit(1);
-	}
-	pid1 = fork();
-	if (pid1 == 0)
+	pipefd = malloc(sizeof(int *) * (len - 1));
+	i = 0;
+	while (i < len - 1)
 	{
-		close(pipefd[0]);
-		dup2(pipefd[1], STDOUT_FILENO);
-		check_command(cmp[0], env);
-		close(pipefd[1]);
-		exit(0);
+		pipefd[i] = malloc(sizeof(int) * 2);
+		if (pipe(pipefd[i]) == -1)
+		{
+			perror("pipe failed");
+			exit(1);
+		}
+		i++;
 	}
-	else if (pid1 < 0)
-		perror("pid1");
-	pid2 = fork();
-	if (pid2 == 0)
+	i = 0;
+	while (i < len)
 	{
-		close(pipefd[1]);
-		dup2(pipefd[0], STDIN_FILENO);
-		check_command(cmp[1], env);
-		close(pipefd[0]);
-		exit(0);
+		pid[i] = fork();
+		if (pid[i] == 0)
+		{
+			if (i > 0)
+				dup2(pipefd[i - 1][0], STDIN_FILENO);
+			if (i < len - 1)
+				dup2(pipefd[i][1], STDOUT_FILENO);
+			j = 0;
+			while (j < len - 1)
+			{
+				close(pipefd[j][0]);
+				close(pipefd[j][1]);
+				j++;
+			}
+			check_command(cmp[i], env);
+			exit(0);
+		}
+		else if (pid[i] < 0)
+		{
+			perror("fork failed");
+			exit(1);
+		}
+		i++;
 	}
-	else if (pid2 < 0)
-		perror("pid2");
-	close(pipefd[0]);
-	close(pipefd[1]);
-	waitpid(pid1, NULL, 0);
-	waitpid(pid2, NULL, 0);
+	i = 0;
+	while (i < len - 1)
+	{
+		close(pipefd[i][0]);
+		close(pipefd[i][1]);
+		i++;
+	}
+	i = 0;
+	while (i < len)
+	{
+		waitpid(pid[i], NULL, 0);
+		i++;
+	}
+	i = 0;
+	while (i < len - 1)
+	{
+		free(pipefd[i]);
+		i++;
+	}
+	free(pipefd);
+	free(pid);
 }

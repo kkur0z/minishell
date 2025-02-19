@@ -25,14 +25,19 @@ all: $(NAME)
 $(NAME): $(OBJS) $(LIBFT)
 	$(CC) $(CFLAGS) $(OBJS) -lreadline $(LIBFT_LIB) -o $(NAME)
 
+$(LIBFT):
+	$(MAKE) -C $(LIBFT_DIR)
+
 %.o: %.c
 	$(CC) $(CFLAGS) $(LIBFT_INC) -c $< -o $@
 	
 clean:
 	$(RM) $(OBJS)
+	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean
 	$(RM) $(NAME)
+	$(MAKE) -C $(LIBFT_DIR) fclean
 
 re:			fclean all
 

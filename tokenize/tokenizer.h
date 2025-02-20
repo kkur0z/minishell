@@ -2,8 +2,16 @@
 #ifndef TOKENIZER_H
 # define TOKENIZER_H
 
-# include "../minishell.h"
+
+# include <readline/history.h>
+# include <readline/readline.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <sys/wait.h>
+# include <unistd.h>
+
 # include <stdbool.h>
+# include <string.h>
 
 typedef	enum	e_TokenKind {
 	TK_WORD,
@@ -18,7 +26,7 @@ typedef struct s_Token {
   struct s_Token  *next; 
 } t_Token;
 
-char	**split_input(const char *input);
+// char	**split_input(const char *input);
 bool	is_blank(char c);
 void	free_input(char **input);
 

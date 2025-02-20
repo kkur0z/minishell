@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/19 22:58:28 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/02/20 21:50:03 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,13 +63,13 @@ bool	is_blank(char c)
 	return (c && strchr(" \t\n", c));
 }
 
-bool	is_metacharater(char c)
+bool	is_metacharacter(char c)
 {
 	return (c && (is_blank(c) || strchr("|&;()<>.", c)));
 }
 
 bool	is_word(const char *str) {
-	return (*str && !is_metacharater(*str));
+	return (*str && !is_metacharacter(*str));
 }
 
 void free_input(char **input)
@@ -87,39 +87,95 @@ void free_input(char **input)
     free(input);
 }
 
+t_Token	*operator(char **rest, char *line)
+{
+	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")"};
+	size_t	i;
+	size_t	op_len;
+	char	*op;
+
+	i = 0;
+	while (i < sizeof(operators) / sizeof(*operators))
+	{
+		op_len = strlen(operators[i]);
+		if (strncmp(line, operators[i], op_len))
+		{
+			op = strdup(operators[i]);
+			if (!op)
+				printf("strdup error\n");
+			*rest = line + op_len;
+			return (new_token(op, TK_OPERATOR));		
+		}
+		i++;
+	}
+	printf("Unexpected Operator\n");
+	return (NULL);
+}
+
+t_Token	*word(char **rest, char *line)
+{
+	const char	*start;
+	char		*word;
+	char		quote;
+
+	start = line;
+	while (*line && !is_metacharacter(*line))
+	{
+		if (*line == '\'' || *line == '"')
+		{
+			quote = *line;
+			printf("quote: %c\n", quote);
+			start++;
+			line++;
+			while (*line && *line != quote)
+				line++;
+			// ToDo: error when quote is not closed
+			if (!*line)
+			{
+				printf("error: quote not closed...\n");
+				break ;
+			} //
+			if (*line == quote)
+				break ;
+		}
+		else
+			line++;
+	}
+	word = strndup(start, line - start);
+	if (word == NULL)
+		printf("strndup error\n");
+	*rest = line;
+	return (new_token(word, TK_WORD));
+}
+
 t_Token *tokenizer(char *line)
 {
 	t_Token head;
 	t_Token *token;
-	char **input;
-	size_t i;
 
-	input = ft_split(line);
-	if (!input)
-		return NULL;
 	head.next = NULL;
 	token = &head;
-	i = 0;
+	// i = 0;
 
-	while (input[i])
+	while (*line)
     {
-        if (is_operator(input[i])) {
-            token = token->next = new_token(input[i], TK_OPERATOR);
+		while (*line && is_blank(*line))
+			line++;
+        if (is_operator(line)) {
+            token = token->next = operator(&line, line);
 			printf("operator\n");
 		}
-        else if (is_word(input[i]))
-            token = token->next = new_token(input[i], TK_WORD);
-		else
+        else if (is_word(line))
 		{
-			// printf("Unexpected Token\n");
-			free_input(input);
-			free_tokens(head.next);
-			// break ;
+            token = token->next = word(&line, line);
+			// printf("word\n");
 		}
-		i++;
+		else
+			free_tokens(head.next);
+		line++;
 	}
 	token->next = new_token(NULL, TK_EOF);
-	free_input(input);
+	// free_input(input);
 	return (head.next);
 }
 

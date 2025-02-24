@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/20 21:50:03 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/02/21 09:24:50 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -132,7 +132,7 @@ t_Token	*word(char **rest, char *line)
 			// ToDo: error when quote is not closed
 			if (!*line)
 			{
-				printf("error: quote not closed...\n");
+				token_error("Unclosed quote\n", rest, line);
 				break ;
 			} //
 			if (*line == quote)
@@ -146,6 +146,15 @@ t_Token	*word(char **rest, char *line)
 		printf("strndup error\n");
 	*rest = line;
 	return (new_token(word, TK_WORD));
+}
+
+void	token_error(const char *msg, char **rest, char *line)
+{
+	printf("Error while tokenizing: %s\n", msg);
+	while (*line)
+		line++;
+	*rest = line;
+	return ;
 }
 
 t_Token *tokenizer(char *line)
@@ -171,7 +180,10 @@ t_Token *tokenizer(char *line)
 			// printf("word\n");
 		}
 		else
+		{
+			token_error("Unexpected Token", &line, line);
 			free_tokens(head.next);
+		}
 		line++;
 	}
 	token->next = new_token(NULL, TK_EOF);

@@ -6,15 +6,13 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/21 09:24:50 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/02/26 18:07:05 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tokenizer.h"
 
-void free_tokens(t_Token *token);
-
-t_Token *new_token(char *word, t_TokenKind kind)
+static t_Token *new_token(char *word, t_TokenKind kind)
 {
 	t_Token *token;
 
@@ -41,9 +39,9 @@ t_Token *new_token(char *word, t_TokenKind kind)
 	return (token);
 }
 
-bool	is_operator(const char *str)
+static bool	is_operator(const char *str)
 {
-	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")"};
+	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")", "<", ">", ">>"};;
 	size_t	i;
 	size_t	op_len;
 
@@ -65,10 +63,10 @@ bool	is_blank(char c)
 
 bool	is_metacharacter(char c)
 {
-	return (c && (is_blank(c) || strchr("|&;()<>.", c)));
+	return (c && (is_blank(c) || strchr("|&;().", c)));
 }
 
-bool	is_word(const char *str) {
+static bool	is_word(const char *str) {
 	return (*str && !is_metacharacter(*str));
 }
 
@@ -87,9 +85,9 @@ void free_input(char **input)
     free(input);
 }
 
-t_Token	*operator(char **rest, char *line)
+static t_Token	*operator(char **rest, char *line)
 {
-	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")"};
+	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")", "<", ">", ">>"};
 	size_t	i;
 	size_t	op_len;
 	char	*op;
@@ -98,7 +96,7 @@ t_Token	*operator(char **rest, char *line)
 	while (i < sizeof(operators) / sizeof(*operators))
 	{
 		op_len = strlen(operators[i]);
-		if (strncmp(line, operators[i], op_len))
+		if (strncmp(line, operators[i], op_len) == 0)
 		{
 			op = strdup(operators[i]);
 			if (!op)
@@ -112,49 +110,41 @@ t_Token	*operator(char **rest, char *line)
 	return (NULL);
 }
 
-t_Token	*word(char **rest, char *line)
+static t_Token	*word(char **rest, char *line)
 {
 	const char	*start;
 	char		*word;
-	char		quote;
+	// char		quote;
 
 	start = line;
 	while (*line && !is_metacharacter(*line))
 	{
-		if (*line == '\'' || *line == '"')
-		{
-			quote = *line;
-			printf("quote: %c\n", quote);
-			start++;
-			line++;
-			while (*line && *line != quote)
-				line++;
-			// ToDo: error when quote is not closed
-			if (!*line)
-			{
-				token_error("Unclosed quote\n", rest, line);
-				break ;
-			} //
-			if (*line == quote)
-				break ;
-		}
-		else
-			line++;
+		// if (*line == '\'' || *line == '"')
+		// {
+		// 	quote = *line;
+		// 	// printf("quote: %c\n", quote);
+		// 	start++;
+		// 	line++;
+		// 	while (*line && *line != quote)
+		// 		line++;
+		// 	// ToDo: error when quote is not closed
+		// 	if (!*line)
+		// 	{
+		// 		printf("error: quote not closed...\n");
+		// 		break ;
+		// 	} //
+		// 	if (*line == quote)
+		// 		break ;
+		// }
+		// else
+		// 	line++;
+		line++;
 	}
 	word = strndup(start, line - start);
 	if (word == NULL)
 		printf("strndup error\n");
 	*rest = line;
 	return (new_token(word, TK_WORD));
-}
-
-void	token_error(const char *msg, char **rest, char *line)
-{
-	printf("Error while tokenizing: %s\n", msg);
-	while (*line)
-		line++;
-	*rest = line;
-	return ;
 }
 
 t_Token *tokenizer(char *line)
@@ -172,7 +162,7 @@ t_Token *tokenizer(char *line)
 			line++;
         if (is_operator(line)) {
             token = token->next = operator(&line, line);
-			printf("operator\n");
+			// printf("operator\n");
 		}
         else if (is_word(line))
 		{
@@ -180,10 +170,7 @@ t_Token *tokenizer(char *line)
 			// printf("word\n");
 		}
 		else
-		{
-			token_error("Unexpected Token", &line, line);
 			free_tokens(head.next);
-		}
 		line++;
 	}
 	token->next = new_token(NULL, TK_EOF);
@@ -226,6 +213,9 @@ void	show_tokens(t_Token *token) {
 		i++;
 		token = token->next;
 	}
+	printf("Token (%d)\n", i);
+	printf("TokenKind: ");
+	display_enum(token);
 }
 
 void free_tokens(t_Token *token)

@@ -30,5 +30,9 @@ typedef struct s_Token {
 bool	is_blank(char c);
 void	free_input(char **input);
 void	token_error(const char *msg, char **rest, char *line);
+t_Token	*tokenizer(char *line);
+void	free_tokens(t_Token *token);
+
+void	show_tokens(t_Token *token);
 
 #endif

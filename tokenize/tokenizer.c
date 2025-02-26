@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/20 21:50:03 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/02/26 22:21:35 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,9 +98,9 @@ t_Token	*operator(char **rest, char *line)
 	while (i < sizeof(operators) / sizeof(*operators))
 	{
 		op_len = strlen(operators[i]);
-		if (strncmp(line, operators[i], op_len))
+		if (strncmp(line, operators[i], op_len)==0)
 		{
-			op = strdup(operators[i]);
+			op = strndup(operators[i], op_len);
 			if (!op)
 				printf("strdup error\n");
 			*rest = line + op_len;
@@ -171,8 +171,10 @@ t_Token *tokenizer(char *line)
 			// printf("word\n");
 		}
 		else
+		{
 			free_tokens(head.next);
-		line++;
+			return NULL;
+		}
 	}
 	token->next = new_token(NULL, TK_EOF);
 	// free_input(input);
@@ -229,7 +231,7 @@ void free_tokens(t_Token *token)
     }
 }
 
-int main(int argc, char *argv[]) {
+/*int main(int argc, char *argv[]) {
 	char	*line;
 	t_Token	*token;
 
@@ -247,4 +249,4 @@ int main(int argc, char *argv[]) {
 		free(line);
 	}
 	return (0);
-}
+}*/

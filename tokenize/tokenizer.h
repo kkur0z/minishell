@@ -29,5 +29,6 @@ typedef struct s_Token {
 // char	**split_input(const char *input);
 bool	is_blank(char c);
 void	free_input(char **input);
+t_Token *tokenizer(char *line);
 
 #endif

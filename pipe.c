@@ -1,5 +1,35 @@
-#include "minishell.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   pipe.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/26 21:39:14 by lchuang           #+#    #+#             */
+/*   Updated: 2025/02/26 23:22:40 by lchuang          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
+#include "minishell.h"
+#include "tokenize/tokenizer.h"
+
+void	parse_command(char *input, char **env)
+{
+	t_Token	*current;
+	char *command;
+	
+	current = tokenizer(input);
+	while (current->kind != TK_EOF)
+	{
+		if (current->kind == TK_WORD)
+		{
+			//append_to_command(command, current->value);
+		}
+		printf("here: %s ,", current->word);
+		printf("type: %u \n", current->kind);
+		current = current->next;
+	}
+}
 void	pipe_command(char *input, char **env)
 {
 	char	**cmp;

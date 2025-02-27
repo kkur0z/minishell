@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/26 18:07:05 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/02/26 18:21:25 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -231,22 +231,22 @@ void free_tokens(t_Token *token)
     }
 }
 
-int main(int argc, char *argv[]) {
-	char	*line;
-	t_Token	*token;
+// int main(int argc, char *argv[]) {
+// 	char	*line;
+// 	t_Token	*token;
 
-	(void)argv;
-	(void)argc;
-	while (1) {
-		line = readline("minishell> ");
-		if (!line)
-		{
-			printf("exit\n");
-			break ;
-		}
-		token = tokenizer(line);
-		show_tokens(token);
-		free(line);
-	}
-	return (0);
-}
+// 	(void)argv;
+// 	(void)argc;
+// 	while (1) {
+// 		line = readline("minishell> ");
+// 		if (!line)
+// 		{
+// 			printf("exit\n");
+// 			break ;
+// 		}
+// 		token = tokenizer(line);
+// 		show_tokens(token);
+// 		free(line);
+// 	}
+// 	return (0);
+// }

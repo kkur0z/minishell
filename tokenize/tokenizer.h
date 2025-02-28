@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   tokenizer.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
+/*   Updated: 2025/02/28 13:36:50 by lchuang          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef TOKENIZER_H
 # define TOKENIZER_H
@@ -29,6 +40,10 @@ typedef struct s_Token {
 // char	**split_input(const char *input);
 bool	is_blank(char c);
 void	free_input(char **input);
-t_Token *tokenizer(char *line);
+void	token_error(const char *msg, char **rest, char *line);
+t_Token	*tokenizer(char *line);
+void	free_tokens(t_Token *token);
+
+void	show_tokens(t_Token *token);
 
 #endif

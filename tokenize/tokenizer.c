@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/26 18:21:25 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/02 12:17:10 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,8 @@ static t_Token *new_token(char *word, t_TokenKind kind)
 
 static bool	is_operator(const char *str)
 {
-	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")", "<", ">", ">>"};;
+	// static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")", "<", ">", ">>"};
+	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")"};
 	size_t	i;
 	size_t	op_len;
 
@@ -63,7 +64,8 @@ bool	is_blank(char c)
 
 bool	is_metacharacter(char c)
 {
-	return (c && (is_blank(c) || strchr("|&;().", c)));
+	// period '.' was removed for now
+	return (c && (is_blank(c) || strchr("|&;()", c)));
 }
 
 static bool	is_word(const char *str) {
@@ -87,7 +89,8 @@ void free_input(char **input)
 
 static t_Token	*operator(char **rest, char *line)
 {
-	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")", "<", ">", ">>"};
+	// static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")", "<", ">", ">>"};
+	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")"};
 	size_t	i;
 	size_t	op_len;
 	char	*op;

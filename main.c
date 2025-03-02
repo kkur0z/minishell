@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/02/09 18:24:33 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/02 18:43:07 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@ void	check_command(char *input, char **env)
 	args = split_input(input, ' ');
 	if (args && args[0])
 	{
-		if (ft_strchr(input, '|') != 0)
-			pipe_command(input, env);
+		if (ft_strchr(input, '|') != 0 || ft_strchr(input, '&') != 0)
+			parse_command(input, env);
 		else if (ft_strncmp(args[0], "unset", 5) == 0)
 			unset_command(args, &env);
 		else if (ft_strncmp(args[0], "export", 6) == 0)

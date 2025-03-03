@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/02 12:17:10 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/03 17:10:57 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,7 @@ static t_Token *new_token(char *word, t_TokenKind kind)
 		token->word = NULL;
 	token->kind = kind;
 	token->next = NULL;
+	// printf("token->word: %s\n", token->word);
 	return (token);
 }
 
@@ -57,6 +58,23 @@ static bool	is_operator(const char *str)
 	return (false);
 }
 
+static bool	is_redirection(const char *str)
+{
+	static char	*const redirections[] = {">>", "2>", "<", ">"};
+	size_t	i;
+	size_t	op_len;
+	
+	i = 0;
+	while (i < sizeof(redirections) / sizeof(*redirections))
+	{
+		op_len = strlen(redirections[i]);
+		if (strncmp(str, redirections[i], op_len) == 0)
+			return (true);
+		i++;
+	}
+	return (false);
+}
+
 bool	is_blank(char c)
 {
 	return (c && strchr(" \t\n", c));
@@ -65,7 +83,7 @@ bool	is_blank(char c)
 bool	is_metacharacter(char c)
 {
 	// period '.' was removed for now
-	return (c && (is_blank(c) || strchr("|&;()", c)));
+	return (c && (is_blank(c) || strchr("|&;()<>", c)));
 }
 
 static bool	is_word(const char *str) {
@@ -113,6 +131,31 @@ static t_Token	*operator(char **rest, char *line)
 	return (NULL);
 }
 
+static t_Token	*redirection(char **rest, char *line)
+{
+	static char	*const redirections[] = {">>", "2>", "<", ">"};
+	size_t	i;
+	size_t	op_len;
+	char	*op;
+
+	i = 0;
+	while (i < sizeof(redirections) / sizeof(*redirections))
+	{
+		op_len = strlen(redirections[i]);
+		if (strncmp(line, redirections[i], op_len) == 0)
+		{
+			op = strdup(redirections[i]);
+			if (!op)
+				printf("strdup error\n");
+			*rest = line + op_len;
+			return (new_token(op, TK_REDIRECTION));		
+		}
+		i++;
+	}
+	printf("Unexpected Operator\n");
+	return (NULL);
+}
+
 static t_Token	*word(char **rest, char *line)
 {
 	const char	*start;
@@ -144,6 +187,8 @@ static t_Token	*word(char **rest, char *line)
 		line++;
 	}
 	word = strndup(start, line - start);
+	// printf("start: %s, size: %zu\n", start, (size_t)(line - start));
+	// printf("word: %s\n", word);
 	if (word == NULL)
 		printf("strndup error\n");
 	*rest = line;
@@ -167,14 +212,19 @@ t_Token *tokenizer(char *line)
             token = token->next = operator(&line, line);
 			// printf("operator\n");
 		}
+		else if (is_redirection(line)) {
+			token = token->next = redirection(&line, line);
+		}
         else if (is_word(line))
 		{
             token = token->next = word(&line, line);
 			// printf("word\n");
 		}
+		else if (head.next)
+			line++;
 		else
 			free_tokens(head.next);
-		line++;
+		// line++;
 	}
 	token->next = new_token(NULL, TK_EOF);
 	// free_input(input);
@@ -186,8 +236,12 @@ void	display_enum(t_Token *token) {
 		case TK_WORD: {
 			printf("TK_WORD\n");
 			break ;
-		} case TK_OPERATOR: {
+		}
+		case TK_OPERATOR: {
 			printf("TK_OPERATOR\n");
+			break ;
+		} case TK_REDIRECTION: {
+			printf("TK_REDIRECTION\n");
 			break ;
 		} case TK_RESERVED: {
 			printf("TK_RESERVED\n");

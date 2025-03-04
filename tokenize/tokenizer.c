@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/03 17:10:57 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/04 18:24:25 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -156,15 +156,38 @@ static t_Token	*redirection(char **rest, char *line)
 	return (NULL);
 }
 
+int	quote_removal(char **start, char **line)
+{
+	char	quote;
+
+	if (**start == '\'' || **start == '"')
+	{
+		quote = **start;
+		(*start)++;
+		*line = *start;
+		while (**line && **line != quote)
+			(*line)++;
+		if (**line == quote)
+			return (1);
+		else
+		{
+			printf("quote not closed...\n");
+			return (-1);
+		}
+	}
+	return (0);
+}
+
 static t_Token	*word(char **rest, char *line)
 {
-	const char	*start;
+	char		*start;
 	char		*word;
-	// char		quote;
+	int			quote_removed;
 
 	start = line;
 	while (*line && !is_metacharacter(*line))
 	{
+		// line = quote_removal((char *)start, line);
 		// if (*line == '\'' || *line == '"')
 		// {
 		// 	quote = *line;
@@ -186,9 +209,10 @@ static t_Token	*word(char **rest, char *line)
 		// 	line++;
 		line++;
 	}
+	quote_removed = quote_removal(&start, &line);
 	word = strndup(start, line - start);
-	// printf("start: %s, size: %zu\n", start, (size_t)(line - start));
-	// printf("word: %s\n", word);
+	if (quote_removed != 0)
+		line++;
 	if (word == NULL)
 		printf("strndup error\n");
 	*rest = line;

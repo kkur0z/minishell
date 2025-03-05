@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/28 13:36:50 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/05 14:06:43 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@
 typedef	enum	e_TokenKind {
 	TK_WORD,
 	TK_OPERATOR,
+	TK_REDIRECTION,
   	TK_RESERVED,
 	TK_EOF
 }	t_TokenKind;

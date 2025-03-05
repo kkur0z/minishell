@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/04 18:24:25 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/05 14:06:18 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,7 +119,7 @@ static t_Token	*operator(char **rest, char *line)
 		op_len = strlen(operators[i]);
 		if (strncmp(line, operators[i], op_len) == 0)
 		{
-			op = strdup(operators[i]);
+			op = strndup(operators[i], op_len);
 			if (!op)
 				printf("strdup error\n");
 			*rest = line + op_len;
@@ -247,8 +247,10 @@ t_Token *tokenizer(char *line)
 		else if (head.next)
 			line++;
 		else
+		{
 			free_tokens(head.next);
-		// line++;
+			return (NULL);
+		}
 	}
 	token->next = new_token(NULL, TK_EOF);
 	// free_input(input);

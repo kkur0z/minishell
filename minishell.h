@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/02/19 22:58:37 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/02 18:39:48 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-// # include "libft.h"
+# include "libft.h"
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <stdio.h>
@@ -34,6 +34,7 @@ char	**duplicate_env(char **envp);
 int		parse_export(const char *input, char **key, char **value);
 void	free_split(char **array_string);
 
-void	pipe_command(char *input, char **env);
+int	pipe_command(char *input, char **env);
 void	check_command(char *input, char **env);
+void	parse_command(char *input, char **env);
 #endif

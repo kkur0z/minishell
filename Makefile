@@ -5,7 +5,9 @@ SRCS		=	main.c\
 				input.c\
 				command.c\
 				env.c\
-				pipe.c
+				pipe.c\
+				tokenize/ft_split.c\
+				tokenize/tokenizer.c\
 
 OBJS 		=	$(SRCS:.c=.o)
 

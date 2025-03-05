@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/25 16:02:11 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/02 21:04:25 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@
 typedef	enum	e_TokenKind {
 	TK_WORD,
 	TK_OPERATOR,
+	TK_REDIRECTION,
   	TK_RESERVED,
 	TK_EOF
 }	t_TokenKind;

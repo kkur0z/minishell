@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:17 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/27 09:23:07 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/03 18:38:41 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,23 @@ typedef enum e_NodeType {
 	NODE_SEQUENCE
 }	t_NodeType;
 
+typedef enum e_RedirType {
+	REDIR_IN,
+	REDIR_OUT,
+	REDIR_APP,
+	REDIR_ERR,
+	REDIR_NULL
+}	t_RedirType;
+
+typedef struct s_redirects {
+	t_RedirType	redirect_type;
+	char		*filename;
+}	t_redirects;
+
 typedef struct s_ASTNode {
 	t_NodeType	type;
 	char		**args;
-	char		*filename;
-	int			redirect_type;
+	t_redirects	*redirects;
 	struct		s_ASTNode *left;
 	struct		s_ASTNode *right;
 }	t_ASTNode;

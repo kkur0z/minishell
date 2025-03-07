@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/06 21:49:52 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/07 15:49:32 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	free_split(char **array_string)
 	free(array_string);
 }
 
-void	check_command(char *input, char ***env)
+int	check_command(char *input, char ***env)
 {
 	char	*key;
 	char	*value;
@@ -36,8 +36,13 @@ void	check_command(char *input, char ***env)
 	args = split_input(input, ' ');
 	if (args && args[0])
 	{
+		if (ft_strncmp(input, "exit", 4) == 0)
+		{
+			free_split(args);
+			return (1);
+		}
 		if (ft_strchr(input, '|') != 0 || ft_strchr(input, '&') != 0)
-			parse_command(input, *env);
+			parse_command_old(input, *env);
 		else if (ft_strncmp(args[0], "unset", 5) == 0)
 			unset_command(args, env);
 		else if (ft_strncmp(args[0], "export", 6) == 0)
@@ -60,12 +65,15 @@ void	check_command(char *input, char ***env)
 			execute_command(args);
 	}
 	free_split(args);
+	return (0);
 }
 
 int	main(int argc, char **argv, char **envp)
 {
-	char	*input;
-	char	**env;
+	char		*input;
+	char		**env;
+	t_Token		*tokens;
+	t_ASTNode	*ast;
 
 	(void)argv;
 	(void)argc;
@@ -81,12 +89,26 @@ int	main(int argc, char **argv, char **envp)
 		if (*input)
 		{
 			add_history(input);
-			if (ft_strncmp(input, "exit", 4) == 0)
-				break ;
-			else
-				check_command(input, &env);
+			tokens = tokenizer(input);
+			if (!tokens)
+			{
+				printf("Error: Tokenization failed\n");
+				free(input);
+				continue ;
+			}
+			ast = parse_pipeline(&tokens);
+			if (!ast)
+			{
+				printf("Error: Parsing failed\n");
+				free_tokens(tokens);
+				free(input);
+				continue ;
+			}
+			// else
+			// 	check_command(input, &env);
 		}
 		printf("\nyou entered:%s\n", input);
+		free_tokens(tokens);
 		free(input);
 	}
 	return (0);

@@ -6,12 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 21:39:14 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/02 19:46:54 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/07 15:48:18 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "tokenize/tokenizer.h"
 
 char	*append_to_command(char *command, const char *value)
 {
@@ -42,13 +41,14 @@ char	*append_to_command(char *command, const char *value)
 	return (new_command);
 }
 
-void	parse_command(char *input, char **env)
+void	parse_command_old(char *input, char **env)
 {
 	t_Token	*current;
 	char	*command;
 	int		exec_current;
+	int		last_status;
 
-	int last_status = 0;
+	last_status = 0;
 	exec_current = 1;
 	command = NULL;
 	(void)env;
@@ -120,7 +120,7 @@ int	pipe_command(char *input, char **env)
 				close(pipefd[j][1]);
 				j++;
 			}
-			check_command(cmp[i], env);
+			check_command(cmp[i], &env);
 			exit(0);
 		}
 		else if (pid[i] < 0)

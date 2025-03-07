@@ -8,6 +8,8 @@ SRCS		=	main.c\
 				pipe.c\
 				tokenize/ft_split.c\
 				tokenize/tokenizer.c\
+				parse/parser.c\
+				parse/parser_utils.c
 
 OBJS 		=	$(SRCS:.c=.o)
 

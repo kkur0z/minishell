@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/06 21:45:54 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/07 15:48:39 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,8 @@
 # define MINISHELL_H
 
 # include "libft.h"
+# include "parse/parser.h"
+# include "tokenize/tokenizer.h"
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <stdio.h>
@@ -35,6 +37,6 @@ int		parse_export(const char *input, char **key, char **value);
 void	free_split(char **array_string);
 
 int		pipe_command(char *input, char **env);
-void	check_command(char *input, char ***env);
-void	parse_command(char *input, char **env);
+int		check_command(char *input, char ***env);
+void	parse_command_old(char *input, char **env);
 #endif

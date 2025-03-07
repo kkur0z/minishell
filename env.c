@@ -6,11 +6,25 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/02/09 15:12:42 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/06 21:52:20 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+void	print_env(char **env)
+{
+	int	i;
+
+	if (!env)
+		return ;
+	i = 0;
+	while (env[i])
+	{
+		printf("%s\n", env[i]);
+		i++;
+	}
+}
 
 int	is_valid_identifier(const char *str)
 {
@@ -76,10 +90,16 @@ char	**realloc_env(char **env, int new_size)
 	i = 0;
 	while (env[i] && i < new_size)
 	{
-		new_env[i] = env[i];
+		new_env[i] = ft_strdup(env[i]);
 		i++;
 	}
 	new_env[i] = NULL;
+	i = 0;
+	while (env[i])
+	{
+		free(env[i]);
+		i++;
+	}
 	free(env);
 	return (new_env);
 }
@@ -139,18 +159,6 @@ int	set_env_var(char ***env, const char *key, const char *value)
 	new_env[i + 1] = NULL;
 	*env = new_env;
 	return (1);
-}
-
-void	print_env(char **env)
-{
-	int	i;
-
-	i = 0;
-	while (env[i])
-	{
-		printf("%s\n", env[i]);
-		i++;
-	}
 }
 
 int	unset_command(char **args, char ***env)

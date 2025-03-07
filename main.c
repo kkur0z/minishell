@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/02 18:43:07 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/06 21:49:52 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	free_split(char **array_string)
 	free(array_string);
 }
 
-void	check_command(char *input, char **env)
+void	check_command(char *input, char ***env)
 {
 	char	*key;
 	char	*value;
@@ -37,16 +37,16 @@ void	check_command(char *input, char **env)
 	if (args && args[0])
 	{
 		if (ft_strchr(input, '|') != 0 || ft_strchr(input, '&') != 0)
-			parse_command(input, env);
+			parse_command(input, *env);
 		else if (ft_strncmp(args[0], "unset", 5) == 0)
-			unset_command(args, &env);
+			unset_command(args, env);
 		else if (ft_strncmp(args[0], "export", 6) == 0)
 		{
 			if (!args[1])
-				print_env(env);
+				print_env(*env);
 			else if (parse_export(args[1], &key, &value))
 			{
-				set_env_var(&env, key, args[1]);
+				set_env_var(env, key, args[1]);
 				printf("Key: %s, Value: %s\n", key, value);
 				free(key);
 				free(value);
@@ -84,7 +84,7 @@ int	main(int argc, char **argv, char **envp)
 			if (ft_strncmp(input, "exit", 4) == 0)
 				break ;
 			else
-				check_command(input, env);
+				check_command(input, &env);
 		}
 		printf("\nyou entered:%s\n", input);
 		free(input);

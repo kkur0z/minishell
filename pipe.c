@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 21:39:14 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/07 15:48:18 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/07 16:46:49 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -120,7 +120,7 @@ int	pipe_command(char *input, char **env)
 				close(pipefd[j][1]);
 				j++;
 			}
-			check_command(cmp[i], &env);
+			// check_command(cmp[i], &env);
 			exit(0);
 		}
 		else if (pid[i] < 0)

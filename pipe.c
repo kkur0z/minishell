@@ -6,91 +6,23 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 21:39:14 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/07 16:46:49 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/11 13:04:08 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	*append_to_command(char *command, const char *value)
+int	execute_pipe(t_ASTNode *ast, char **env)
 {
-	char	*new_command;
-	size_t	new_len;
+	pid_t		*pid;
+	int			**pipefd;
+	int			i;
+	int			len;
+	int			j;
+	t_ASTNode	*current;
 
-	new_len = 0;
-	if (command)
-		new_len += ft_strlen(command);
-	new_len += ft_strlen(value);
-	if (command && value[0] != '|')
-		new_len++;
-	new_command = malloc(sizeof(char) * (new_len + 1));
-	if (!new_command)
-	{
-		perror("malloc failed");
-		exit(1);
-	}
-	new_command[0] = '\0';
-	if (command)
-	{
-		ft_strlcpy(new_command, command, new_len + 1);
-		if (command && value[0] != '|')
-			ft_strlcat(new_command, " ", new_len + 1);
-		free(command);
-	}
-	ft_strlcat(new_command, value, new_len + 1);
-	return (new_command);
-}
-
-void	parse_command_old(char *input, char **env)
-{
-	t_Token	*current;
-	char	*command;
-	int		exec_current;
-	int		last_status;
-
-	last_status = 0;
-	exec_current = 1;
-	command = NULL;
-	(void)env;
-	current = tokenizer(input);
-	while (current->kind != TK_EOF)
-	{
-		if (current->kind == TK_WORD)
-		{
-			command = append_to_command(command, current->word);
-		}
-		else if (ft_strncmp(current->word, "&&", 2) == 0
-			|| ft_strncmp(current->word, "||", 2) == 0)
-		{
-			if (exec_current)
-				last_status = pipe_command(command, env);
-			if (ft_strncmp(current->word, "&&", 2) == 0 && last_status == 0)
-				exec_current = 1;
-			if (ft_strncmp(current->word, "||", 2) == 0 && last_status != 0)
-				exec_current = 1;
-			free(command);
-			command = NULL;
-		}
-		current = current->next;
-	}
-	if (exec_current && command)
-		last_status = pipe_command(command, env);
-	free(command);
-	command = NULL;
-}
-int	pipe_command(char *input, char **env)
-{
-	char	**cmp;
-	pid_t	*pid;
-	int		**pipefd;
-	int		i;
-	int		len;
-	int		j;
-
-	cmp = split_input(input, '|');
-	len = 0;
-	while (cmp[len])
-		len++;
+	current = ast;
+	len = 2;
 	pid = malloc(sizeof(pid_t) * len);
 	if (!pid)
 		return (1);
@@ -103,6 +35,7 @@ int	pipe_command(char *input, char **env)
 			return (1);
 		i++;
 	}
+	current = ast;
 	i = 0;
 	while (i < len)
 	{
@@ -120,7 +53,10 @@ int	pipe_command(char *input, char **env)
 				close(pipefd[j][1]);
 				j++;
 			}
-			// check_command(cmp[i], &env);
+			if (i == 0)
+				execute_ast(current->left, &env);
+			else
+				execute_ast(current->right, &env);
 			exit(0);
 		}
 		else if (pid[i] < 0)

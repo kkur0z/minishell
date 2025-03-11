@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/07 19:00:03 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/11 13:05:16 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,26 +26,6 @@ void	free_split(char **array_string)
 	}
 	free(array_string);
 }
-
-// int	check_command(char *input, char ***env)
-// {
-// 	char		*key;
-// 	char		*value;
-// 	char		**args;
-// 	char		*input;
-// 	char		**env;
-// 	t_Token		*tokens;
-// 	t_ASTNode	*ast;
-
-// 	args = split_input(input, ' ');
-// 	if (args && args[0])
-// 	{
-// 		if (ft_strchr(input, '|') != 0 || ft_strchr(input, '&') != 0)
-// 			parse_command_old(input, *env);
-// 	}
-// 	free_split(args);
-// 	return (0);
-// }
 
 int	node_command(char **args, char ***env)
 {
@@ -76,28 +56,27 @@ int	node_command(char **args, char ***env)
 	return (0);
 }
 
-int	execute_ast(t_ASTNode ast, char ***env)
+int	execute_ast(t_ASTNode *ast, char ***env)
 {
-	(void)env;
-	if (ast.type == NODE_COMMAND)
+	if (ast->type == NODE_COMMAND)
 	{
-		printf("NODE_COMMAND");
-		return (node_command(ast.args, env));
+		//printf("NODE_COMMAND");
+		return (node_command(ast->args, env));
 	}
-	else if (ast.type == NODE_PIPE)
+	else if (ast->type == NODE_PIPE)
 	{
-		printf("NODE_PIPE");
-		// execute_pipe(ast, env);
+		//printf("NODE_PIPE");
+		execute_pipe(ast, *env);
 	}
-	else if (ast.type == NODE_SEQUENCE)
+	else if (ast->type == NODE_SEQUENCE)
 	{
-		printf("NODE_SEQUENCE");
-		execute_ast(*ast.left, env);
-		execute_ast(*ast.right, env);
+		//printf("NODE_SEQUENCE");
+		execute_ast(ast->left, env);
+		execute_ast(ast->right, env);
 	}
 	else
 	{
-		printf("Unknown AST node type\n");
+		//printf("Unknown AST node type\n");
 		return (1);
 	}
 	return (0);
@@ -139,7 +118,7 @@ int	main(int argc, char **argv, char **envp)
 				free(input);
 				continue ;
 			}
-			if (execute_ast(*ast, &env) == 1)
+			if (execute_ast(ast, &env) == 1)
 				break ;
 		}
 		printf("\nyou entered:%s\n", input);

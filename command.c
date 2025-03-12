@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/02/09 17:40:08 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/12 16:42:02 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ void	cd_command(char **args)
 		if (!dir)
 		{
 			perror("minishell: cd: HOME not set");
+			last_exit_status = 1;
 			return ;
 		}
 	}
@@ -32,7 +33,10 @@ void	cd_command(char **args)
 	if (chdir(dir) != 0)
 	{
 		perror("minishell:cd");
+		last_exit_status = 1;
 	}
+	else
+		last_exit_status = 0;
 }
 
 char	*join_path(const char *dir, const char *cmd)
@@ -129,6 +133,14 @@ int	execute_command(char **args)
 	else
 	{
 		waitpid(pid, &status, 0);
+		if (WIFEXITED(status))
+		{
+			last_exit_status = WEXITSTATUS(status);
+		}
+		else if (WIFSIGNALED(status))
+		{
+			last_exit_status = 128 + WTERMSIG(status);
+		}
 	}
 	return (0);
 }

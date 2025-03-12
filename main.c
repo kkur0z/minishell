@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/11 13:05:16 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/12 16:54:20 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,30 +27,44 @@ void	free_split(char **array_string)
 	free(array_string);
 }
 
+void	echo_command(char **args)
+{
+	int	i;
+	int	no_newline;
+
+	i = 1;
+	no_newline = 0;
+	if (args[i] != NULL && ft_strncmp(args[i], "-n", 2) == 0)
+	{
+		no_newline = 1;
+		i++;
+	}
+	while (args[i] != NULL)
+	{
+		if (ft_strncmp(args[i], "$?", 2) == 0)
+			printf("%d\n", last_exit_status);
+		else
+			printf("%s", expand_variable(args[i]));
+		if (args[i + 1] != NULL)
+			printf(" ");
+		i++;
+	}
+	if (!no_newline)
+		printf("\n");
+}
+
 int	node_command(char **args, char ***env)
 {
-	char	*key;
-	char	*value;
-
 	if (ft_strncmp(args[0], "exit", 5) == 0)
 		return (1);
 	else if (ft_strncmp(args[0], "unset", 5) == 0)
 		unset_command(args, env);
 	else if (ft_strncmp(args[0], "export", 6) == 0)
-	{
-		if (!args[1])
-			print_env(*env);
-		else if (parse_export(args[1], &key, &value))
-		{
-			set_env_var(env, key, args[1]);
-			free(key);
-			free(value);
-		}
-		else
-			printf("Invalid export format\n");
-	}
+		export_command(args, env);
 	else if (ft_strncmp(args[0], "cd", 2) == 0)
 		cd_command(args);
+	else if (ft_strncmp(args[0], "echo", 4) == 0)
+		echo_command(args);
 	else
 		execute_command(args);
 	return (0);
@@ -81,6 +95,8 @@ int	execute_ast(t_ASTNode *ast, char ***env)
 	}
 	return (0);
 }
+
+int		last_exit_status = 0;
 
 int	main(int argc, char **argv, char **envp)
 {

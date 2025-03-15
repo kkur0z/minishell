@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/05 14:06:43 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/15 16:10:23 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,5 +46,5 @@ t_Token	*tokenizer(char *line);
 void	free_tokens(t_Token *token);
 
 void	show_tokens(t_Token *token);
-
+char	**free_strs(char **strs, size_t i);
 #endif

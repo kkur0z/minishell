@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/11 13:03:51 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/12 16:38:36 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,12 +23,15 @@
 # include <sys/wait.h>
 # include <unistd.h>
 
+extern int last_exit_status;
+
 char	*ft_strncpy(char *dst, const char *src, size_t len);
 
 char	**split_input(const char *input, int c);
 void	cd_command(char **args);
 int		execute_command(char **args);
 
+int 	export_command(char **args, char ***env);
 int		unset_command(char **args, char ***env);
 void	print_env(char **env);
 int		set_env_var(char ***env, const char *key, const char *value);
@@ -39,4 +42,5 @@ void	free_split(char **array_string);
 int		check_command(char *input, char ***env);
 int		execute_pipe(t_ASTNode *ast, char **env);
 int		execute_ast(t_ASTNode *ast, char ***env);
+char	*expand_variable(char *input);
 #endif

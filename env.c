@@ -6,11 +6,30 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/06 21:52:20 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/12 16:40:30 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+char	*expand_variable(char *input)
+{
+	char	*expanded;
+	char	*env_var;
+
+	expanded = NULL;
+	if (input[0] == '$')
+	{
+		env_var = getenv(input + 1);
+		if (env_var)
+			expanded = ft_strdup(env_var);
+		else
+			expanded = ft_strdup("");
+	}
+	else
+		expanded = ft_strdup(input);
+	return (expanded);
+}
 
 void	print_env(char **env)
 {
@@ -158,6 +177,7 @@ int	set_env_var(char ***env, const char *key, const char *value)
 	new_env[i] = ft_strdup(value);
 	new_env[i + 1] = NULL;
 	*env = new_env;
+	last_exit_status = 0;
 	return (1);
 }
 
@@ -170,6 +190,7 @@ int	unset_command(char **args, char ***env)
 	if (!args[1])
 	{
 		printf("unset: not enough arguments\n");
+		last_exit_status = 1;
 		return (0);
 	}
 	i = 1;
@@ -178,6 +199,7 @@ int	unset_command(char **args, char ***env)
 		if (!is_valid_identifier(args[i]))
 		{
 			printf("unset: `%s`: not a valid identifier\n", args[i]);
+			last_exit_status = 1;
 			i++;
 			continue ;
 		}
@@ -200,6 +222,33 @@ int	unset_command(char **args, char ***env)
 			j++;
 		}
 		i++;
+	}
+	last_exit_status = 0;
+	return (1);
+}
+
+int	export_command(char **args, char ***env)
+{
+	char	*key;
+	char	*value;
+
+	if (!args[1])
+	{
+		print_env(*env);
+		last_exit_status = 0;
+	}
+	else if (parse_export(args[1], &key, &value))
+	{
+		set_env_var(env, key, args[1]);
+		free(key);
+		free(value);
+		last_exit_status = 0;
+	}
+	else
+	{
+		last_exit_status = 1;
+		printf("Invalid export format\n");
+		return (0);
 	}
 	return (1);
 }

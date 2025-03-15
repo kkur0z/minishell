@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/19 22:47:37 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/19 22:59:28 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/15 16:09:34 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ static char	*ft_word(char *s)
 	return (word);
 }
 
-static char	**free_strs(char **strs, size_t i)
+char	**free_strs(char **strs, size_t i)
 {
 	while (i-- > 0)
 		free(strs[i]);

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/03 18:52:54 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/19 17:31:03 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -276,61 +276,4 @@ void print_ast(t_ASTNode *node, int depth) {
 		print_ast(node->left, depth + 1);
 	if (node->right)
 		print_ast(node->right, depth + 1);
-}
-
-int main(void)
-{
-	char *line;
-	t_Token *tokens;
-	t_ASTNode *ast;
-
-	while (1)
-	{
-		line = readline("minishell> ");
-		if (!line) {  // Handle Ctrl+D (EOF)
-			printf("\nexit\n");
-			break;
-		}
-		
-		if (*line)  // Add non-empty input to history
-			add_history(line);
-
-		// Tokenize the input
-		tokens = tokenizer(line);
-		if (!tokens) {
-			printf("Error: Tokenization failed\n");
-			free(line);
-			continue;
-		}
-
-		// printf("token->word: %s\n", tokens->word);
-
-		// Show tokens
-		show_tokens(tokens);
-		printf("\n\n\n");
-
-		// Parse tokens into AST
-		ast = parse_pipeline(&tokens);
-		if (!ast) {
-			printf("Error: Parsing failed\n");
-			free_tokens(tokens);
-			free(line);
-			continue;
-		}
-
-		// Print the AST for debugging
-		printf("=== Syntax Tree ===\n");
-		print_ast(ast, 0);
-		// print_node(ast);
-		printf("===================\n");
-
-		// // Execute the AST
-		// execute_ast(ast);
-
-		// Free memory
-		free_tokens(tokens);
-		free(line);
-	}
-	
-	return 0;
 }

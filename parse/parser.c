@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/19 19:35:09 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/19 19:39:23 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -127,7 +127,9 @@ t_ASTNode *parse_command(t_Token **token) {
 
 t_ASTNode	*parse_pipeline(t_Token **token)
 {
-	t_ASTNode	*left = parse_command(token);
+	t_ASTNode	*left;
+	
+	left = parse_command(token);
 	if (!left)
 		return NULL;
 
@@ -153,10 +155,13 @@ t_ASTNode	*parse_pipeline(t_Token **token)
 }
 
 t_ASTNode *parse_list(t_Token **token) {
-    t_ASTNode *left = parse_pipeline(token);  // Parse first pipeline
+    t_ASTNode	*left;
+	t_Token		*tmp;
+	
+	tmp = *token;
+	left = parse_pipeline(token);
     if (!left)
         return NULL;
-
     while (*token && (*token)->kind == TK_OPERATOR) {
 		t_NodeType type;
 		if (strcmp((*token)->word, ";") == 0)
@@ -180,7 +185,7 @@ t_ASTNode *parse_list(t_Token **token) {
 		seq_node->right = right;
 		left = seq_node;  // Continue building
     }
-
+	*token = tmp;
     return left;
 }
 
@@ -253,8 +258,8 @@ void print_ast(t_ASTNode *node, int depth) {
 			for (int i = 0; node->args && node->args[i]; i++)
 				printf("%s ", node->args[i]);
 			printf("\n");
-			if (node->redirects)
-				display_redirects(node->redirects);
+			// if (node->redirects)
+			// 	display_redirects(node->redirects);
 			break;
 		case NODE_PIPE:
 			printf("NODE_PIPE\n");

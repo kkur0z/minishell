@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/19 19:39:23 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/19 23:28:33 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -176,6 +176,7 @@ t_ASTNode *parse_list(t_Token **token) {
 		t_ASTNode *right = parse_pipeline(token);
 		if (!right) {
 			fprintf(stderr, "Syntax error: expected command after operator\n");
+			*token = tmp;
 			return left;
 		}
         
@@ -247,7 +248,7 @@ void print_indent(int depth) {
 // Function to print the AST
 void print_ast(t_ASTNode *node, int depth) {
 	if (!node)
-		return;
+		return ;
 
 	print_indent(depth);
 

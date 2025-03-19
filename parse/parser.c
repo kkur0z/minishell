@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/19 17:31:03 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/19 19:35:09 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,8 @@ t_redirects	*parse_redirects(t_Token **token)
 			printf("bash: syntax error near redirection symbol\n");
 			return (NULL);
 		}
+		if (redirects[i].filename)
+			free(redirects[i].filename);
 		redirects[i].filename = strdup((*token)->word);
 		(*token) = (*token)->next;
  	}

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/05 14:06:18 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/19 18:23:01 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ static t_Token *new_token(char *word, t_TokenKind kind)
 	if (word)
 	{
 		token->word = strdup(word);
+		free(word);
 		if (!token->word)
 		{
 			free(token);

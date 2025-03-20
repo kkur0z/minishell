@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:17 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/03 18:38:41 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/19 17:32:42 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,5 +49,6 @@ t_ASTNode	*parse_redirection(t_Token **token);
 t_ASTNode	*parse_list(t_Token **token);
 
 size_t		count_tokens(t_Token *token);
+void		free_AST(t_ASTNode **node);
 
 #endif

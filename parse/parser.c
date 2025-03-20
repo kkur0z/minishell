@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/07 15:30:35 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/19 23:28:33 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,8 @@ t_redirects	*parse_redirects(t_Token **token)
 			printf("bash: syntax error near redirection symbol\n");
 			return (NULL);
 		}
+		if (redirects[i].filename)
+			free(redirects[i].filename);
 		redirects[i].filename = strdup((*token)->word);
 		(*token) = (*token)->next;
  	}
@@ -125,7 +127,9 @@ t_ASTNode *parse_command(t_Token **token) {
 
 t_ASTNode	*parse_pipeline(t_Token **token)
 {
-	t_ASTNode	*left = parse_command(token);
+	t_ASTNode	*left;
+	
+	left = parse_command(token);
 	if (!left)
 		return NULL;
 
@@ -151,10 +155,13 @@ t_ASTNode	*parse_pipeline(t_Token **token)
 }
 
 t_ASTNode *parse_list(t_Token **token) {
-    t_ASTNode *left = parse_pipeline(token);  // Parse first pipeline
+    t_ASTNode	*left;
+	t_Token		*tmp;
+	
+	tmp = *token;
+	left = parse_pipeline(token);
     if (!left)
         return NULL;
-
     while (*token && (*token)->kind == TK_OPERATOR) {
 		t_NodeType type;
 		if (strcmp((*token)->word, ";") == 0)
@@ -169,6 +176,7 @@ t_ASTNode *parse_list(t_Token **token) {
 		t_ASTNode *right = parse_pipeline(token);
 		if (!right) {
 			fprintf(stderr, "Syntax error: expected command after operator\n");
+			*token = tmp;
 			return left;
 		}
         
@@ -178,7 +186,7 @@ t_ASTNode *parse_list(t_Token **token) {
 		seq_node->right = right;
 		left = seq_node;  // Continue building
     }
-
+	*token = tmp;
     return left;
 }
 
@@ -240,7 +248,7 @@ void print_indent(int depth) {
 // Function to print the AST
 void print_ast(t_ASTNode *node, int depth) {
 	if (!node)
-		return;
+		return ;
 
 	print_indent(depth);
 
@@ -251,8 +259,8 @@ void print_ast(t_ASTNode *node, int depth) {
 			for (int i = 0; node->args && node->args[i]; i++)
 				printf("%s ", node->args[i]);
 			printf("\n");
-			if (node->redirects)
-				display_redirects(node->redirects);
+			// if (node->redirects)
+			// 	display_redirects(node->redirects);
 			break;
 		case NODE_PIPE:
 			printf("NODE_PIPE\n");
@@ -276,4 +284,5 @@ void print_ast(t_ASTNode *node, int depth) {
 		print_ast(node->left, depth + 1);
 	if (node->right)
 		print_ast(node->right, depth + 1);
+
 }

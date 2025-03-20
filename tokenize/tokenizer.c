@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/05 14:06:18 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/19 23:29:27 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ static t_Token *new_token(char *word, t_TokenKind kind)
 	if (word)
 	{
 		token->word = strdup(word);
+		free(word);
 		if (!token->word)
 		{
 			free(token);
@@ -258,6 +259,8 @@ t_Token *tokenizer(char *line)
 }
 
 void	display_enum(t_Token *token) {
+	if (!token)
+		return ;
 	switch (token->kind) {
 		case TK_WORD: {
 			printf("TK_WORD\n");
@@ -282,7 +285,7 @@ void	display_enum(t_Token *token) {
 void	show_tokens(t_Token *token) {
 	int i = 0;
 	
-	if (token == NULL) {
+	if (!!token) {
 		printf("No token\n");
 		return ;
 	}

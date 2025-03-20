@@ -6,13 +6,11 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 22:33:23 by kkurose           #+#    #+#             */
-/*   Updated: 2025/02/09 22:37:07 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/20 11:42:41 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
-#include <fcntl.h> 
-#include <string.h>
+#include "redirects.h"
 
 void	redirect_out(char **argv, char *redirect, char *command, char *filename) {
 	int	fd;

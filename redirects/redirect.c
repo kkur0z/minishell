@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 22:33:23 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/20 18:13:51 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/21 00:24:50 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,17 +66,40 @@ void	redir_apnd(t_redirects *redir, int target_fd)
 	close(stashed_fd);
 }
 
+int		set_target_fd(t_redirects *redir)
+{
+	if (redir->redirect_type == REDIR_NULL)
+		return (-1);
+	if (redir->redirect_type == REDIR_IN)
+		redir->target_fd = STDIN_FILENO;
+	else if (redir->redirect_type == REDIR_OUT || redir->redirect_type == REDIR_APP)
+		redir->target_fd = STDOUT_FILENO;
+	else
+		redir->target_fd = STDERR_FILENO;
+	return (1);
+}
+
 void	redirect(t_ASTNode *cmd) {
+	size_t	i;
+
 	if (cmd->type != NODE_COMMAND || !cmd->redirects)
 		return ;
-	if (cmd->redirects[0].redirect_type == REDIR_IN)
-		printf("REDIR_IN detected\n");
-	if (cmd->redirects[1].redirect_type == REDIR_OUT)
-		redir_out(cmd, cmd->redirects, STDOUT_FILENO);
-	else if (cmd->redirects[1].redirect_type == REDIR_APP)
-		printf("REDIR_APP detected\n");
-	if (cmd->redirects[2].redirect_type == REDIR_ERR)
-		printf("REDIR_ERR detected\n");
+	// if (cmd->redirects[0].redirect_type == REDIR_IN)
+	// 	printf("REDIR_IN detected\n");
+	// if (cmd->redirects[1].redirect_type == REDIR_OUT)
+	// 	redir_out(cmd, cmd->redirects, STDOUT_FILENO);
+	// else if (cmd->redirects[1].redirect_type == REDIR_APP)
+	// 	printf("REDIR_APP detected\n");
+	// if (cmd->redirects[2].redirect_type == REDIR_ERR)
+	// 	printf("REDIR_ERR detected\n");
+	i = 0;
+	while (i < 3)
+	{
+		if (set_target_fd(&(cmd->redirects[i])))
+		{
+				
+		}
+	}
 	return ;
 }
 

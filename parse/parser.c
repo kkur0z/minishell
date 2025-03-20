@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/19 23:28:33 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/21 00:32:41 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,9 @@ t_redirects	*init_redirects(void)
 	{
 		redirects[i].redirect_type = REDIR_NULL;
 		redirects[i].filename = NULL;
+		redirects[i].file_fd = -1;
+		redirects[i].target_fd = -1;
+		redirects[i].stashed_fd = -1;
 		i++;
 	}
 	return (redirects);

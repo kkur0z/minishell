@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
 /*   Updated: 2025/03/19 23:28:33 by kkurose          ###   ########.fr       */
@@ -284,4 +284,5 @@ void print_ast(t_ASTNode *node, int depth) {
 		print_ast(node->left, depth + 1);
 	if (node->right)
 		print_ast(node->right, depth + 1);
+
 }

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 09:13:57 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/19 17:32:37 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/21 15:33:12 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,10 +57,7 @@ static void	free_redirects(t_redirects **redirects)
 }
 
 void	free_AST(t_ASTNode **node)
-{
-	char		**args;
-	t_redirects	*redirects;
-	
+{	
 	if (!node || !*node)
 		return ;
 	if ((*node)->args)

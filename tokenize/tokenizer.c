@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/19 23:29:27 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/21 15:35:57 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -282,28 +282,6 @@ void	display_enum(t_Token *token) {
 	} return ;
 }
 
-void	show_tokens(t_Token *token) {
-	int i = 0;
-	
-	if (!!token) {
-		printf("No token\n");
-		return ;
-	}
-	while (token->kind != TK_EOF) {
-		printf("Token (%d)\n", i);
-		printf("TokenKind: ");
-		display_enum(token);
-		printf("TokenWord: ");
-		printf("%s\n", token->word);
-		printf("\n");
-		i++;
-		token = token->next;
-	}
-	printf("Token (%d)\n", i);
-	printf("TokenKind: ");
-	display_enum(token);
-}
-
 void free_tokens(t_Token *token)
 {
     t_Token *next;
@@ -316,23 +294,3 @@ void free_tokens(t_Token *token)
         token = next;
     }
 }
-
-// int main(int argc, char *argv[]) {
-// 	char	*line;
-// 	t_Token	*token;
-
-// 	(void)argv;
-// 	(void)argc;
-// 	while (1) {
-// 		line = readline("minishell> ");
-// 		if (!line)
-// 		{
-// 			printf("exit\n");
-// 			break ;
-// 		}
-// 		token = tokenizer(line);
-// 		show_tokens(token);
-// 		free(line);
-// 	}
-// 	return (0);
-// }

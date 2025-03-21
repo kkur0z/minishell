@@ -6,67 +6,43 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 22:33:23 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/21 00:24:50 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/21 15:42:29 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "redirects.h"
 
-void	redir_out(t_ASTNode *cmd, t_redirects *redir, int target_fd)
+int		open_redirfile(t_redirects *redir)
 {
-	int	fd;
-	int	stashed_fd;
-
-	fd = open(redir->filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
-	if (fd == -1)
+	// ToDo: redirect_in
+	if (redir->redirect_type == REDIR_IN)
+		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
+	else if (redir->redirect_type == REDIR_OUT)
+		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
+	else if (redir->redirect_type == REDIR_APP)
+		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_APPEND, 0644);
+	else if (redir->redirect_type == REDIR_ERR)
+		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
+	if (redir->file_fd == -1)
 	{
 		perror("open");
-		return ;
+		return (-1);
 	}
-	stashed_fd = dup(target_fd);
-	if (stashed_fd == -1)
-	{
-		perror("dup");
-		return ;
-	}
-	dup2(fd, target_fd);
-	close(fd);
-	
-	// execute the command
-	execve(cmd->args[0], cmd->args, NULL);
-	perror("execvp");
-	
-	dup2(stashed_fd, target_fd);
-	close(stashed_fd);
+	return (0);
 }
 
-void	redir_apnd(t_redirects *redir, int target_fd)
+int		stash_fd(t_redirects *redir)
 {
-	int	fd;
-	int	stashed_fd;
-
-	fd = open(redir->filename, O_CREAT | O_WRONLY | O_APPEND, 0644);
-	if (fd == -1)
+	redir->stashed_fd = dup(redir->target_fd);
+	if (redir->stashed_fd == -1)
 	{
-		perror("open");
-		return ;
+		// perror("dup");
+		return (-1);
 	}
-	stashed_fd = dup(target_fd);
-	if (stashed_fd == -1)
-	{
-		perror("dup");
-		return ;
-	}
-	dup2(fd, target_fd);
-	close(fd);
-	
-	// execute the command
-	
-	dup2(stashed_fd, target_fd);
-	close(stashed_fd);
+	return (0);
 }
 
-int		set_target_fd(t_redirects *redir)
+static int		set_target_fd(t_redirects *redir)
 {
 	if (redir->redirect_type == REDIR_NULL)
 		return (-1);
@@ -79,66 +55,64 @@ int		set_target_fd(t_redirects *redir)
 	return (1);
 }
 
-void	redirect(t_ASTNode *cmd) {
-	size_t	i;
+void	redirects(t_ASTNode *cmd)
+{
+	size_t		i;
+	t_redirects	*redir;
 
 	if (cmd->type != NODE_COMMAND || !cmd->redirects)
 		return ;
-	// if (cmd->redirects[0].redirect_type == REDIR_IN)
-	// 	printf("REDIR_IN detected\n");
-	// if (cmd->redirects[1].redirect_type == REDIR_OUT)
-	// 	redir_out(cmd, cmd->redirects, STDOUT_FILENO);
-	// else if (cmd->redirects[1].redirect_type == REDIR_APP)
-	// 	printf("REDIR_APP detected\n");
-	// if (cmd->redirects[2].redirect_type == REDIR_ERR)
-	// 	printf("REDIR_ERR detected\n");
 	i = 0;
+	
 	while (i < 3)
 	{
-		if (set_target_fd(&(cmd->redirects[i])))
+		redir = &(cmd->redirects[i]);
+		if (set_target_fd(redir) == 1)
 		{
-				
+			// printf("Before redirects\n");
+			// printf("cmd->redirects[%zu]->filename: %s\n", i, redir->filename);
+			// printf("cmd->redirects[%zu]->file_fd: %d\n", i, redir->file_fd);
+			// printf("cmd->redirects[%zu]->target_fd: %d\n", i, redir->target_fd);
+			// printf("cmd->redirects[%zu]->stashed_fd: %d\n\n", i, redir->stashed_fd);
+			// printf("After redirects\n");
+			if (open_redirfile(redir) == -1)
+				perror("open");
+			if (stash_fd(redir) == -1)
+				perror("dup");
+			if (dup2(redir->file_fd, redir->target_fd) == -1)
+				perror("dup2");
+			// printf("cmd->redirects[%zu]->filename: %s\n", i, redir->filename);
+			// printf("cmd->redirects[%zu]->file_fd: %d\n", i, redir->file_fd);
+			// printf("cmd->redirects[%zu]->target_fd: %d\n", i, redir->target_fd);
+			// printf("cmd->redirects[%zu]->stashed_fd: %d\n\n", i, redir->stashed_fd);
+			close(redir->file_fd);
 		}
+		i++;
 	}
 	return ;
 }
 
-// int main(int argc, char *argv[]) {
-//     int fd;
-//     int stashed_fd;
-// 	int target_fd = STDOUT_FILENO;
-
-//     if (argc != 2)
-//         return 1;
-// 	fd = open(argv[1], O_CREAT | O_WRONLY | O_APPEND, 0644);
-// 	if (fd == -1)
-// 	{
-// 		perror("open");
-// 		return (1);
-// 	}
-// 	stashed_fd = dup(target_fd);
-// 	if (stashed_fd == -1)
-// 	{
-// 		perror("dup");
-// 		return (1);
-// 	}
-// 	dup2(fd, target_fd);
-// 	close(fd);
-	
-// 	// execute the command
-// 	char *args[] = {"/bin/ls", "-l", NULL};
-//     char *envp[] = {NULL};
-
-//     printf("Executing /bin/ls -l using execve...\n");
-
-//     if (execve("/bin/ls", args, envp) == -1)
-//     {
-//         perror("execve");
-//         exit(EXIT_FAILURE);
-//     }
-	
-// 	dup2(stashed_fd, target_fd);
-// 	close(stashed_fd);
-	
-//     return (0);
-// }
+void	reset_redirects(t_ASTNode *cmd)
+{
+	size_t		i;
+	t_redirects	*redir;
+	if (cmd->type != NODE_COMMAND || !cmd->redirects)
+	return ;
+	i = 0;
+	printf("After reset_redirects\n");
+	while (i < 3)
+	{
+		redir = &(cmd->redirects[i]);
+		if (redir->stashed_fd != -1)
+		{
+			if (dup2(redir->stashed_fd, redir->target_fd) == -1)
+				perror("dup2");
+			close(redir->stashed_fd);
+			// printf("cmd->redirects[%zu]->filename: %s\n", i, redir->filename);
+			// printf("cmd->redirects[%zu]->file_fd: %d\n", i, redir->file_fd);
+			// printf("cmd->redirects[%zu]->target_fd: %d\n", i, redir->target_fd);
+			// printf("cmd->redirects[%zu]->stashed_fd: %d\n\n", i, redir->stashed_fd);
+		}
+		i++;
+	}
+}

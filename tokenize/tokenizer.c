@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/21 15:35:57 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/21 15:39:28 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -256,30 +256,6 @@ t_Token *tokenizer(char *line)
 	token->next = new_token(NULL, TK_EOF);
 	// free_input(input);
 	return (head.next);
-}
-
-void	display_enum(t_Token *token) {
-	if (!token)
-		return ;
-	switch (token->kind) {
-		case TK_WORD: {
-			printf("TK_WORD\n");
-			break ;
-		}
-		case TK_OPERATOR: {
-			printf("TK_OPERATOR\n");
-			break ;
-		} case TK_REDIRECTION: {
-			printf("TK_REDIRECTION\n");
-			break ;
-		} case TK_RESERVED: {
-			printf("TK_RESERVED\n");
-			break ;
-		} case TK_EOF: {
-			printf("TK_EOF\n");
-			break ;
-		}
-	} return ;
 }
 
 void free_tokens(t_Token *token)

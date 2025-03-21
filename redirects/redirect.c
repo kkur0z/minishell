@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 22:33:23 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/21 15:42:29 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/21 17:16:13 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,8 @@
 
 int		open_redirfile(t_redirects *redir)
 {
-	// ToDo: redirect_in
 	if (redir->redirect_type == REDIR_IN)
-		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
+		redir->file_fd = open(redir->filename, O_RDONLY);
 	else if (redir->redirect_type == REDIR_OUT)
 		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
 	else if (redir->redirect_type == REDIR_APP)
@@ -44,14 +43,14 @@ int		stash_fd(t_redirects *redir)
 
 static int		set_target_fd(t_redirects *redir)
 {
-	if (redir->redirect_type == REDIR_NULL)
-		return (-1);
 	if (redir->redirect_type == REDIR_IN)
 		redir->target_fd = STDIN_FILENO;
 	else if (redir->redirect_type == REDIR_OUT || redir->redirect_type == REDIR_APP)
 		redir->target_fd = STDOUT_FILENO;
-	else
+	else if (redir->redirect_type == REDIR_ERR)
 		redir->target_fd = STDERR_FILENO;
+	else
+		return (-1);
 	return (1);
 }
 
@@ -99,7 +98,6 @@ void	reset_redirects(t_ASTNode *cmd)
 	if (cmd->type != NODE_COMMAND || !cmd->redirects)
 	return ;
 	i = 0;
-	printf("After reset_redirects\n");
 	while (i < 3)
 	{
 		redir = &(cmd->redirects[i]);

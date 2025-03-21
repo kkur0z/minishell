@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 22:33:23 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/21 17:16:13 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/21 19:14:09 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,22 +68,12 @@ void	redirects(t_ASTNode *cmd)
 		redir = &(cmd->redirects[i]);
 		if (set_target_fd(redir) == 1)
 		{
-			// printf("Before redirects\n");
-			// printf("cmd->redirects[%zu]->filename: %s\n", i, redir->filename);
-			// printf("cmd->redirects[%zu]->file_fd: %d\n", i, redir->file_fd);
-			// printf("cmd->redirects[%zu]->target_fd: %d\n", i, redir->target_fd);
-			// printf("cmd->redirects[%zu]->stashed_fd: %d\n\n", i, redir->stashed_fd);
-			// printf("After redirects\n");
 			if (open_redirfile(redir) == -1)
 				perror("open");
 			if (stash_fd(redir) == -1)
 				perror("dup");
 			if (dup2(redir->file_fd, redir->target_fd) == -1)
 				perror("dup2");
-			// printf("cmd->redirects[%zu]->filename: %s\n", i, redir->filename);
-			// printf("cmd->redirects[%zu]->file_fd: %d\n", i, redir->file_fd);
-			// printf("cmd->redirects[%zu]->target_fd: %d\n", i, redir->target_fd);
-			// printf("cmd->redirects[%zu]->stashed_fd: %d\n\n", i, redir->stashed_fd);
 			close(redir->file_fd);
 		}
 		i++;
@@ -106,10 +96,6 @@ void	reset_redirects(t_ASTNode *cmd)
 			if (dup2(redir->stashed_fd, redir->target_fd) == -1)
 				perror("dup2");
 			close(redir->stashed_fd);
-			// printf("cmd->redirects[%zu]->filename: %s\n", i, redir->filename);
-			// printf("cmd->redirects[%zu]->file_fd: %d\n", i, redir->file_fd);
-			// printf("cmd->redirects[%zu]->target_fd: %d\n", i, redir->target_fd);
-			// printf("cmd->redirects[%zu]->stashed_fd: %d\n\n", i, redir->stashed_fd);
 		}
 		i++;
 	}

@@ -3,16 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/19 23:28:33 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/21 15:33:22 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
-
-// t_ASTNode *new_ast_node(t_NodeType type, char **args, char *filename, int redirect_type);
 
 t_ASTNode *new_ast_node(t_NodeType type, char **args, t_redirects *redirects) {
 	t_ASTNode *node = (t_ASTNode *)malloc(sizeof(t_ASTNode));
@@ -27,8 +25,6 @@ t_ASTNode *new_ast_node(t_NodeType type, char **args, t_redirects *redirects) {
 	node->right = NULL;
 	return node;
 }
-
-void	display_redirects(t_redirects *redir);
 
 int		assign_redirtype(t_Token *token, t_redirects *redirects)
 {
@@ -53,7 +49,6 @@ int		assign_redirtype(t_Token *token, t_redirects *redirects)
 		return (2);
 	}
 }
-// static void	parse_redirects(t_Token **token)
 
 t_redirects	*init_redirects(void)
 {
@@ -66,6 +61,9 @@ t_redirects	*init_redirects(void)
 	{
 		redirects[i].redirect_type = REDIR_NULL;
 		redirects[i].filename = NULL;
+		redirects[i].file_fd = -1;
+		redirects[i].target_fd = -1;
+		redirects[i].stashed_fd = -1;
 		i++;
 	}
 	return (redirects);
@@ -112,7 +110,6 @@ t_ASTNode *parse_command(t_Token **token) {
 		return NULL;
 
 	count = count_tokens(*token);
-	// printf("count_tokens: %zu\n", count);
 	char **args = malloc(sizeof(char *) * (count + 1));
 	int i = 0;
 	while (*token && (*token)->kind == TK_WORD) {
@@ -120,7 +117,6 @@ t_ASTNode *parse_command(t_Token **token) {
 		*token = (*token)->next;
 	}
 	args[i] = NULL;
-	// printf("before parse_redirects\n");
 	redirects = parse_redirects(token);
 	return new_ast_node(NODE_COMMAND, args, redirects);
 }
@@ -188,101 +184,4 @@ t_ASTNode *parse_list(t_Token **token) {
     }
 	*token = tmp;
     return left;
-}
-
-// Function to display redirects enum
-void	display_redirects(t_redirects *redir) {
-	for (int i = 0; i < 3; i++) {
-		printf("redirects[%d]:\n", i);
-		switch (redir[i].redirect_type) {
-			case REDIR_IN: {
-				printf("REDIR_IN\n");
-				break ;
-			}
-			case REDIR_OUT: {
-				printf("REDIR_OUT\n");
-				break ;
-			} case REDIR_APP: {
-				printf("REDIR_APP\n");
-				break ;
-			} case REDIR_ERR: {
-				printf("REDIR_ERR\n");
-				break ;
-			} default: {
-				printf("REDIR_NULL\n");
-				break ;
-			}
-		} printf("filename: %s\n", redir[i].filename);
-	}
-	return ;
-}
-
-// AST Printer
-// Helper function to print indentation
-void print_indent(int depth) {
-	for (int i = 0; i < depth; i++)
-		printf("  ");  // Two spaces per level
-}
-
-// void print_node(t_ASTNode *node)
-// {
-//     switch (node->type)
-//     {
-//         case NODE_COMMAND:
-//             printf("NODE_COMMAND: ");
-//             for (int i = 0; node->args && node->args[i]; i++)
-//                 printf("%s ", node->args[i]);
-//             printf("\n");
-//             break;
-//         case NODE_PIPE:
-//             printf("NODE_PIPE\n");
-//             break;
-//         case NODE_SEQUENCE:
-//             printf("NODE_SEQUENCE\n");
-//             break;
-//         default:
-//             printf("UNKNOWN NODE TYPE\n");
-//     }
-// }
-
-// Function to print the AST
-void print_ast(t_ASTNode *node, int depth) {
-	if (!node)
-		return ;
-
-	print_indent(depth);
-
-	// Print node type
-	switch (node->type) {
-		case NODE_COMMAND:
-			printf("NODE_COMMAND: ");
-			for (int i = 0; node->args && node->args[i]; i++)
-				printf("%s ", node->args[i]);
-			printf("\n");
-			// if (node->redirects)
-			// 	display_redirects(node->redirects);
-			break;
-		case NODE_PIPE:
-			printf("NODE_PIPE\n");
-			break;
-		// case NODE_REDIRECT:
-		// 	printf("NODE_REDIRECT (%s) -> %s\n", 
-		// 		   node->redirect_type == 1 ? ">" :
-		// 		   node->redirect_type == 2 ? ">>" :
-		// 		   node->redirect_type == 3 ? "<" : "?", 
-		// 		   node->filename);
-		// 	break;
-		case NODE_SEQUENCE:
-			printf("NODE_SEQUENCE\n");
-			break;
-		default:
-			printf("UNKNOWN NODE TYPE\n");
-	}
-
-	// Recursively print left and right children
-	if (node->left)
-		print_ast(node->left, depth + 1);
-	if (node->right)
-		print_ast(node->right, depth + 1);
-
 }

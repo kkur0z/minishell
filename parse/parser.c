@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/21 15:33:22 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/24 15:55:59 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,11 @@ int		assign_redirtype(t_Token *token, t_redirects *redirects)
 	if (strcmp(token->word, "<") == 0)
 	{
 		redirects[0].redirect_type = REDIR_IN;
+		return (0);
+	}
+	else if (strcmp(token->word, "<<") == 0)
+	{
+		redirects[0].redirect_type = REDIR_HEREDOC;
 		return (0);
 	}
 	else if (strcmp(token->word, ">") == 0)
@@ -64,6 +69,7 @@ t_redirects	*init_redirects(void)
 		redirects[i].file_fd = -1;
 		redirects[i].target_fd = -1;
 		redirects[i].stashed_fd = -1;
+		redirects[i].delimiter = NULL;
 		i++;
 	}
 	return (redirects);

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/21 15:39:28 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/24 15:51:15 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static bool	is_operator(const char *str)
 
 static bool	is_redirection(const char *str)
 {
-	static char	*const redirections[] = {">>", "2>", "<", ">"};
+	static char	*const redirections[] = {"<<", ">>", "2>", "<", ">"};
 	size_t	i;
 	size_t	op_len;
 	
@@ -134,7 +134,7 @@ static t_Token	*operator(char **rest, char *line)
 
 static t_Token	*redirection(char **rest, char *line)
 {
-	static char	*const redirections[] = {">>", "2>", "<", ">"};
+	static char	*const redirections[] = {"<<", ">>", "2>", "<", ">"};
 	size_t	i;
 	size_t	op_len;
 	char	*op;

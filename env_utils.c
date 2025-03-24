@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:48:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 16:51:39 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/24 17:52:23 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,13 +27,7 @@ char	**realloc_env(char **env, int new_size)
 		i++;
 	}
 	new_env[i] = NULL;
-	i = 0;
-	while (env[i])
-	{
-		free(env[i]);
-		i++;
-	}
-	free(env);
+	free_env(env);
 	return (new_env);
 }
 

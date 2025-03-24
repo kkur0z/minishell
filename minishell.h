@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 16:51:06 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/24 17:51:56 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,5 +48,6 @@ char		*expand_variable(char *input);
 int			is_valid_identifier(const char *str);
 char		**duplicate_env(char **envp);
 char		**realloc_env(char **env, int new_size);
+void		free_env(char **env);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 16:16:39 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/24 17:56:41 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,15 +48,14 @@ int	init_input(char *input, char ***env)
 {
 	t_Token		*tokens;
 	t_ASTNode	*ast;
-	int			res;
 
-	res = 0;
+	add_history(input);
 	tokens = tokenizer(input);
 	if (!tokens)
 	{
 		printf("Error: Tokenization failed\n");
 		free(input);
-		res = 1;
+		return (1);
 	}
 	ast = parse_list(&tokens);
 	if (!ast)
@@ -64,13 +63,13 @@ int	init_input(char *input, char ***env)
 		printf("Error: Parsing failed\n");
 		free_tokens(tokens);
 		free(input);
-		res = 1;
+		return (1);
 	}
 	if (execute_ast(ast, env) == 1)
-		res = 2;
+		return (2);
 	free_tokens(tokens);
 	free(input);
-	return (res);
+	return (0);
 }
 
 void	set_signal(int argc, char **argv)
@@ -99,7 +98,6 @@ int	main(int argc, char **argv, char **envp)
 		}
 		if (*input)
 		{
-			add_history(input);
 			res = init_input(input, &env);
 			if (res == 1)
 				continue ;
@@ -107,5 +105,6 @@ int	main(int argc, char **argv, char **envp)
 				break ;
 		}
 	}
+	free_env(env);
 	return (0);
 }

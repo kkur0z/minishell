@@ -1,0 +1,123 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   execute.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/03/24 16:22:28 by lchuang           #+#    #+#             */
+/*   Updated: 2025/03/24 16:24:41 by lchuang          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+char	*join_path(const char *dir, const char *cmd)
+{
+	char	*full_path;
+	int		len;
+	int		i;
+	int		j;
+
+	len = ft_strlen(dir) + ft_strlen(cmd) + 2;
+	full_path = malloc(sizeof(char) * len);
+	if (!full_path)
+		return (NULL);
+	i = 0;
+	while (dir[i])
+	{
+		full_path[i] = dir[i];
+		i++;
+	}
+	full_path[i++] = '/';
+	j = 0;
+	while (cmd[j])
+	{
+		full_path[i + j] = cmd[j];
+		j++;
+	}
+	full_path[i + j] = '\0';
+	return (full_path);
+}
+
+char	*get_env_path(char *path_env, const char *cmd)
+{
+	int		i;
+	char	*full_path;
+	char	**paths;
+
+	paths = ft_split(path_env, ':');
+	if (!paths)
+		return (NULL);
+	i = 0;
+	while (paths[i])
+	{
+		full_path = join_path(paths[i], cmd);
+		if (!full_path)
+			break ;
+		if (access(full_path, X_OK) == 0)
+		{
+			free_split(paths);
+			return (full_path);
+		}
+		free(full_path);
+		i++;
+	}
+	free_split(paths);
+	return (NULL);
+}
+
+char	*find_command_path(const char *cmd)
+{
+	char	*path_env;
+
+	if (!cmd || !*cmd)
+		return (NULL);
+	if (access(cmd, X_OK) == 0)
+		return (ft_strdup(cmd));
+	path_env = getenv("PATH");
+	if (!path_env)
+		return (NULL);
+	return (get_env_path(path_env, cmd));
+}
+
+void	execute_child_process(char **args)
+{
+	char		*full_path;
+	extern char	**environ;
+
+	full_path = find_command_path(args[0]);
+	if (!full_path)
+	{
+		perror("minishell: command not found");
+		exit(EXIT_FAILURE);
+	}
+	if (execve(full_path, args, environ) == -1)
+	{
+		perror("minishell");
+		exit(EXIT_FAILURE);
+	}
+}
+
+int	execute_command(char **args)
+{
+	pid_t	pid;
+	int		status;
+
+	if (!args[0])
+		return (0);
+	pid = fork();
+	if (pid == 0)
+		execute_child_process(args);
+	else if (pid < 0)
+		perror("minishell");
+	else
+	{
+		waitpid(pid, &status, 0);
+		if (WIFEXITED(status))
+			g_last_exit_status = WEXITSTATUS(status);
+		else if (WIFSIGNALED(status))
+			g_last_exit_status = 128 + WTERMSIG(status);
+	}
+	return (0);
+}

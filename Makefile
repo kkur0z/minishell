@@ -2,6 +2,7 @@ NAME		=	minishell
 
 SRCS		=	main.c\
 				libft.c\
+				execute.c\
 				command.c\
 				env.c\
 				pipe.c\

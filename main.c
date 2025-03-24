@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 16:04:40 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/24 16:16:39 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ int	main(int argc, char **argv, char **envp)
 	int		res;
 
 	env = duplicate_env(envp);
-	set_signal(argv, argc);
+	set_signal(argc, argv);
 	while (1)
 	{
 		input = readline("minishell>");

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/12 16:38:36 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/24 15:21:14 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,6 @@ extern int last_exit_status;
 
 char	*ft_strncpy(char *dst, const char *src, size_t len);
 
-char	**split_input(const char *input, int c);
 void	cd_command(char **args);
 int		execute_command(char **args);
 

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/12 16:42:02 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/24 15:18:38 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ char	*find_command_path(const char *cmd)
 	path_env = getenv("PATH");
 	if (!path_env)
 		return (NULL);
-	paths = split_input(path_env, ':');
+	paths = ft_split(path_env, ':');
 	if (!paths)
 		return (NULL);
 	i = 0;

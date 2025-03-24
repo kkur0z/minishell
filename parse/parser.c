@@ -6,13 +6,13 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/24 15:55:59 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/24 23:46:35 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
 
-t_ASTNode *new_ast_node(t_NodeType type, char **args, t_redirects *redirects) {
+t_ASTNode *new_ast_node(t_NodeType type, char **args, t_redirect *redirects) {
 	t_ASTNode *node = (t_ASTNode *)malloc(sizeof(t_ASTNode));
 	if (!node) {
 		perror("malloc failed");
@@ -26,7 +26,7 @@ t_ASTNode *new_ast_node(t_NodeType type, char **args, t_redirects *redirects) {
 	return node;
 }
 
-int		assign_redirtype(t_Token *token, t_redirects *redirects)
+int		assign_redirtype(t_Token *token, t_redirect *redirects)
 {
 	if (strcmp(token->word, "<") == 0)
 	{
@@ -55,12 +55,12 @@ int		assign_redirtype(t_Token *token, t_redirects *redirects)
 	}
 }
 
-t_redirects	*init_redirects(void)
+t_redirect	*init_redirects(void)
 {
-	t_redirects	*redirects;
+	t_redirect	*redirects;
 	size_t		i;
 
-	redirects = (t_redirects *)malloc(sizeof(t_redirects) * 3);
+	redirects = (t_redirect *)malloc(sizeof(t_redirect) * 3);
 	i = 0;
 	while (i < 3)
 	{
@@ -75,9 +75,9 @@ t_redirects	*init_redirects(void)
 	return (redirects);
 }
 
-t_redirects	*parse_redirects(t_Token **token)
+t_redirect	*parse_redirects(t_Token **token)
 {
-	t_redirects	*redirects;
+	t_redirect	*redirects;
 	int			i;
 	
 	if (!token || !*token || (*token)->kind != TK_REDIRECTION)
@@ -110,7 +110,7 @@ t_redirects	*parse_redirects(t_Token **token)
 
 t_ASTNode *parse_command(t_Token **token) {
 	size_t		count;
-	t_redirects	*redirects;
+	t_redirect	*redirects;
 
 	if (!token || !*token || (*token)->kind != TK_WORD)
 		return NULL;

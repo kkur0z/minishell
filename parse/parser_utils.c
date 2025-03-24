@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 09:13:57 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/21 15:33:12 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/24 23:45:55 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ size_t	count_strs(char **strs)
 	return (count);
 }
 
-static void	free_redirects(t_redirects **redirects)
+static void	free_redirects(t_redirect **redirects)
 {
 	size_t		i;
 

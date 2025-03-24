@@ -6,13 +6,18 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 22:33:23 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/21 19:14:09 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/24 23:47:33 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "redirects.h"
 
-int		open_redirfile(t_redirects *redir)
+static int	init_heredoc()
+{
+	return (0);
+}
+
+static int		open_redirfile(t_redirect *redir)
 {
 	if (redir->redirect_type == REDIR_IN)
 		redir->file_fd = open(redir->filename, O_RDONLY);
@@ -30,7 +35,7 @@ int		open_redirfile(t_redirects *redir)
 	return (0);
 }
 
-int		stash_fd(t_redirects *redir)
+int		stash_fd(t_redirect *redir)
 {
 	redir->stashed_fd = dup(redir->target_fd);
 	if (redir->stashed_fd == -1)
@@ -41,7 +46,7 @@ int		stash_fd(t_redirects *redir)
 	return (0);
 }
 
-static int		set_target_fd(t_redirects *redir)
+static int		set_target_fd(t_redirect *redir)
 {
 	if (redir->redirect_type == REDIR_IN)
 		redir->target_fd = STDIN_FILENO;
@@ -57,7 +62,7 @@ static int		set_target_fd(t_redirects *redir)
 void	redirects(t_ASTNode *cmd)
 {
 	size_t		i;
-	t_redirects	*redir;
+	t_redirect	*redir;
 
 	if (cmd->type != NODE_COMMAND || !cmd->redirects)
 		return ;
@@ -84,7 +89,7 @@ void	redirects(t_ASTNode *cmd)
 void	reset_redirects(t_ASTNode *cmd)
 {
 	size_t		i;
-	t_redirects	*redir;
+	t_redirect	*redir;
 	if (cmd->type != NODE_COMMAND || !cmd->redirects)
 	return ;
 	i = 0;

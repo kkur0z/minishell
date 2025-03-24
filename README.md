@@ -42,7 +42,7 @@ pipexであり
   - 例: `cat < file1 | grep a | wc -l > file2 > file3 ; echo a | grep a; echo b`
   - ![Syntax Tree Structure](img/syntax_tree.png)
 - redirectの対象を格納する構造体s_redirectを作りました
-  - 各 `ASTNode`は`t_redirects *redirects`を保持していて、`e_NodeType`が`COMMAND`であればredirectの対象を格納します
+  - 各 `ASTNode`は`t_redirect *redirects`を保持していて、`e_NodeType`が`COMMAND`であればredirectの対象を格納します
 - quote(`'`&`"`)を取り除くquote_removalを実装しました
   - 例: `echo "hello world" > outfile.txt ` 
   - ![Redirect](img/redirect.png)

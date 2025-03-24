@@ -5,6 +5,7 @@ SRCS		=	main.c\
 				execute.c\
 				command.c\
 				env.c\
+				env_utils.c\
 				pipe.c\
 				tokenize/ft_split.c\
 				tokenize/tokenizer.c\

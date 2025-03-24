@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 16:04:29 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/24 16:51:06 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,4 +44,9 @@ int			check_command(char *input, char ***env);
 int			execute_pipe(t_ASTNode *ast, char **env);
 int			execute_ast(t_ASTNode *ast, char ***env);
 char		*expand_variable(char *input);
+
+int			is_valid_identifier(const char *str);
+char		**duplicate_env(char **envp);
+char		**realloc_env(char **env, int new_size);
+
 #endif

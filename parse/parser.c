@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/24 23:46:35 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/25 14:38:08 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,10 +69,36 @@ t_redirect	*init_redirects(void)
 		redirects[i].file_fd = -1;
 		redirects[i].target_fd = -1;
 		redirects[i].stashed_fd = -1;
-		redirects[i].delimiter = NULL;
+		redirects[i].heredoc_list = NULL;
 		i++;
 	}
 	return (redirects);
+}
+
+void	build_heredoc_list(t_Token *token, t_redirect *redirects)
+{
+	t_redirect	*redir;
+	t_heredoc	*new_heredoc;
+	t_heredoc	*cur;
+	
+	redir = &(redirects[STDIN_FILENO]);
+	new_heredoc = (t_heredoc *)malloc(sizeof(t_heredoc));
+	if (!new_heredoc)
+	{
+		perror("new_heredoc malloc failed\n");
+		return (NULL);
+	}
+	new_heredoc->delimiter = strdup(token->word);
+	new_heredoc->next = NULL;
+	if (redir->heredoc_list == NULL)
+		redir->heredoc_list = new_heredoc;
+	else
+	{
+		cur = redir->heredoc_list;
+		while (cur->next)
+			cur = cur->next;
+		cur->next = new_heredoc;	
+	}
 }
 
 t_redirect	*parse_redirects(t_Token **token)
@@ -102,7 +128,10 @@ t_redirect	*parse_redirects(t_Token **token)
 		}
 		if (redirects[i].filename)
 			free(redirects[i].filename);
-		redirects[i].filename = strdup((*token)->word);
+		if (redirects[i].redirect_type == REDIR_HEREDOC)
+			build_heredoc_list(*token, redirects);
+		else
+			redirects[i].filename = strdup((*token)->word);
 		(*token) = (*token)->next;
  	}
 	return (redirects);

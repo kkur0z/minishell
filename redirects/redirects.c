@@ -1,0 +1,107 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   redirects.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/03/26 17:02:35 by kkurose           #+#    #+#             */
+/*   Updated: 2025/03/26 18:28:40 by kkurose          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "redirects.h"
+
+int		open_redirfile(t_redir_node *redir)
+{
+	if (redir->type == REDIR_IN)
+		redir->file_fd = open(redir->filename, O_RDONLY);
+	else if (redir->type == REDIR_OUT)
+		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
+	else if (redir->type == REDIR_APP)
+		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_APPEND, 0644);
+	else if (redir->type == REDIR_HEREDOC)
+		redir->file_fd = read_heredoc(redir->delimiter);
+	else if (redir->type == REDIR_ERR)
+		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_TRUNC, 0644);
+	if (redir->file_fd == -1)
+	{
+		if (redir->type != REDIR_HEREDOC)
+			perror(redir->filename);
+		else
+			perror("heredoc");
+		return (-1);
+	}
+	return (0);
+}
+
+void	set_target_fd(t_redir_node *redir)
+{
+	if (redir->type == REDIR_IN || redir->type == REDIR_HEREDOC)
+		redir->target_fd = STDIN_FILENO;
+	else if (redir->type == REDIR_OUT || redir->type == REDIR_APP)
+		redir->target_fd = STDOUT_FILENO;
+	else if (redir->type == REDIR_ERR)
+		redir->target_fd = STDERR_FILENO;
+}
+
+int		stash_fd(t_redir_node *redir)
+{
+	if (redir->target_fd != -1)
+	{
+		redir->stashed_fd = dup(redir->target_fd);
+		if (redir->stashed_fd == -1)
+		{
+			perror("dup");
+			return (-1);
+		}
+	}
+	return (0);
+}
+void	apply_redirections(t_ASTNode *cmd, t_redir_node **curr, bool *error)
+{
+	*curr = cmd->redirects->head;
+	while (curr && !(*error))
+	{
+		if ((*curr)->type != REDIR_HEREDOC)
+		{
+			set_target_fd(*curr);
+			if (open_redirfile(*curr) == -1)
+				*error = true;
+			else
+			{
+				if (stash_fd(*curr) == -1)
+					*error = true;
+				else if (dup2((*curr)->file_fd, (*curr)->target_fd) == -1)
+				{
+					perror("dup2");
+					*error = true;
+				}
+			}
+		}
+		else if ((*curr)->file_fd != -1)
+			apply_heredoc(*curr, error);
+		*curr = (*curr)->next;
+	}
+}
+
+int	redirects(t_ASTNode *cmd)
+{
+	t_redir_node	*curr;
+	bool			error;
+
+	error = false;
+	
+	if (cmd->type != NODE_COMMAND || !cmd->redirects || !cmd->redirects->head)
+		return (0);
+	
+	handle_heredoc(cmd, &curr, &error);
+	if (!error)
+		apply_redirections(cmd, &curr, &error);
+	if (error)
+	{
+		reset_redirects(cmd);
+		return (-1);
+	}
+	return (0);
+}

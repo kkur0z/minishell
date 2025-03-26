@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:04:20 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 18:27:54 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/26 19:04:48 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,11 +80,15 @@ void	handle_heredoc(t_ASTNode *cmd, t_redir_node **curr, bool *error)
 
 void	apply_heredoc(t_redir_node *heredoc, bool *error)
 {
-	if (dup2(heredoc->file_fd, heredoc->target_fd) == -1)
+	if (heredoc->file_fd != -1)
 	{
-		perror("dup2");
-		*error = true;
+		if (dup2(heredoc->file_fd, heredoc->target_fd) == -1)
+		{
+			perror("dup2");
+			*error = true;
+		}
+		close(heredoc->file_fd);
+		heredoc->file_fd = -1;
 	}
-	close(heredoc->file_fd);
 	return ;
 }

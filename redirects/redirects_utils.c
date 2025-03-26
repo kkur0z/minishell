@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 18:20:26 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 18:24:42 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/26 19:08:02 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,11 @@ void	reset_redirects(t_ASTNode *cmd)
 				perror("dup2");
 			close(curr->stashed_fd);
 			curr->stashed_fd = -1;
+		}
+		if (curr->file_fd != -1)
+		{
+			close(curr->file_fd);
+			curr->file_fd = -1;
 		}
 		curr = curr->next;
 	}

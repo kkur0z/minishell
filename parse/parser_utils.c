@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 09:13:57 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 16:14:31 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/26 18:47:53 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,6 @@ size_t	count_strs(char **strs)
 
 void	free_redirects(t_redirects **redirects)
 {
-	printf("inside free_redirects\n");
 	t_redir_node	*cur;
 	t_redir_node	*next;
 

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:02:35 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 18:28:40 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/26 19:08:11 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int		stash_fd(t_redir_node *redir)
 void	apply_redirections(t_ASTNode *cmd, t_redir_node **curr, bool *error)
 {
 	*curr = cmd->redirects->head;
-	while (curr && !(*error))
+	while (*curr && !(*error))
 	{
 		if ((*curr)->type != REDIR_HEREDOC)
 		{
@@ -77,6 +77,7 @@ void	apply_redirections(t_ASTNode *cmd, t_redir_node **curr, bool *error)
 					perror("dup2");
 					*error = true;
 				}
+				close((*curr)->file_fd);
 			}
 		}
 		else if ((*curr)->file_fd != -1)

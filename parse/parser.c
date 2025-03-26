@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/25 14:38:08 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/25 21:30:55 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,15 +78,17 @@ t_redirect	*init_redirects(void)
 void	build_heredoc_list(t_Token *token, t_redirect *redirects)
 {
 	t_redirect	*redir;
+	// t_heredoc	**heredoc_list;
 	t_heredoc	*new_heredoc;
 	t_heredoc	*cur;
 	
 	redir = &(redirects[STDIN_FILENO]);
+	// *heredoc_list = redir->heredoc_list;
 	new_heredoc = (t_heredoc *)malloc(sizeof(t_heredoc));
 	if (!new_heredoc)
 	{
 		perror("new_heredoc malloc failed\n");
-		return (NULL);
+		return ;
 	}
 	new_heredoc->delimiter = strdup(token->word);
 	new_heredoc->next = NULL;
@@ -127,13 +129,24 @@ t_redirect	*parse_redirects(t_Token **token)
 			return (NULL);
 		}
 		if (redirects[i].filename)
+		{
 			free(redirects[i].filename);
+			redirects[i].filename = NULL;
+		}
 		if (redirects[i].redirect_type == REDIR_HEREDOC)
 			build_heredoc_list(*token, redirects);
 		else
 			redirects[i].filename = strdup((*token)->word);
 		(*token) = (*token)->next;
  	}
+	// t_heredoc	*heredoc_cur = redirects[0].heredoc_list;
+	// int			index = 0;
+	// while (heredoc_cur) {
+	// 	printf("heredoc_cur[%d]->delimiter: %s\n", index, heredoc_cur->delimiter);
+	// 	heredoc_cur = heredoc_cur->next;
+	// 	index++;
+	// }
+	// printf("\n\n\n");
 	return (redirects);
 }
 

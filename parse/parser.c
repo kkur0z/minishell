@@ -6,13 +6,13 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/25 21:30:55 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/26 15:44:54 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
 
-t_ASTNode *new_ast_node(t_NodeType type, char **args, t_redirect *redirects) {
+t_ASTNode *new_ast_node(t_NodeType type, char **args, t_redirects *redirects) {
 	t_ASTNode *node = (t_ASTNode *)malloc(sizeof(t_ASTNode));
 	if (!node) {
 		perror("malloc failed");
@@ -24,6 +24,26 @@ t_ASTNode *new_ast_node(t_NodeType type, char **args, t_redirect *redirects) {
 	node->left = NULL;
 	node->right = NULL;
 	return node;
+}
+
+t_redirect	*init_redirs(void)
+{
+	t_redirect	*redirects;
+	size_t		i;
+
+	redirects = (t_redirect *)malloc(sizeof(t_redirect) * 3);
+	i = 0;
+	while (i < 3)
+	{
+		redirects[i].redirect_type = REDIR_NULL;
+		redirects[i].filename = NULL;
+		redirects[i].file_fd = -1;
+		redirects[i].target_fd = -1;
+		redirects[i].stashed_fd = -1;
+		redirects[i].heredoc_list = NULL;
+		i++;
+	}
+	return (redirects);
 }
 
 int		assign_redirtype(t_Token *token, t_redirect *redirects)
@@ -55,26 +75,6 @@ int		assign_redirtype(t_Token *token, t_redirect *redirects)
 	}
 }
 
-t_redirect	*init_redirects(void)
-{
-	t_redirect	*redirects;
-	size_t		i;
-
-	redirects = (t_redirect *)malloc(sizeof(t_redirect) * 3);
-	i = 0;
-	while (i < 3)
-	{
-		redirects[i].redirect_type = REDIR_NULL;
-		redirects[i].filename = NULL;
-		redirects[i].file_fd = -1;
-		redirects[i].target_fd = -1;
-		redirects[i].stashed_fd = -1;
-		redirects[i].heredoc_list = NULL;
-		i++;
-	}
-	return (redirects);
-}
-
 void	build_heredoc_list(t_Token *token, t_redirect *redirects)
 {
 	t_redirect	*redir;
@@ -103,7 +103,7 @@ void	build_heredoc_list(t_Token *token, t_redirect *redirects)
 	}
 }
 
-t_redirect	*parse_redirects(t_Token **token)
+t_redirect	*parse_redirs(t_Token **token)
 {
 	t_redirect	*redirects;
 	int			i;
@@ -111,7 +111,7 @@ t_redirect	*parse_redirects(t_Token **token)
 	if (!token || !*token || (*token)->kind != TK_REDIRECTION)
 		return NULL;
 	
-	redirects = init_redirects();
+	redirects = init_redirs();
 	if (!redirects)
 	{
 		perror("redirects malloc failed\n");
@@ -152,7 +152,8 @@ t_redirect	*parse_redirects(t_Token **token)
 
 t_ASTNode *parse_command(t_Token **token) {
 	size_t		count;
-	t_redirect	*redirects;
+	// t_redirect	*redirects;
+	t_redirects	*redirects;
 
 	if (!token || !*token || (*token)->kind != TK_WORD)
 		return NULL;

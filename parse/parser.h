@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:17 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 16:19:41 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/26 16:20:36 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,20 +31,20 @@ typedef enum e_RedirType {
 	REDIR_NULL
 }	t_RedirType;
 
-// Old structs
-typedef struct s_heredoc {
-	char				*delimiter;
-	struct s_heredoc	*next;
-}	t_heredoc;
+// // Old structs
+// typedef struct s_heredoc {
+// 	char				*delimiter;
+// 	struct s_heredoc	*next;
+// }	t_heredoc;
 
-typedef struct s_redirect {
-	t_RedirType	redirect_type;
-	char		*filename;
-	int			file_fd;
-	int			target_fd;
-	int			stashed_fd;
-	t_heredoc	*heredoc_list;
-}	t_redirect;
+// typedef struct s_redirect {
+// 	t_RedirType	redirect_type;
+// 	char		*filename;
+// 	int			file_fd;
+// 	int			target_fd;
+// 	int			stashed_fd;
+// 	t_heredoc	*heredoc_list;
+// }	t_redirect;
 
 // New structs
 typedef struct s_redir_node {

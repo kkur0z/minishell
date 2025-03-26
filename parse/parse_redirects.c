@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 14:56:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 16:13:04 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/26 16:58:40 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ t_redirects	*init_redirects(void)
 	return (redirects);
 }
 
-t_redir_node	*create_redir_node(t_RedirType type, char *word)
+t_redir_node	*new_redir_node(t_RedirType type, char *word)
 {
 	t_redir_node	*node;
 
@@ -106,7 +106,7 @@ t_redirects	*parse_redirects(t_Token **token)
 			free_redirects(&redirects);
 			return (NULL);
 		}
-		new_node = create_redir_node(type, (*token)->word);
+		new_node = new_redir_node(type, (*token)->word);
 		if (!new_node)
 			return (NULL);
 		add_redir_node(redirects, new_node, token);

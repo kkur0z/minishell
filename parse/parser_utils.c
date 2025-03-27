@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 09:13:57 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/21 15:33:12 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/26 18:47:53 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,21 +35,60 @@ size_t	count_strs(char **strs)
 	return (count);
 }
 
-static void	free_redirects(t_redirects **redirects)
-{
-	size_t		i;
+// static void	free_redirects(t_redirect **redirects)
+// {
+// 	size_t		i;
 
-	if (!(redirects) || !(*redirects))
+// 	if (!(redirects) || !(*redirects))
+// 		return ;
+// 	i = 0;
+// 	while (i < 3)
+// 	{
+// 		if ((*redirects)[i].filename)
+// 		{
+// 			free((*redirects)[i].filename);
+// 			(*redirects)[i].filename = NULL;
+// 		}
+// 		i++;
+// 	}
+// 	free(*redirects);
+// 	*redirects = NULL;
+// 	return ;
+// }
+
+// void	free_AST(t_ASTNode **node)
+// {	
+// 	if (!node || !*node)
+// 		return ;
+// 	if ((*node)->args)
+// 		free_strs((*node)->args, count_strs((*node)->args));
+// 	if ((*node)->redirects)
+// 		free_redirects(&((*node)->redirects));
+// 	free_AST(&((*node)->left));
+// 	free_AST(&((*node)->right));
+
+// 	free(*node);
+// 	*node = NULL;
+// }
+
+void	free_redirects(t_redirects **redirects)
+{
+	t_redir_node	*cur;
+	t_redir_node	*next;
+
+	if (!redirects || !(*redirects))
 		return ;
-	i = 0;
-	while (i < 3)
+	
+	cur = (*redirects)->head;
+	while (cur)
 	{
-		if ((*redirects)[i].filename)
-		{
-			free((*redirects)[i].filename);
-			(*redirects)[i].filename = NULL;
-		}
-		i++;
+		next = cur->next;
+		if (cur->filename)
+			free(cur->filename);
+		if (cur->delimiter)
+			free(cur->delimiter);
+		free(cur);
+		cur = next;
 	}
 	free(*redirects);
 	*redirects = NULL;
@@ -57,8 +96,8 @@ static void	free_redirects(t_redirects **redirects)
 }
 
 void	free_AST(t_ASTNode **node)
-{	
-	if (!node || !*node)
+{
+	if (!node || !(*node))
 		return ;
 	if ((*node)->args)
 		free_strs((*node)->args, count_strs((*node)->args));
@@ -66,7 +105,6 @@ void	free_AST(t_ASTNode **node)
 		free_redirects(&((*node)->redirects));
 	free_AST(&((*node)->left));
 	free_AST(&((*node)->right));
-
 	free(*node);
 	*node = NULL;
 }

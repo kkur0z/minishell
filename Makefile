@@ -10,7 +10,12 @@ SRCS		=	main.c\
 				tokenize/ft_split.c\
 				tokenize/tokenizer.c\
 				parse/parser.c\
-				parse/parser_utils.c
+				parse/parser_utils.c\
+				parse/parse_redirects.c\
+				redirects/heredoc.c\
+				redirects/redirects_utils.c\
+				redirects/redirects.c
+				
 
 OBJS 		=	$(SRCS:.c=.o)
 

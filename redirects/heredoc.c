@@ -6,32 +6,11 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:04:20 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 19:04:48 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/28 21:19:59 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "redirects.h"
-
-// utility functions from libft (later to be removed)
-static void	ft_putchar_fd(char c, int fd)
-{
-	write(fd, &c, 1);
-}
-
-static void	ft_putstr_fd(char *s, int fd)
-{
-	size_t	i;
-
-	i = 0;
-	while (s[i])
-		write(fd, &s[i++], 1);
-}
-
-static void	ft_putendl_fd(char *s, int fd)
-{
-	ft_putstr_fd(s, fd);
-	ft_putchar_fd('\n', fd);
-}
 
 int	read_heredoc(char *delimiter)
 {

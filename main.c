@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 17:56:41 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/28 21:18:05 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,10 @@
 
 int	execute_ast(t_ASTNode *ast, char ***env)
 {
-	if (ast->type == NODE_COMMAND)
+	if (ast->type == NODE_COMMAND && redirects(ast) == 0)
 	{
-		return (node_command(ast->args, env));
+		// if (redirects(ast) == 0)
+		return (node_command(ast, env));
 	}
 	else if (ast->type == NODE_PIPE)
 	{
@@ -90,7 +91,7 @@ int	main(int argc, char **argv, char **envp)
 	set_signal(argc, argv);
 	while (1)
 	{
-		input = readline("minishell>");
+		input = readline("minishell> ");
 		if (!input)
 		{
 			printf("exit\n");

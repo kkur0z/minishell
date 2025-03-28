@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   command.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 16:25:11 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/03/28 21:11:03 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,8 +78,11 @@ void	echo_command(char **args)
 		printf("\n");
 }
 
-int	node_command(char **args, char ***env)
+int	node_command(t_ASTNode *cmd, char ***env)
 {
+	char	**args;
+
+	args = cmd->args;
 	if (ft_strncmp(args[0], "exit", 5) == 0)
 		return (1);
 	else if (ft_strncmp(args[0], "unset", 5) == 0)
@@ -92,5 +95,6 @@ int	node_command(char **args, char ***env)
 		echo_command(args);
 	else
 		execute_command(args);
+	reset_redirects(cmd);
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/28 16:58:22 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/28 21:09:02 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include "libft.h"
 # include "parse/parser.h"
 # include "tokenize/tokenizer.h"
+# include "redirects/redirects.h"
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <stdio.h>
@@ -31,7 +32,7 @@ char		*ft_strncpy(char *dst, const char *src, size_t len);
 void		cd_command(char **args);
 int			execute_command(char **args);
 void		echo_command(char **args);
-int			node_command(char **args, char ***env);
+int			node_command(t_ASTNode *cmd, char ***env);
 
 int			export_command(char **args, char ***env);
 int			unset_command(char **args, char ***env);

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 09:13:57 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 18:47:53 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/28 21:19:00 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,42 +34,6 @@ size_t	count_strs(char **strs)
 		count++;
 	return (count);
 }
-
-// static void	free_redirects(t_redirect **redirects)
-// {
-// 	size_t		i;
-
-// 	if (!(redirects) || !(*redirects))
-// 		return ;
-// 	i = 0;
-// 	while (i < 3)
-// 	{
-// 		if ((*redirects)[i].filename)
-// 		{
-// 			free((*redirects)[i].filename);
-// 			(*redirects)[i].filename = NULL;
-// 		}
-// 		i++;
-// 	}
-// 	free(*redirects);
-// 	*redirects = NULL;
-// 	return ;
-// }
-
-// void	free_AST(t_ASTNode **node)
-// {	
-// 	if (!node || !*node)
-// 		return ;
-// 	if ((*node)->args)
-// 		free_strs((*node)->args, count_strs((*node)->args));
-// 	if ((*node)->redirects)
-// 		free_redirects(&((*node)->redirects));
-// 	free_AST(&((*node)->left));
-// 	free_AST(&((*node)->right));
-
-// 	free(*node);
-// 	*node = NULL;
-// }
 
 void	free_redirects(t_redirects **redirects)
 {

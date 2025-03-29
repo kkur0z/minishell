@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 14:56:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 16:58:40 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/28 21:19:19 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,6 @@ t_redirects	*parse_redirects(t_Token **token)
 		if (!*token || (*token)->kind != TK_WORD)
 		{
 			printf("bash: syntax error near redirection symbol\n");
-			// ToDo: free redirects (t_redirects *redirects & t_redir_node *redir_list)
 			free_redirects(&redirects);
 			return (NULL);
 		}

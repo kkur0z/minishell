@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:38:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 18:35:04 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/03/28 21:21:21 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define REDIRECTS_H
 
 #include "../parse/parser.h"
+#include "../minishell.h"
 #include "fcntl.h"
 
 // heredoc.c

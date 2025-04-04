@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/28 21:18:05 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/04 16:57:54 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	execute_ast(t_ASTNode *ast, char ***env)
 	}
 	else if (ast->type == NODE_PIPE)
 	{
-		execute_pipe(ast, *env);
+		return execute_pipe(ast, *env);
 	}
 	else if (ast->type == NODE_SEQUENCE)
 	{

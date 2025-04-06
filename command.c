@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   command.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/28 21:11:03 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/06 13:44:41 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,28 +54,29 @@ void	cd_command(char **args)
 
 void	echo_command(char **args)
 {
-	int	i;
-	int	no_newline;
+	int		i;
+	char	*expanded_value;
 
 	i = 1;
-	no_newline = 0;
-	if (args[i] != NULL && ft_strncmp(args[i], "-n", 2) == 0)
-	{
-		no_newline = 1;
-		i++;
-	}
 	while (args[i] != NULL)
 	{
 		if (ft_strncmp(args[i], "$?", 2) == 0)
-			printf("%d\n", g_last_exit_status);
-		else
-			printf("%s", expand_variable(args[i]));
-		if (args[i + 1] != NULL)
-			printf(" ");
+		{
+			free(args[i]);
+			args[i] = ft_itoa(g_last_exit_status);
+		}
+		else if (args[i][0] == '$')
+		{
+			expanded_value = expand_variable(args[i]);
+			free(args[i]);
+			if (expanded_value)
+				args[i] = ft_strdup(expanded_value);
+			else
+				args[i] = ft_strdup("");
+		}
 		i++;
 	}
-	if (!no_newline)
-		printf("\n");
+	execute_command(args);
 }
 
 int	node_command(t_ASTNode *cmd, char ***env)

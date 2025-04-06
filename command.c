@@ -6,9 +6,10 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/06 13:44:41 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/06 14:07:33 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "minishell.h"
 
@@ -74,6 +75,8 @@ void	echo_command(char **args)
 			else
 				args[i] = ft_strdup("");
 		}
+		else
+			printf("%s", expand_variable(args[i]));
 		i++;
 	}
 	execute_command(args);

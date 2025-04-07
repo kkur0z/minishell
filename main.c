@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/04 16:57:54 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/07 23:19:41 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	init_input(char *input, char ***env)
 	tokens = tokenizer(input);
 	if (!tokens)
 	{
-		printf("Error: Tokenization failed\n");
+		// printf("Error: Tokenization failed\n");
 		free(input);
 		return (1);
 	}

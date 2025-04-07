@@ -1,0 +1,89 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   is_valid_token_sequence.c                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/07 14:44:22 by kkurose           #+#    #+#             */
+/*   Updated: 2025/04/07 23:40:25 by kkurose          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../minishell.h"
+
+static bool	check_operator(t_Token *prev, t_Token *current)
+{
+	if (prev && prev->kind == TK_OPERATOR
+		&& (current->kind == TK_OPERATOR || current->kind == TK_EOF))
+	{
+		ft_putstr_fd(" syntax error near unexpected token `", STDERR_FILENO);
+		ft_putstr_fd(prev->word, STDERR_FILENO);
+		ft_putstr_fd("'\n", STDERR_FILENO);
+		return (false);
+	}
+	return (true);
+}
+static bool	check_redirection(t_Token *prev, t_Token *current)
+{
+	if (prev && prev->kind == TK_REDIRECTION
+		&& current->kind != TK_WORD)
+	{
+		ft_putstr_fd(" syntax error near unexpected token `", STDERR_FILENO);
+		if (current->kind == TK_EOF)
+			ft_putstr_fd("newline'\n", STDERR_FILENO);
+		else
+		{
+			ft_putstr_fd(current->word, STDERR_FILENO);
+			ft_putstr_fd("'\n", STDERR_FILENO);
+		}
+		return (false);
+	}
+	return (true);
+}
+static bool	check_pipe(t_Token *prev, t_Token *current)
+{
+	if (prev && strcmp(prev->word, "|") == 0
+		&& (current->kind == TK_EOF || (current->kind == TK_OPERATOR
+		&& strcmp(current->word, "|") == 0)))
+	{
+		ft_putstr_fd(" syntax error near unexpected token `|'\n", STDERR_FILENO);
+		return (false);
+	}
+	return (true);
+}
+static bool	check_last_token(t_Token *prev)
+{
+	if (prev && (prev->kind == TK_OPERATOR || prev->kind == TK_REDIRECTION))
+	{
+		ft_putstr_fd(" syntax error near unexpected token `newline'\n", STDERR_FILENO);
+		return (false);
+	}
+	return (true);
+}
+
+bool	is_valid_token_sequence(t_Token *tokens)
+{
+	t_Token	*current;
+	t_Token	*prev;
+
+	current = tokens;
+	prev = NULL;
+	while (current && current->kind != TK_EOF)
+	{
+		if (check_operator(prev, current) == false)
+			return (false);
+		if (check_redirection(prev, current) == false)
+			return (false);
+		if (check_pipe(prev, current) == false)
+			return (false);
+		prev = current;
+		current = current->next;
+	}
+	if (check_last_token(prev) == false)
+		return (false);
+	return (true);
+}
+
+// if the list of tokens contains a command (TK_COMMAND) -> last operator referred
+// else (w/out TK_COMMAND) -> second last operator referred

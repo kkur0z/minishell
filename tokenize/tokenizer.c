@@ -6,11 +6,11 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/24 15:51:15 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/07 23:17:32 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tokenizer.h"
+#include "../minishell.h"
 
 static t_Token *new_token(char *word, t_TokenKind kind)
 {
@@ -255,6 +255,11 @@ t_Token *tokenizer(char *line)
 	}
 	token->next = new_token(NULL, TK_EOF);
 	// free_input(input);
+	if (is_valid_token_sequence(head.next) == false)
+	{
+		free_tokens(head.next);
+		return (NULL);
+	}
 	return (head.next);
 }
 

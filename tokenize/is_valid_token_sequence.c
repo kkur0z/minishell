@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 14:44:22 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/07 23:40:25 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/09 19:14:05 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static bool	check_operator(t_Token *prev, t_Token *current)
 	if (prev && prev->kind == TK_OPERATOR
 		&& (current->kind == TK_OPERATOR || current->kind == TK_EOF))
 	{
-		ft_putstr_fd(" syntax error near unexpected token `", STDERR_FILENO);
+		ft_putstr_fd("bash: syntax error near unexpected token `", STDERR_FILENO);
 		ft_putstr_fd(prev->word, STDERR_FILENO);
 		ft_putstr_fd("'\n", STDERR_FILENO);
 		return (false);
@@ -29,7 +29,7 @@ static bool	check_redirection(t_Token *prev, t_Token *current)
 	if (prev && prev->kind == TK_REDIRECTION
 		&& current->kind != TK_WORD)
 	{
-		ft_putstr_fd(" syntax error near unexpected token `", STDERR_FILENO);
+		ft_putstr_fd("bash: syntax error near unexpected token `", STDERR_FILENO);
 		if (current->kind == TK_EOF)
 			ft_putstr_fd("newline'\n", STDERR_FILENO);
 		else
@@ -47,7 +47,7 @@ static bool	check_pipe(t_Token *prev, t_Token *current)
 		&& (current->kind == TK_EOF || (current->kind == TK_OPERATOR
 		&& strcmp(current->word, "|") == 0)))
 	{
-		ft_putstr_fd(" syntax error near unexpected token `|'\n", STDERR_FILENO);
+		ft_putstr_fd("bash: syntax error near unexpected token `|'\n", STDERR_FILENO);
 		return (false);
 	}
 	return (true);
@@ -56,7 +56,7 @@ static bool	check_last_token(t_Token *prev)
 {
 	if (prev && (prev->kind == TK_OPERATOR || prev->kind == TK_REDIRECTION))
 	{
-		ft_putstr_fd(" syntax error near unexpected token `newline'\n", STDERR_FILENO);
+		ft_putstr_fd("bash: syntax error near unexpected token `newline'\n", STDERR_FILENO);
 		return (false);
 	}
 	return (true);

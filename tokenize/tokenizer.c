@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/07 23:17:32 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/09 20:03:37 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ static t_Token *new_token(char *word, t_TokenKind kind)
 static bool	is_operator(const char *str)
 {
 	// static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")", "<", ">", ">>"};
-	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")"};
+	static char	*const operators[] = {"||", "&&", "&", ";;", ";&", ";;&", "|&", "|", ";", "(", ")"};
 	size_t	i;
 	size_t	op_len;
 
@@ -109,7 +109,7 @@ void free_input(char **input)
 static t_Token	*operator(char **rest, char *line)
 {
 	// static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")", "<", ">", ">>"};
-	static char	*const operators[] = {"||", "&&", "&", ";", ";;", ";&", ";;&", "|", "|&", "(", ")"};
+	static char	*const operators[] = {"||", "&&", "&", ";;", ";&", ";;&", "|&", "|", ";", "(", ")"};
 	size_t	i;
 	size_t	op_len;
 	char	*op;

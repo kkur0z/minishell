@@ -6,15 +6,25 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 14:44:22 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/09 19:14:05 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/09 20:27:15 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+static bool	check_pipe(t_Token *prev, t_Token *current)
+{
+	if (current && strcmp(current->word, "|") == 0 && prev && prev->kind != TK_WORD)
+	{
+		ft_putstr_fd("bash: syntax error near unexpected token `|'\n", STDERR_FILENO);
+		return (false);
+	}
+	return (true);
+}
+
 static bool	check_operator(t_Token *prev, t_Token *current)
 {
-	if (prev && prev->kind == TK_OPERATOR
+	if (prev && prev->kind == TK_OPERATOR && strcmp(current->word, "|") != 0
 		&& (current->kind == TK_OPERATOR || current->kind == TK_EOF))
 	{
 		ft_putstr_fd("bash: syntax error near unexpected token `", STDERR_FILENO);
@@ -41,17 +51,7 @@ static bool	check_redirection(t_Token *prev, t_Token *current)
 	}
 	return (true);
 }
-static bool	check_pipe(t_Token *prev, t_Token *current)
-{
-	if (prev && strcmp(prev->word, "|") == 0
-		&& (current->kind == TK_EOF || (current->kind == TK_OPERATOR
-		&& strcmp(current->word, "|") == 0)))
-	{
-		ft_putstr_fd("bash: syntax error near unexpected token `|'\n", STDERR_FILENO);
-		return (false);
-	}
-	return (true);
-}
+
 static bool	check_last_token(t_Token *prev)
 {
 	if (prev && (prev->kind == TK_OPERATOR || prev->kind == TK_REDIRECTION))
@@ -71,11 +71,11 @@ bool	is_valid_token_sequence(t_Token *tokens)
 	prev = NULL;
 	while (current && current->kind != TK_EOF)
 	{
+		if (check_pipe(prev, current) == false)
+			return (false);
 		if (check_operator(prev, current) == false)
 			return (false);
 		if (check_redirection(prev, current) == false)
-			return (false);
-		if (check_pipe(prev, current) == false)
 			return (false);
 		prev = current;
 		current = current->next;

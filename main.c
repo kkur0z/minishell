@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/10 17:52:17 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/10 21:54:55 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int	execute_ast(t_ASTNode *ast, char ***env, t_shell_state *shell_state)
 	}
 	else if (ast->type == NODE_PIPE)
 	{
-		execute_pipe(ast, *env, shell_state);
+		return (execute_pipe(ast, *env, shell_state));
 	}
 	else if (ast->type == NODE_SEQUENCE)
 	{
@@ -53,7 +53,7 @@ int	init_input(char *input, char ***env, t_shell_state *shell_state)
 	tokens = tokenizer(input);
 	if (!tokens)
 	{
-		printf("Error: Tokenization failed\n");
+		// printf("Error: Tokenization failed\n");
 		free(input);
 		shell_state->last_exit_status = 1;
 		return (1);
@@ -61,7 +61,7 @@ int	init_input(char *input, char ***env, t_shell_state *shell_state)
 	ast = parse_list(&tokens);
 	if (!ast)
 	{
-		printf("Error: Parsing failed\n");
+		// printf("Error: Parsing failed\n");
 		free_tokens(tokens);
 		free(input);
 		shell_state->last_exit_status = 1;

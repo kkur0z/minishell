@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/10 19:10:21 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/10 21:53:47 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,28 +55,31 @@ void	cd_command(char **args, t_shell_state *shell_state)
 
 void	echo_command(char **args, t_shell_state *shell_state)
 {
-	int	i;
-	int	no_newline;
+	int		i;
+	char	*expanded_value;
 
 	i = 1;
-	no_newline = 0;
-	if (args[i] != NULL && ft_strncmp(args[i], "-n", 2) == 0)
-	{
-		no_newline = 1;
-		i++;
-	}
 	while (args[i] != NULL)
 	{
 		if (ft_strncmp(args[i], "$?", 2) == 0)
-			printf("%d", shell_state->last_exit_status);
+		{
+			free(args[i]);
+			args[i] = ft_itoa(shell_state->last_exit_status);
+		}
+		else if (args[i][0] == '$')
+		{
+			expanded_value = expand_variable(args[i]);
+			free(args[i]);
+			if (expanded_value)
+				args[i] = ft_strdup(expanded_value);
+			else
+				args[i] = ft_strdup("");
+		}
 		else
 			printf("%s", expand_variable(args[i]));
-		if (args[i + 1] != NULL)
-			printf(" ");
 		i++;
 	}
-	if (!no_newline)
-		printf("\n");
+	execute_command(args);
 }
 
 int	node_command(t_ASTNode *cmd, char ***env, t_shell_state *shell_state)

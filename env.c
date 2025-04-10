@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/10 17:53:32 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/10 21:54:40 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,24 +58,30 @@ int	export_command(char **args, char ***env, t_shell_state *shell_state)
 {
 	char	*key;
 	char	*value;
+	int		i;
 
+	i = 1;
 	if (!args[1])
 	{
 		print_env(*env);
 		shell_state->last_exit_status = 0;
 	}
-	else if (parse_export(args[1], &key, &value))
+	while (args[i])
 	{
-		set_env_var(env, key, args[1], shell_state);
-		free(key);
-		free(value);
-		shell_state->last_exit_status = 0;
-	}
-	else
-	{
-		shell_state->last_exit_status = 1;
-		printf("Invalid export format\n");
-		return (0);
+		if (parse_export(args[i], &key, &value))
+		{
+			set_env_var(env, key, args[i]);
+			free(key);
+			free(value);
+			shell_state->last_exit_status = 0;
+		}
+		else
+		{
+			shell_state->last_exit_status = 1;
+			printf("Invalid export format\n");
+			return (0);
+		}
+		i++;
 	}
 	return (1);
 }

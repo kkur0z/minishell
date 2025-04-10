@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/28 21:18:53 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/10 18:16:33 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,7 +96,7 @@ t_ASTNode *parse_list(t_Token **token) {
 		*token = (*token)->next;
 		t_ASTNode *right = parse_pipeline(token);
 		if (!right) {
-			fprintf(stderr, "Syntax error: expected command after operator\n");
+			// fprintf(stderr, "Syntax error: expected command after operator\n");
 			*token = tmp;
 			return left;
 		}

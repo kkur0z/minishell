@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/09 20:03:37 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/10 19:20:24 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -220,6 +220,22 @@ static t_Token	*word(char **rest, char *line)
 	return (new_token(word, TK_WORD));
 }
 
+int	token_counter(t_Token *current, t_TokenKind tk_kind)
+{
+	int		tk_count;
+	
+	if (!current)
+		return (0);
+	tk_count = 0;
+	while (current && current->kind != TK_EOF)
+	{
+		if ((tk_kind && current->kind == tk_kind) || tk_kind == TK_EOF)
+			tk_count++;
+		current = current->next;
+	}
+	return (tk_count);
+}
+
 t_Token *tokenizer(char *line)
 {
 	t_Token head;
@@ -227,19 +243,15 @@ t_Token *tokenizer(char *line)
 
 	head.next = NULL;
 	token = &head;
-	// i = 0;
 
 	while (*line)
     {
 		while (*line && is_blank(*line))
 			line++;
-        if (is_operator(line)) {
+        if (is_operator(line))
             token = token->next = operator(&line, line);
-			// printf("operator\n");
-		}
-		else if (is_redirection(line)) {
+		else if (is_redirection(line))
 			token = token->next = redirection(&line, line);
-		}
         else if (is_word(line))
 		{
             token = token->next = word(&line, line);
@@ -255,7 +267,8 @@ t_Token *tokenizer(char *line)
 	}
 	token->next = new_token(NULL, TK_EOF);
 	// free_input(input);
-	if (is_valid_token_sequence(head.next) == false)
+	// printf("tk_count: %d\n", token_counter(head.next));
+	if (is_valid_token_sequence(head.next, token_counter(head.next, TK_EOF)) == false)
 	{
 		free_tokens(head.next);
 		return (NULL);

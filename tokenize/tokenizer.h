@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/07 23:17:13 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/10 18:52:01 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,10 +31,10 @@ typedef	enum	e_TokenKind {
 }	t_TokenKind;
 
 typedef struct s_Token {
-  char  *word;
-  t_TokenKind kind;
-  struct s_Token  *next; 
-} t_Token;
+	char  			*word;
+	t_TokenKind 	kind;
+	struct s_Token  *next; 
+}	t_Token;
 
 // char	**split_input(const char *input);
 bool	is_blank(char c);
@@ -46,6 +46,9 @@ void	free_tokens(t_Token *token);
 void	show_tokens(t_Token *token);
 char	**free_strs(char **strs, size_t i);
 
+// utils
+int	token_counter(t_Token *current, t_TokenKind tk_kind);
+
 // is_valid_token_sequence
-bool	is_valid_token_sequence(t_Token *tokens);
+bool	is_valid_token_sequence(t_Token *tokens, int tk_counter);
 #endif

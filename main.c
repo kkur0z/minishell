@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/07 23:19:41 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/10 17:30:50 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	init_input(char *input, char ***env)
 	ast = parse_list(&tokens);
 	if (!ast)
 	{
-		printf("Error: Parsing failed\n");
+		// printf("Error: Parsing failed\n");
 		free_tokens(tokens);
 		free(input);
 		return (1);

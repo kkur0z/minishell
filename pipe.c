@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 21:39:14 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 17:35:53 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/10 19:07:42 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,8 @@ int	**setup_pipes(int len)
 	return (pipefd);
 }
 
-void	fork_and_execute(int i, int **pipefd, t_ASTNode *ast, char **env)
+void	fork_and_execute(int i, int **pipefd, t_ASTNode *ast, char **env,
+		t_shell_state *shell_state)
 {
 	int	j;
 	int	len;
@@ -50,9 +51,9 @@ void	fork_and_execute(int i, int **pipefd, t_ASTNode *ast, char **env)
 		j++;
 	}
 	if (i == 0)
-		execute_ast(ast->left, &env);
+		execute_ast(ast->left, &env, shell_state);
 	else
-		execute_ast(ast->right, &env);
+		execute_ast(ast->right, &env, shell_state);
 	exit(0);
 }
 
@@ -83,7 +84,8 @@ void	close_pipe(int **pipefd, pid_t *pid)
 	}
 }
 
-void	run_pipe(pid_t *pid, int **pipefd, t_ASTNode *ast, char **env)
+void	run_pipe(pid_t *pid, int **pipefd, t_ASTNode *ast, char **env,
+		t_shell_state *shell_state)
 {
 	int	i;
 	int	len;
@@ -94,7 +96,7 @@ void	run_pipe(pid_t *pid, int **pipefd, t_ASTNode *ast, char **env)
 	{
 		pid[i] = fork();
 		if (pid[i] == 0)
-			fork_and_execute(i, pipefd, ast, env);
+			fork_and_execute(i, pipefd, ast, env, shell_state);
 		else if (pid[i] < 0)
 		{
 			perror("fork failed");
@@ -104,7 +106,7 @@ void	run_pipe(pid_t *pid, int **pipefd, t_ASTNode *ast, char **env)
 	}
 }
 
-int	execute_pipe(t_ASTNode *ast, char **env)
+int	execute_pipe(t_ASTNode *ast, char **env, t_shell_state *shell_state)
 {
 	pid_t	*pid;
 	int		**pipefd;
@@ -120,7 +122,7 @@ int	execute_pipe(t_ASTNode *ast, char **env)
 		free(pid);
 		return (1);
 	}
-	run_pipe(pid, pipefd, ast, env);
+	run_pipe(pid, pipefd, ast, env, shell_state);
 	close_pipe(pipefd, pid);
 	free(pipefd);
 	free(pid);

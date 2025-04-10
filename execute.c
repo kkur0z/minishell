@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:22:28 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 16:24:41 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/10 17:51:03 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,7 +99,7 @@ void	execute_child_process(char **args)
 	}
 }
 
-int	execute_command(char **args)
+int	execute_command(char **args, t_shell_state *shell_state)
 {
 	pid_t	pid;
 	int		status;
@@ -115,9 +115,9 @@ int	execute_command(char **args)
 	{
 		waitpid(pid, &status, 0);
 		if (WIFEXITED(status))
-			g_last_exit_status = WEXITSTATUS(status);
+			shell_state->last_exit_status = WEXITSTATUS(status);
 		else if (WIFSIGNALED(status))
-			g_last_exit_status = 128 + WTERMSIG(status);
+			shell_state->last_exit_status = 128 + WTERMSIG(status);
 	}
 	return (0);
 }

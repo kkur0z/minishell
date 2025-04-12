@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/10 21:54:55 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/12 22:52:57 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	init_input(char *input, char ***env, t_shell_state *shell_state)
 	{
 		// printf("Error: Tokenization failed\n");
 		free(input);
-		shell_state->last_exit_status = 1;
+		shell_state->last_exit_status = 2;
 		return (1);
 	}
 	ast = parse_list(&tokens);

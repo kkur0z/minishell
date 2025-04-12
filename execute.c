@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:22:28 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/10 17:51:03 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/12 22:50:27 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -90,12 +90,12 @@ void	execute_child_process(char **args)
 	if (!full_path)
 	{
 		perror("minishell: command not found");
-		exit(EXIT_FAILURE);
+		exit(127);
 	}
 	if (execve(full_path, args, environ) == -1)
 	{
 		perror("minishell");
-		exit(EXIT_FAILURE);
+		exit(127);
 	}
 }
 

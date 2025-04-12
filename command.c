@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/10 21:53:47 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/12 22:45:13 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ void	echo_command(char **args, t_shell_state *shell_state)
 			printf("%s", expand_variable(args[i]));
 		i++;
 	}
-	execute_command(args);
+	execute_command(args, shell_state);
 }
 
 int	node_command(t_ASTNode *cmd, char ***env, t_shell_state *shell_state)

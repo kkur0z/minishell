@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/10 21:54:40 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/12 22:40:22 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,7 @@ int	export_command(char **args, char ***env, t_shell_state *shell_state)
 	{
 		if (parse_export(args[i], &key, &value))
 		{
-			set_env_var(env, key, args[i]);
+			set_env_var(env, key, args[i], shell_state);
 			free(key);
 			free(value);
 			shell_state->last_exit_status = 0;

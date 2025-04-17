@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:38:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/28 21:21:21 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/17 12:18:33 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	apply_heredoc(t_redir_node *heredoc, bool *error);
 // redirects.c
 int		open_redirfile(t_redir_node *redir);
 void	set_target_fd(t_redir_node *redir);
-int		stash_fd(t_redir_node *redir);
+int		stash_fd(t_redir_node *redir, t_redirects *redirects);
 void	apply_redirections(t_ASTNode *cmd, t_redir_node **curr, bool *error);
 int		redirects(t_ASTNode *cmd);
 

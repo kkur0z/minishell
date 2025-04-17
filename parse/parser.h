@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:17 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/28 21:18:35 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/17 12:10:27 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define PARSER_H
 
 #include "../tokenize/tokenizer.h"
+# define MAX_FD_TRACKED 10
 
 typedef enum e_NodeType {
 	NODE_COMMAND,
@@ -44,6 +45,7 @@ typedef struct s_redir_node {
 typedef struct s_redirects {
 	t_redir_node	*head;
 	size_t			count;
+	bool			fd_stash_status[MAX_FD_TRACKED];
 }	t_redirects;
 
 typedef struct s_ASTNode {

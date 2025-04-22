@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:04:20 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/28 21:19:59 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/17 11:58:23 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void	handle_heredoc(t_ASTNode *cmd, t_redir_node **curr, bool *error)
 			set_target_fd(*curr);
 			if (open_redirfile(*curr) == -1)
 				*error = true;
-			if (stash_fd(*curr) == -1)
+			if (stash_fd(*curr, cmd->redirects) == -1)
 				*error = true;
 		}
 		*curr = (*curr)->next;

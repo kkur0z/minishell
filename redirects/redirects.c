@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:02:35 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/26 19:08:11 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/17 11:55:23 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,9 +45,12 @@ void	set_target_fd(t_redir_node *redir)
 		redir->target_fd = STDERR_FILENO;
 }
 
-int		stash_fd(t_redir_node *redir)
+int		stash_fd(t_redir_node *redir, t_redirects *redirects)
 {
-	if (redir->target_fd != -1)
+	bool	*already_stashed;
+
+	already_stashed = redirects->fd_stash_status;
+	if (redir->target_fd != -1 && !already_stashed[redir->target_fd])
 	{
 		redir->stashed_fd = dup(redir->target_fd);
 		if (redir->stashed_fd == -1)
@@ -55,7 +58,10 @@ int		stash_fd(t_redir_node *redir)
 			perror("dup");
 			return (-1);
 		}
+		already_stashed[redir->target_fd] = true;
 	}
+	else
+		redir->stashed_fd = -1;
 	return (0);
 }
 void	apply_redirections(t_ASTNode *cmd, t_redir_node **curr, bool *error)
@@ -70,7 +76,7 @@ void	apply_redirections(t_ASTNode *cmd, t_redir_node **curr, bool *error)
 				*error = true;
 			else
 			{
-				if (stash_fd(*curr) == -1)
+				if (stash_fd(*curr, cmd->redirects) == -1)
 					*error = true;
 				else if (dup2((*curr)->file_fd, (*curr)->target_fd) == -1)
 				{

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 14:56:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/28 21:19:19 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/17 11:57:34 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,19 @@
 t_redirects	*init_redirects(void)
 {
 	t_redirects	*redirects;
+	size_t		i;
 	
 	redirects = (t_redirects *)malloc(sizeof(t_redirects));
 	if (!redirects)
 		return (NULL);
 	redirects->head = NULL;
 	redirects->count = 0;
+	i = 0;
+	while (i < MAX_FD_TRACKED) 
+	{
+		redirects->fd_stash_status[i] = false;
+		i++;
+	}
 	return (redirects);
 }
 

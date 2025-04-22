@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/04 22:18:39 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/12 22:40:22 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,8 @@ void	free_env(char **env)
 	free(env);
 }
 
-int	set_env_var(char ***env, const char *key, const char *value)
+int	set_env_var(char ***env, const char *key, const char *value,
+		t_shell_state *shell_state)
 {
 	int		key_len;
 	int		i;
@@ -49,11 +50,11 @@ int	set_env_var(char ***env, const char *key, const char *value)
 	new_env[i] = ft_strdup(value);
 	new_env[i + 1] = NULL;
 	*env = new_env;
-	g_last_exit_status = 0;
+	shell_state->last_exit_status = 0;
 	return (1);
 }
 
-int	export_command(char **args, char ***env)
+int	export_command(char **args, char ***env, t_shell_state *shell_state)
 {
 	char	*key;
 	char	*value;
@@ -63,20 +64,20 @@ int	export_command(char **args, char ***env)
 	if (!args[1])
 	{
 		print_env(*env);
-		g_last_exit_status = 0;
+		shell_state->last_exit_status = 0;
 	}
 	while (args[i])
 	{
 		if (parse_export(args[i], &key, &value))
 		{
-			set_env_var(env, key, args[i]);
+			set_env_var(env, key, args[i], shell_state);
 			free(key);
 			free(value);
-			g_last_exit_status = 0;
+			shell_state->last_exit_status = 0;
 		}
 		else
 		{
-			g_last_exit_status = 1;
+			shell_state->last_exit_status = 1;
 			printf("Invalid export format\n");
 			return (0);
 		}
@@ -110,14 +111,14 @@ void	remove_env_variable(char *var_name, char ***env)
 	}
 }
 
-int	unset_command(char **args, char ***env)
+int	unset_command(char **args, char ***env, t_shell_state *shell_state)
 {
 	int	i;
 
 	if (!args[1])
 	{
 		printf("unset: not enough arguments\n");
-		g_last_exit_status = 1;
+		shell_state->last_exit_status = 1;
 		return (0);
 	}
 	i = 1;
@@ -126,12 +127,12 @@ int	unset_command(char **args, char ***env)
 		if (!is_valid_identifier(args[i]))
 		{
 			printf("unset: `%s`: not a valid identifier\n", args[i]);
-			g_last_exit_status = 1;
+			shell_state->last_exit_status = 1;
 		}
 		else
 			remove_env_variable(args[i], env);
 		i++;
 	}
-	g_last_exit_status = 0;
+	shell_state->last_exit_status = 0;
 	return (1);
 }

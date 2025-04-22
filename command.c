@@ -6,10 +6,9 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/06 14:07:33 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/12 22:45:13 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "minishell.h"
 
@@ -28,7 +27,7 @@ void	free_split(char **array_string)
 	free(array_string);
 }
 
-void	cd_command(char **args)
+void	cd_command(char **args, t_shell_state *shell_state)
 {
 	const char	*dir;
 
@@ -38,7 +37,7 @@ void	cd_command(char **args)
 		if (!dir)
 		{
 			perror("minishell: cd: HOME not set");
-			g_last_exit_status = 1;
+			shell_state->last_exit_status = 1;
 			return ;
 		}
 	}
@@ -47,13 +46,14 @@ void	cd_command(char **args)
 	if (chdir(dir) != 0)
 	{
 		perror("minishell:cd");
-		g_last_exit_status = 1;
+		shell_state->last_exit_status = 1;
+		return ;
 	}
 	else
-		g_last_exit_status = 0;
+		shell_state->last_exit_status = 0;
 }
 
-void	echo_command(char **args)
+void	echo_command(char **args, t_shell_state *shell_state)
 {
 	int		i;
 	char	*expanded_value;
@@ -64,7 +64,7 @@ void	echo_command(char **args)
 		if (ft_strncmp(args[i], "$?", 2) == 0)
 		{
 			free(args[i]);
-			args[i] = ft_itoa(g_last_exit_status);
+			args[i] = ft_itoa(shell_state->last_exit_status);
 		}
 		else if (args[i][0] == '$')
 		{
@@ -79,10 +79,10 @@ void	echo_command(char **args)
 			printf("%s", expand_variable(args[i]));
 		i++;
 	}
-	execute_command(args);
+	execute_command(args, shell_state);
 }
 
-int	node_command(t_ASTNode *cmd, char ***env)
+int	node_command(t_ASTNode *cmd, char ***env, t_shell_state *shell_state)
 {
 	char	**args;
 
@@ -90,15 +90,15 @@ int	node_command(t_ASTNode *cmd, char ***env)
 	if (ft_strncmp(args[0], "exit", 5) == 0)
 		return (1);
 	else if (ft_strncmp(args[0], "unset", 5) == 0)
-		unset_command(args, env);
+		unset_command(args, env, shell_state);
 	else if (ft_strncmp(args[0], "export", 6) == 0)
-		export_command(args, env);
+		export_command(args, env, shell_state);
 	else if (ft_strncmp(args[0], "cd", 2) == 0)
-		cd_command(args);
+		cd_command(args, shell_state);
 	else if (ft_strncmp(args[0], "echo", 4) == 0)
-		echo_command(args);
+		echo_command(args, shell_state);
 	else
-		execute_command(args);
+		execute_command(args, shell_state);
 	reset_redirects(cmd);
 	return (0);
 }

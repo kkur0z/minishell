@@ -3,30 +3,30 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/10 17:30:50 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/12 22:52:57 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	execute_ast(t_ASTNode *ast, char ***env)
+int	execute_ast(t_ASTNode *ast, char ***env, t_shell_state *shell_state)
 {
 	if (ast->type == NODE_COMMAND && redirects(ast) == 0)
 	{
 		// if (redirects(ast) == 0)
-		return (node_command(ast, env));
+		return (node_command(ast, env, shell_state));
 	}
 	else if (ast->type == NODE_PIPE)
 	{
-		return execute_pipe(ast, *env);
+		return (execute_pipe(ast, *env, shell_state));
 	}
 	else if (ast->type == NODE_SEQUENCE)
 	{
-		execute_ast(ast->left, env);
-		execute_ast(ast->right, env);
+		execute_ast(ast->left, env, shell_state);
+		execute_ast(ast->right, env, shell_state);
 	}
 	else
 	{
@@ -34,7 +34,6 @@ int	execute_ast(t_ASTNode *ast, char ***env)
 	}
 	return (0);
 }
-int		g_last_exit_status = 0;
 
 void	sigint_handler(int signum)
 {
@@ -45,7 +44,7 @@ void	sigint_handler(int signum)
 	rl_redisplay();
 }
 
-int	init_input(char *input, char ***env)
+int	init_input(char *input, char ***env, t_shell_state *shell_state)
 {
 	t_Token		*tokens;
 	t_ASTNode	*ast;
@@ -56,6 +55,7 @@ int	init_input(char *input, char ***env)
 	{
 		// printf("Error: Tokenization failed\n");
 		free(input);
+		shell_state->last_exit_status = 2;
 		return (1);
 	}
 	ast = parse_list(&tokens);
@@ -64,9 +64,10 @@ int	init_input(char *input, char ***env)
 		// printf("Error: Parsing failed\n");
 		free_tokens(tokens);
 		free(input);
+		shell_state->last_exit_status = 1;
 		return (1);
 	}
-	if (execute_ast(ast, env) == 1)
+	if (execute_ast(ast, env, shell_state) == 1)
 		return (2);
 	free_tokens(tokens);
 	free(input);
@@ -83,10 +84,12 @@ void	set_signal(int argc, char **argv)
 
 int	main(int argc, char **argv, char **envp)
 {
-	char	*input;
-	char	**env;
-	int		res;
+	char			*input;
+	char			**env;
+	int				res;
+	t_shell_state	shell_state;
 
+	shell_state.last_exit_status = 0;
 	env = duplicate_env(envp);
 	set_signal(argc, argv);
 	while (1)
@@ -99,7 +102,7 @@ int	main(int argc, char **argv, char **envp)
 		}
 		if (*input)
 		{
-			res = init_input(input, &env);
+			res = init_input(input, &env, &shell_state);
 			if (res == 1)
 				continue ;
 			else if (res == 2)

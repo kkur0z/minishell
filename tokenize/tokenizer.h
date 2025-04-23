@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/10 18:52:01 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/23 23:12:56 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,7 @@ typedef	enum	e_TokenKind {
 typedef struct s_Token {
 	char  			*word;
 	t_TokenKind 	kind;
+	char			quote_type;
 	struct s_Token  *next; 
 }	t_Token;
 

@@ -6,13 +6,13 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/10 19:20:24 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/23 23:17:34 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static t_Token *new_token(char *word, t_TokenKind kind)
+static t_Token *new_token(char *word, t_TokenKind kind, char quote_type)
 {
 	t_Token *token;
 
@@ -36,8 +36,8 @@ static t_Token *new_token(char *word, t_TokenKind kind)
 	else
 		token->word = NULL;
 	token->kind = kind;
+	token->quote_type = quote_type;
 	token->next = NULL;
-	// printf("token->word: %s\n", token->word);
 	return (token);
 }
 
@@ -124,7 +124,7 @@ static t_Token	*operator(char **rest, char *line)
 			if (!op)
 				printf("strdup error\n");
 			*rest = line + op_len;
-			return (new_token(op, TK_OPERATOR));		
+			return (new_token(op, TK_OPERATOR, '\0'));		
 		}
 		i++;
 	}
@@ -149,7 +149,7 @@ static t_Token	*redirection(char **rest, char *line)
 			if (!op)
 				printf("strdup error\n");
 			*rest = line + op_len;
-			return (new_token(op, TK_REDIRECTION));		
+			return (new_token(op, TK_REDIRECTION, '\0'));		
 		}
 		i++;
 	}
@@ -184,32 +184,14 @@ static t_Token	*word(char **rest, char *line)
 	char		*start;
 	char		*word;
 	int			quote_removed;
+	char		quote_type;
 
+	quote_type = '\0';
 	start = line;
 	while (*line && !is_metacharacter(*line))
-	{
-		// line = quote_removal((char *)start, line);
-		// if (*line == '\'' || *line == '"')
-		// {
-		// 	quote = *line;
-		// 	// printf("quote: %c\n", quote);
-		// 	start++;
-		// 	line++;
-		// 	while (*line && *line != quote)
-		// 		line++;
-		// 	// ToDo: error when quote is not closed
-		// 	if (!*line)
-		// 	{
-		// 		printf("error: quote not closed...\n");
-		// 		break ;
-		// 	} //
-		// 	if (*line == quote)
-		// 		break ;
-		// }
-		// else
-		// 	line++;
 		line++;
-	}
+	if (*start == '\'' || *start == '"')
+		quote_type = *start;
 	quote_removed = quote_removal(&start, &line);
 	word = strndup(start, line - start);
 	if (quote_removed != 0)
@@ -217,7 +199,7 @@ static t_Token	*word(char **rest, char *line)
 	if (word == NULL)
 		printf("strndup error\n");
 	*rest = line;
-	return (new_token(word, TK_WORD));
+	return (new_token(word, TK_WORD, quote_type));
 }
 
 int	token_counter(t_Token *current, t_TokenKind tk_kind)
@@ -265,7 +247,7 @@ t_Token *tokenizer(char *line)
 			return (NULL);
 		}
 	}
-	token->next = new_token(NULL, TK_EOF);
+	token->next = new_token(NULL, TK_EOF, '\0');
 	// free_input(input);
 	// printf("tk_count: %d\n", token_counter(head.next));
 	if (is_valid_token_sequence(head.next, token_counter(head.next, TK_EOF)) == false)

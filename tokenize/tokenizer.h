@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/23 23:12:56 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/28 17:26:34 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,9 @@
 # include <unistd.h>
 # include <stdbool.h>
 # include <string.h>
+
+# define SINGLE_QUOTE '\''
+# define DOUBLE_QUOTE '"'
 
 typedef	enum	e_TokenKind {
 	TK_WORD,
@@ -52,4 +55,7 @@ int	token_counter(t_Token *current, t_TokenKind tk_kind);
 
 // is_valid_token_sequence
 bool	is_valid_token_sequence(t_Token *tokens, int tk_counter);
+
+// To be remeoved
+void	show_tokens(t_Token *token);
 #endif

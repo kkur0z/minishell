@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/23 23:17:34 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/28 17:31:44 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -179,27 +179,52 @@ int	quote_removal(char **start, char **line)
 	return (0);
 }
 
+char	*find_next_quote(char *line)
+{
+    char	quote_encountered;
+	
+	if (*line != SINGLE_QUOTE && *line != DOUBLE_QUOTE)
+		return (NULL);
+	else {
+		quote_encountered = *line;
+		line++;
+		while (*line && *line != quote_encountered)
+			line++;
+		if (!*line)
+		{
+			ft_putstr_fd("Error: unclosed quote", STDERR_FILENO);
+			return (NULL);
+		}
+		return (++line);
+	}
+}
+
 static t_Token	*word(char **rest, char *line)
 {
 	char		*start;
+	char		*end;
 	char		*word;
-	int			quote_removed;
-	char		quote_type;
+	char		*next;
 
-	quote_type = '\0';
 	start = line;
 	while (*line && !is_metacharacter(*line))
-		line++;
-	if (*start == '\'' || *start == '"')
-		quote_type = *start;
-	quote_removed = quote_removal(&start, &line);
-	word = strndup(start, line - start);
-	if (quote_removed != 0)
-		line++;
+	{
+		if (*line == SINGLE_QUOTE || *line == DOUBLE_QUOTE)
+		{
+			next = find_next_quote(line);
+			if (!next)
+				return (NULL);
+			line = next;
+		}
+		else
+			line++;
+    }
+	end = line;
+	word = strndup(start, end - start);
 	if (word == NULL)
 		printf("strndup error\n");
-	*rest = line;
-	return (new_token(word, TK_WORD, quote_type));
+	*rest = end;
+	return (new_token(word, TK_WORD, '\0'));
 }
 
 int	token_counter(t_Token *current, t_TokenKind tk_kind)
@@ -237,7 +262,11 @@ t_Token *tokenizer(char *line)
         else if (is_word(line))
 		{
             token = token->next = word(&line, line);
-			// printf("word\n");
+			if (token == NULL)
+			{
+				free_tokens(head.next);
+				return (NULL);
+			}
 		}
 		else if (head.next)
 			line++;

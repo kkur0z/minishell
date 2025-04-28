@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/12 22:52:57 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/28 17:31:30 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,6 +51,7 @@ int	init_input(char *input, char ***env, t_shell_state *shell_state)
 
 	add_history(input);
 	tokens = tokenizer(input);
+	// show_tokens(tokens);
 	if (!tokens)
 	{
 		// printf("Error: Tokenization failed\n");
@@ -59,6 +60,7 @@ int	init_input(char *input, char ***env, t_shell_state *shell_state)
 		return (1);
 	}
 	ast = parse_list(&tokens);
+	// print_ast(ast, 0);
 	if (!ast)
 	{
 		// printf("Error: Parsing failed\n");

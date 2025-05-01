@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/26 00:46:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/01 21:17:49 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/01 21:55:35 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,10 +32,7 @@ void	append_char(char **s, char c)
 	new[size - 2] = c;
 	new[size - 1] = '\0';
 	if (*s)
-	{
 		free(*s);
-		printf("*s freed\n");
-	}
 	*s = new;
 }
 

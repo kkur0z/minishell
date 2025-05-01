@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/28 17:31:30 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/01 21:13:07 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,16 @@ int	init_input(char *input, char ***env, t_shell_state *shell_state)
 		shell_state->last_exit_status = 1;
 		return (1);
 	}
+	expand(ast);
+	// printf("After expansion...\n");
+	// print_ast(ast, 0);
 	if (execute_ast(ast, env, shell_state) == 1)
+	{
+		free_AST(&ast);
+		free_tokens(tokens);
 		return (2);
+	}
+	free_AST(&ast);
 	free_tokens(tokens);
 	free(input);
 	return (0);

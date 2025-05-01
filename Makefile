@@ -15,8 +15,10 @@ SRCS		=	main.c\
 				parse/parse_redirects.c\
 				redirects/heredoc.c\
 				redirects/redirects_utils.c\
-				redirects/redirects.c
-				
+				redirects/redirects.c\
+				expand/expand.c\
+				expand/quote_removal.c
+
 
 OBJS 		=	$(SRCS:.c=.o)
 

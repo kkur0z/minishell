@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/28 17:31:44 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/01 21:14:19 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -155,28 +155,6 @@ static t_Token	*redirection(char **rest, char *line)
 	}
 	printf("Unexpected Operator\n");
 	return (NULL);
-}
-
-int	quote_removal(char **start, char **line)
-{
-	char	quote;
-
-	if (**start == '\'' || **start == '"')
-	{
-		quote = **start;
-		(*start)++;
-		*line = *start;
-		while (**line && **line != quote)
-			(*line)++;
-		if (**line == quote)
-			return (1);
-		else
-		{
-			printf("quote not closed...\n");
-			return (-1);
-		}
-	}
-	return (0);
 }
 
 char	*find_next_quote(char *line)

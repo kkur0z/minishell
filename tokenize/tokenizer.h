@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/28 17:26:34 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/30 00:10:29 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,6 +49,8 @@ void	free_tokens(t_Token *token);
 
 void	show_tokens(t_Token *token);
 char	**free_strs(char **strs, size_t i);
+
+bool	is_metacharacter(char c);
 
 // utils
 int	token_counter(t_Token *current, t_TokenKind tk_kind);

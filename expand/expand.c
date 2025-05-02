@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/26 00:46:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/01 21:55:35 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/03 00:34:03 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -153,7 +153,9 @@ void	expand_args(t_ASTNode *node)
 	char	*new_arg;
 	
 	i = 0;
-	while (node->args[i])
+	if (node->args == NULL)
+		return ;
+	while (node->args[i] != NULL)
 	{
 		// printf("node->args[%d]: [%s]\n", i, node->args[i]);
 		// printf("%s", node->args[i]);
@@ -164,19 +166,20 @@ void	expand_args(t_ASTNode *node)
 	}
 }
 
-// // ToDo: redirects expansion 
-// void	expand_redirects()
+// // ToDo: redirects expansion
+// void	expand_redirects(void)
 // {
 // }
 
 void	expand_var(t_ASTNode *node)
 {
-	if (!node)
-		return ;
-	expand_args(node);
+	if (node)
+		expand_args(node);
 	// expand_redirects(node->redirects);
-	expand_var(node->left);
-	expand_var(node->right);
+	if (node->left)
+		expand_var(node->left);
+	if (node->right)
+		expand_var(node->right);
 }
 
 void	expand_quote_removal(t_ASTNode *node)
@@ -184,8 +187,10 @@ void	expand_quote_removal(t_ASTNode *node)
 	if (!node)
 		return ;
 	quote_removal(node);
-	expand_quote_removal(node->left);
-	expand_quote_removal(node->right);
+	if (node->left)
+		expand_quote_removal(node->left);
+	if (node->right)
+		expand_quote_removal(node->right);
 }
 
 void	expand(t_ASTNode *node)
@@ -195,4 +200,3 @@ void	expand(t_ASTNode *node)
 	expand_var(node);
 	expand_quote_removal(node);
 }
-

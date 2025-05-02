@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   quote_removal.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 16:06:48 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/01 21:12:52 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/03 00:23:39 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,8 @@ void	quote_removal(t_ASTNode *node)
 	char	*new_arg;
 	
 	i = 0;
+	if(node->args == NULL)
+		return;
 	while (node->args[i])
 	{
 		new_arg = remove_quotes(node->args[i]);

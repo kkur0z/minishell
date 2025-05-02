@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/10 18:52:01 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/04/30 00:10:29 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,9 @@
 # include <stdbool.h>
 # include <string.h>
 
+# define SINGLE_QUOTE '\''
+# define DOUBLE_QUOTE '"'
+
 typedef	enum	e_TokenKind {
 	TK_WORD,
 	TK_OPERATOR,
@@ -33,6 +36,7 @@ typedef	enum	e_TokenKind {
 typedef struct s_Token {
 	char  			*word;
 	t_TokenKind 	kind;
+	char			quote_type;
 	struct s_Token  *next; 
 }	t_Token;
 
@@ -46,9 +50,14 @@ void	free_tokens(t_Token *token);
 void	show_tokens(t_Token *token);
 char	**free_strs(char **strs, size_t i);
 
+bool	is_metacharacter(char c);
+
 // utils
 int	token_counter(t_Token *current, t_TokenKind tk_kind);
 
 // is_valid_token_sequence
 bool	is_valid_token_sequence(t_Token *tokens, int tk_counter);
+
+// To be remeoved
+void	show_tokens(t_Token *token);
 #endif

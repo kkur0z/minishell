@@ -6,13 +6,13 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/10 19:20:24 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/01 21:14:19 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static t_Token *new_token(char *word, t_TokenKind kind)
+static t_Token *new_token(char *word, t_TokenKind kind, char quote_type)
 {
 	t_Token *token;
 
@@ -36,8 +36,8 @@ static t_Token *new_token(char *word, t_TokenKind kind)
 	else
 		token->word = NULL;
 	token->kind = kind;
+	token->quote_type = quote_type;
 	token->next = NULL;
-	// printf("token->word: %s\n", token->word);
 	return (token);
 }
 
@@ -124,7 +124,7 @@ static t_Token	*operator(char **rest, char *line)
 			if (!op)
 				printf("strdup error\n");
 			*rest = line + op_len;
-			return (new_token(op, TK_OPERATOR));		
+			return (new_token(op, TK_OPERATOR, '\0'));		
 		}
 		i++;
 	}
@@ -149,7 +149,7 @@ static t_Token	*redirection(char **rest, char *line)
 			if (!op)
 				printf("strdup error\n");
 			*rest = line + op_len;
-			return (new_token(op, TK_REDIRECTION));		
+			return (new_token(op, TK_REDIRECTION, '\0'));		
 		}
 		i++;
 	}
@@ -157,67 +157,52 @@ static t_Token	*redirection(char **rest, char *line)
 	return (NULL);
 }
 
-int	quote_removal(char **start, char **line)
+char	*find_next_quote(char *line)
 {
-	char	quote;
-
-	if (**start == '\'' || **start == '"')
-	{
-		quote = **start;
-		(*start)++;
-		*line = *start;
-		while (**line && **line != quote)
-			(*line)++;
-		if (**line == quote)
-			return (1);
-		else
+    char	quote_encountered;
+	
+	if (*line != SINGLE_QUOTE && *line != DOUBLE_QUOTE)
+		return (NULL);
+	else {
+		quote_encountered = *line;
+		line++;
+		while (*line && *line != quote_encountered)
+			line++;
+		if (!*line)
 		{
-			printf("quote not closed...\n");
-			return (-1);
+			ft_putstr_fd("Error: unclosed quote", STDERR_FILENO);
+			return (NULL);
 		}
+		return (++line);
 	}
-	return (0);
 }
 
 static t_Token	*word(char **rest, char *line)
 {
 	char		*start;
+	char		*end;
 	char		*word;
-	int			quote_removed;
+	char		*next;
 
 	start = line;
 	while (*line && !is_metacharacter(*line))
 	{
-		// line = quote_removal((char *)start, line);
-		// if (*line == '\'' || *line == '"')
-		// {
-		// 	quote = *line;
-		// 	// printf("quote: %c\n", quote);
-		// 	start++;
-		// 	line++;
-		// 	while (*line && *line != quote)
-		// 		line++;
-		// 	// ToDo: error when quote is not closed
-		// 	if (!*line)
-		// 	{
-		// 		printf("error: quote not closed...\n");
-		// 		break ;
-		// 	} //
-		// 	if (*line == quote)
-		// 		break ;
-		// }
-		// else
-		// 	line++;
-		line++;
-	}
-	quote_removed = quote_removal(&start, &line);
-	word = strndup(start, line - start);
-	if (quote_removed != 0)
-		line++;
+		if (*line == SINGLE_QUOTE || *line == DOUBLE_QUOTE)
+		{
+			next = find_next_quote(line);
+			if (!next)
+				return (NULL);
+			line = next;
+		}
+		else
+			line++;
+    }
+	end = line;
+	word = strndup(start, end - start);
 	if (word == NULL)
 		printf("strndup error\n");
-	*rest = line;
-	return (new_token(word, TK_WORD));
+	*rest = end;
+	return (new_token(word, TK_WORD, '\0'));
 }
 
 int	token_counter(t_Token *current, t_TokenKind tk_kind)
@@ -255,7 +240,11 @@ t_Token *tokenizer(char *line)
         else if (is_word(line))
 		{
             token = token->next = word(&line, line);
-			// printf("word\n");
+			if (token == NULL)
+			{
+				free_tokens(head.next);
+				return (NULL);
+			}
 		}
 		else if (head.next)
 			line++;
@@ -265,7 +254,7 @@ t_Token *tokenizer(char *line)
 			return (NULL);
 		}
 	}
-	token->next = new_token(NULL, TK_EOF);
+	token->next = new_token(NULL, TK_EOF, '\0');
 	// free_input(input);
 	// printf("tk_count: %d\n", token_counter(head.next));
 	if (is_valid_token_sequence(head.next, token_counter(head.next, TK_EOF)) == false)

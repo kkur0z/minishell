@@ -1,0 +1,198 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   expand.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/04/26 00:46:10 by kkurose           #+#    #+#             */
+/*   Updated: 2025/05/01 21:55:35 by kkurose          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../minishell.h"
+#include "expand.h"
+
+void	append_char(char **s, char c)
+{
+	size_t	size;
+	char	*new;
+
+	size = 2;
+	if (*s)
+		size += strlen(*s);
+	new = malloc(size);
+	if (!new)
+	{
+		ft_putstr_fd("malloc", STDERR_FILENO);
+		return ;
+	}
+	if (*s)
+		strlcpy(new, *s, size);
+	new[size - 2] = c;
+	new[size - 1] = '\0';
+	if (*s)
+		free(*s);
+	*s = new;
+}
+
+bool	is_variable(char *s)
+{
+	return (s[0] == '$' && (ft_isalnum(s[1]) || s[1] == '_'));
+}
+
+void	expand_variable_str(char **dst, char **rest, char *p)
+{
+	char	*name;
+	char	*value;
+
+	name = calloc(1, sizeof(char));
+	if (!name)
+	{
+		ft_putstr_fd("calloc", STDERR_FILENO);
+		return ;
+	}
+	p++;
+	append_char(&name, *p++);
+	while ((ft_isalnum(*p) || *p == '_'))
+		append_char(&name, *p++);
+	value = getenv(name);
+	free(name);
+	if (value)
+		while (*value)
+			append_char(dst, *value++);
+	*rest = p;
+}
+
+void	append_single_quote(char **dst, char **rest, char *p)
+{
+	if (*p == SINGLE_QUOTE)
+	{
+		append_char(dst, *p++);
+		while (*p != SINGLE_QUOTE)
+		{
+			if (*p == '\0')
+			{
+				ft_putstr_fd("Unclosed single quote", STDERR_FILENO);
+				return ;
+			}
+			append_char(dst, *p++);
+		}
+		append_char(dst, *p++);
+		*rest = p;
+	}
+	else
+		ft_putstr_fd("Expected single quote", STDERR_FILENO);
+}
+
+void	append_double_quote(char **dst, char **rest, char *p)
+{
+	if (*p == DOUBLE_QUOTE)
+	{
+		append_char(dst, *p++);
+		while (*p != DOUBLE_QUOTE)
+		{
+			if (*p == '\0')
+			{
+				ft_putstr_fd("Unclosed double quote", STDERR_FILENO);
+				return ;
+			}
+			else if (is_variable(p))
+				expand_variable_str(dst, &p, p);
+			else
+				append_char(dst, *p++);
+		}
+		append_char(dst, *p++);
+		*rest = p;
+	}
+	else
+		ft_putstr_fd("Expected double quote", STDERR_FILENO);
+}
+
+char	*expand_arg(char *arg)
+{
+	char	*new_word;
+	char	*p;
+
+	if (!arg)
+		return (NULL);
+	p = arg;
+	new_word = calloc(1, sizeof(char));
+	if (!new_word)
+	{
+		printf("malloc error\n");
+		return (NULL);
+	}
+	while (*p && !is_metacharacter(*p))
+	{
+		if (*p == SINGLE_QUOTE)
+		{
+			// printf("SINGLE_QUOTE caught\n");
+			append_single_quote(&new_word, &p, p);
+		}
+		else if (*p == DOUBLE_QUOTE)
+		{
+			// printf("DOUBLE_QUOTE caught\n");
+			append_double_quote(&new_word, &p, p);
+		}
+		else if (is_variable(p))
+		{
+			// printf("is_variable caught\n");
+			expand_variable_str(&new_word, &p, p);
+		}
+		else
+			append_char(&new_word, *p++);
+	}
+	free(arg);
+	return (new_word);
+}
+
+void	expand_args(t_ASTNode *node)
+{
+	int		i;
+	char	*new_arg;
+	
+	i = 0;
+	while (node->args[i])
+	{
+		// printf("node->args[%d]: [%s]\n", i, node->args[i]);
+		// printf("%s", node->args[i]);
+		new_arg = expand_arg(node->args[i]);
+   		// printf("-> %s\n", new_arg);
+		// free(node->args[i]);
+		node->args[i++] = new_arg;
+	}
+}
+
+// // ToDo: redirects expansion 
+// void	expand_redirects()
+// {
+// }
+
+void	expand_var(t_ASTNode *node)
+{
+	if (!node)
+		return ;
+	expand_args(node);
+	// expand_redirects(node->redirects);
+	expand_var(node->left);
+	expand_var(node->right);
+}
+
+void	expand_quote_removal(t_ASTNode *node)
+{
+	if (!node)
+		return ;
+	quote_removal(node);
+	expand_quote_removal(node->left);
+	expand_quote_removal(node->right);
+}
+
+void	expand(t_ASTNode *node)
+{
+	if (!node)
+		return ;
+	expand_var(node);
+	expand_quote_removal(node);
+}
+

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   command.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/12 22:45:13 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/01 21:48:53 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ void	cd_command(char **args, t_shell_state *shell_state)
 void	echo_command(char **args, t_shell_state *shell_state)
 {
 	int		i;
-	char	*expanded_value;
+	// char	*expanded_value;
 
 	i = 1;
 	while (args[i] != NULL)
@@ -66,17 +66,18 @@ void	echo_command(char **args, t_shell_state *shell_state)
 			free(args[i]);
 			args[i] = ft_itoa(shell_state->last_exit_status);
 		}
-		else if (args[i][0] == '$')
-		{
-			expanded_value = expand_variable(args[i]);
-			free(args[i]);
-			if (expanded_value)
-				args[i] = ft_strdup(expanded_value);
-			else
-				args[i] = ft_strdup("");
-		}
+		// else if (args[i][0] == '$')
+		// {
+		// 	expanded_value = expand_variable(args[i]);
+		// 	free(args[i]);
+		// 	if (expanded_value)
+		// 		args[i] = ft_strdup(expanded_value);
+		// 	else
+		// 		args[i] = ft_strdup("");
+		// }
 		else
-			printf("%s", expand_variable(args[i]));
+			// printf("%s", expand_variable(args[i]));
+			printf("%s", args[i]);
 		i++;
 	}
 	execute_command(args, shell_state);

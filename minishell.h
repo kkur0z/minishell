@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/10 17:53:56 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/04/29 23:18:25 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,7 @@
 # include "parse/parser.h"
 # include "redirects/redirects.h"
 # include "tokenize/tokenizer.h"
+# include "expand/expand.h"
 # include <signal.h>
 # include <stdio.h>
 # include <stdlib.h>

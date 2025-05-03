@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/03 10:08:20 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/03 23:03:17 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,44 @@ void	cd_command(char **args, t_shell_state *shell_state)
 		shell_state->last_exit_status = 0;
 }
 
+static void	process_exit_status(char **q, const char **src, char *status_str,
+		char *found)
+{
+	size_t	len;
+
+	len = found - *src;
+	ft_memcpy(*q, *src, len);
+	*q += len;
+	ft_memcpy(*q, status_str, ft_strlen(status_str));
+	*q += ft_strlen(status_str);
+	*src = found + 2;
+}
+
+char	*replace_exit_status(const char *src, int status)
+{
+	char	*status_str;
+	char	*result;
+	char	*q;
+	char	*found;
+
+	status_str = ft_itoa(status);
+	result = malloc(ft_strlen(src) + 20);
+	q = result;
+	if (!result || !status_str)
+		return (NULL);
+	while (*src)
+	{
+		found = ft_strnstr(src, "$?", ft_strlen(src));
+		if (!found)
+			break ;
+		process_exit_status(&q, &src, status_str, found);
+	}
+	if (*src)
+		ft_strncpy(q, src, ft_strlen(src));
+	free(status_str);
+	return (result);
+}
+
 void	echo_command(char **args, t_shell_state *shell_state)
 {
 	int		i;
@@ -61,15 +99,13 @@ void	echo_command(char **args, t_shell_state *shell_state)
 	char	var_name[256];
 	char	*env_val;
 
-	// char	*expanded_value;
 	i = 1;
 	while (args[i] != NULL)
 	{
-		// printf("args[%d]: %s\n", i, args[i]);
-		if (ft_strncmp(args[i], "$?", 2) == 0)
+		if (ft_strnstr(args[i], "$?", ft_strlen(args[i])) != NULL)
 		{
-			free(args[i]);
-			args[i] = ft_itoa(shell_state->last_exit_status);
+			args[i] = replace_exit_status(args[i],
+					shell_state->last_exit_status);
 		}
 		else if (args[i][0] == '$' && args[i][1] == '{')
 		{
@@ -90,18 +126,6 @@ void	echo_command(char **args, t_shell_state *shell_state)
 				}
 			}
 		}
-		// else if (args[i][0] == '$')
-		// {
-		// 	expanded_value = expand_variable(args[i]);
-		// 	free(args[i]);
-		// 	if (expanded_value)
-		// 		args[i] = ft_strdup(expanded_value);
-		// 	else
-		// 		args[i] = ft_strdup("");
-		// }
-		// else
-		// printf("%s", expand_variable(args[i]));
-		// printf("%s", args[i]);
 		i++;
 	}
 	execute_command(args, shell_state);

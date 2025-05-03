@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   command.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/01 21:48:53 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/03 10:08:20 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,15 +56,39 @@ void	cd_command(char **args, t_shell_state *shell_state)
 void	echo_command(char **args, t_shell_state *shell_state)
 {
 	int		i;
-	// char	*expanded_value;
+	char	*end;
+	int		var_len;
+	char	var_name[256];
+	char	*env_val;
 
+	// char	*expanded_value;
 	i = 1;
 	while (args[i] != NULL)
 	{
+		// printf("args[%d]: %s\n", i, args[i]);
 		if (ft_strncmp(args[i], "$?", 2) == 0)
 		{
 			free(args[i]);
 			args[i] = ft_itoa(shell_state->last_exit_status);
+		}
+		else if (args[i][0] == '$' && args[i][1] == '{')
+		{
+			end = strchr(args[i], '}');
+			if (end != NULL && end > args[i] + 2)
+			{
+				var_len = end - (args[i] + 2);
+				if (var_len < 255)
+				{
+					strncpy(var_name, args[i] + 2, var_len);
+					var_name[var_len] = '\0';
+					env_val = getenv(var_name);
+					free(args[i]);
+					if (env_val)
+						args[i] = ft_strdup(env_val);
+					else
+						args[i] = ft_strdup("");
+				}
+			}
 		}
 		// else if (args[i][0] == '$')
 		// {
@@ -75,9 +99,9 @@ void	echo_command(char **args, t_shell_state *shell_state)
 		// 	else
 		// 		args[i] = ft_strdup("");
 		// }
-		else
-			// printf("%s", expand_variable(args[i]));
-			printf("%s", args[i]);
+		// else
+		// printf("%s", expand_variable(args[i]));
+		// printf("%s", args[i]);
 		i++;
 	}
 	execute_command(args, shell_state);

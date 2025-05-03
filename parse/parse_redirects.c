@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 14:56:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/17 11:57:34 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/04 01:09:03 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,16 +75,16 @@ t_RedirType	set_redirtype(t_Token **token)
 
 void	add_redir_node(t_redirects *redirects, t_redir_node *new_node, t_Token **token)
 {
-	t_redir_node	*cur;
+	t_redir_node	*curr;
 
 	if (!redirects->head)
 		redirects->head = new_node;
 	else
 	{
-		cur = redirects->head;
-		while (cur->next)
-			cur = cur->next;
-		cur->next = new_node;
+		curr = redirects->head;
+		while (curr->next)
+			curr = curr->next;
+		curr->next = new_node;
 	}
 	redirects->count++;
 	(*token) = (*token)->next;
@@ -105,7 +105,6 @@ t_redirects	*parse_redirects(t_Token **token)
 	while (*token && (*token)->kind == TK_REDIRECTION)
 	{
 		type = set_redirtype(token);
-		// (*token) = (*token)->next;
 		if (!*token || (*token)->kind != TK_WORD)
 		{
 			printf("bash: syntax error near redirection symbol\n");
@@ -116,7 +115,6 @@ t_redirects	*parse_redirects(t_Token **token)
 		if (!new_node)
 			return (NULL);
 		add_redir_node(redirects, new_node, token);
-		// (*token) = (*token)->next
 	}
 	return (redirects);
 }

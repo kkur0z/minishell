@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:17 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/28 15:28:05 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/03 20:00:57 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,12 +56,16 @@ typedef struct s_ASTNode {
 	struct		s_ASTNode *right;
 }	t_ASTNode;
 
+// parser.c 
 t_redirects	*parse_redirects(t_Token **token);
 t_ASTNode	*parse_command(t_Token **token);
 t_ASTNode	*parse_pipeline(t_Token **token);
 t_ASTNode	*parse_list(t_Token **token);
 
+// parser_utils.c
 size_t		count_tokens(t_Token *token);
+size_t		count_strs(char **strs);
+void		merge_redirects(t_redirects **pre_cmd_redirects, t_redirects **redirects);
 void		free_redirects(t_redirects **redirects);
 void		free_AST(t_ASTNode **node);
 

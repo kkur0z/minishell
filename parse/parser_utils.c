@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/27 09:13:57 by kkurose           #+#    #+#             */
-/*   Updated: 2025/03/28 21:19:00 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/04 01:08:45 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,24 +35,50 @@ size_t	count_strs(char **strs)
 	return (count);
 }
 
+void	merge_redirects(t_redirects **pre_cmd_redirects, t_redirects **redirects)
+{
+	t_redir_node	*curr;
+
+	if (!pre_cmd_redirects || !*pre_cmd_redirects || !redirects)
+		return ;
+	if (*redirects)
+	{
+		curr = (*pre_cmd_redirects)->head;
+		while (curr && curr->next)
+			curr = curr->next;
+		curr->next = (*redirects)->head;
+		(*redirects)->head = (*pre_cmd_redirects)->head;
+		
+		(*pre_cmd_redirects)->head = NULL;
+		free(*pre_cmd_redirects);
+		*pre_cmd_redirects = NULL;
+	}
+	else
+	{
+		*redirects = *pre_cmd_redirects;
+		*pre_cmd_redirects = NULL;
+	}
+	return ;
+}
+
 void	free_redirects(t_redirects **redirects)
 {
-	t_redir_node	*cur;
+	t_redir_node	*curr;
 	t_redir_node	*next;
 
 	if (!redirects || !(*redirects))
 		return ;
 	
-	cur = (*redirects)->head;
-	while (cur)
+	curr = (*redirects)->head;
+	while (curr)
 	{
-		next = cur->next;
-		if (cur->filename)
-			free(cur->filename);
-		if (cur->delimiter)
-			free(cur->delimiter);
-		free(cur);
-		cur = next;
+		next = curr->next;
+		if (curr->filename)
+			free(curr->filename);
+		if (curr->delimiter)
+			free(curr->delimiter);
+		free(curr);
+		curr = next;
 	}
 	free(*redirects);
 	*redirects = NULL;

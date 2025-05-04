@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/04 17:15:43 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/04 17:21:26 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,7 +78,9 @@ void	export_command(char **args, char ***env, t_shell_state *shell_state)
 		else
 		{
 			shell_state->last_exit_status = 1;
-			printf("Invalid export format\n");
+			ft_putstr_fd("minishell: export: `", STDERR_FILENO);
+			ft_putstr_fd(args[i], STDERR_FILENO);
+			ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
 		}
 		i++;
 	}

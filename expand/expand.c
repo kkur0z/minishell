@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/26 00:46:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/03 00:34:03 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/04 22:07:58 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -166,16 +166,28 @@ void	expand_args(t_ASTNode *node)
 	}
 }
 
-// // ToDo: redirects expansion
-// void	expand_redirects(void)
-// {
-// }
+void	expand_redir_path(t_ASTNode *node)
+{
+	t_redir_node *curr;
+	
+	if (!node || !node->redirects || !node->redirects->head)
+		return ;
+	curr = node->redirects->head;
+	while (curr)
+	{
+		if (curr->filename)
+			curr->filename = expand_arg(curr->filename);
+        curr = curr->next;
+    }
+}
 
 void	expand_var(t_ASTNode *node)
 {
 	if (node)
+	{
 		expand_args(node);
-	// expand_redirects(node->redirects);
+		expand_redir_path(node);
+	}
 	if (node->left)
 		expand_var(node->left);
 	if (node->right)

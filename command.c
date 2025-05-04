@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/03 23:03:17 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/04 17:19:29 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,6 @@ void	cd_command(char **args, t_shell_state *shell_state)
 	{
 		perror("minishell:cd");
 		shell_state->last_exit_status = 1;
-		return ;
 	}
 	else
 		shell_state->last_exit_status = 0;
@@ -137,7 +136,7 @@ int	node_command(t_ASTNode *cmd, char ***env, t_shell_state *shell_state)
 
 	args = cmd->args;
 	if (ft_strncmp(args[0], "exit", 5) == 0)
-		return (1);
+		exit(1);
 	else if (ft_strncmp(args[0], "unset", 5) == 0)
 		unset_command(args, env, shell_state);
 	else if (ft_strncmp(args[0], "export", 6) == 0)
@@ -148,6 +147,6 @@ int	node_command(t_ASTNode *cmd, char ***env, t_shell_state *shell_state)
 		echo_command(args, shell_state);
 	else
 		execute_command(args, shell_state);
-	reset_redirects(cmd);
+	reset_redirects(cmd, shell_state);
 	return (0);
 }

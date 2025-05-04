@@ -3,36 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/01 21:13:07 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/04 17:21:18 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	execute_ast(t_ASTNode *ast, char ***env, t_shell_state *shell_state)
+void	execute_ast(t_ASTNode *ast, char ***env, t_shell_state *shell_state)
 {
-	if (ast->type == NODE_COMMAND && redirects(ast) == 0)
+	if (ast->type == NODE_COMMAND && redirects(ast, shell_state) == 0)
 	{
 		// if (redirects(ast) == 0)
-		return (node_command(ast, env, shell_state));
+		node_command(ast, env, shell_state);
 	}
 	else if (ast->type == NODE_PIPE)
 	{
-		return (execute_pipe(ast, *env, shell_state));
+		execute_pipe(ast, *env, shell_state);
 	}
 	else if (ast->type == NODE_SEQUENCE)
 	{
 		execute_ast(ast->left, env, shell_state);
 		execute_ast(ast->right, env, shell_state);
 	}
-	else
-	{
-		return (1);
-	}
-	return (0);
 }
 
 void	sigint_handler(int signum)
@@ -72,12 +67,7 @@ int	init_input(char *input, char ***env, t_shell_state *shell_state)
 	expand(ast);
 	// printf("After expansion...\n");
 	// print_ast(ast, 0);
-	if (execute_ast(ast, env, shell_state) == 1)
-	{
-		free_AST(&ast);
-		free_tokens(tokens);
-		return (2);
-	}
+	execute_ast(ast, env, shell_state);
 	free_AST(&ast);
 	free_tokens(tokens);
 	free(input);

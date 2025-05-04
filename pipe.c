@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 21:39:14 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/10 21:55:30 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/04 17:47:12 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,6 @@ void	fork_and_execute(int i, int **pipefd, t_ASTNode *ast, char **env,
 {
 	int	j;
 	int	len;
-	int	result;
 
 	len = 2;
 	if (i > 0)
@@ -52,12 +51,11 @@ void	fork_and_execute(int i, int **pipefd, t_ASTNode *ast, char **env,
 		j++;
 	}
 	if (i == 0)
-		result = execute_ast(ast->left, &env, shell_state);
+		execute_ast(ast->left, &env, shell_state);
 	else
-		result = execute_ast(ast->right, &env, shell_state);
-	if (result == 1)
-		exit(1);
-	exit(0);
+		execute_ast(ast->right, &env, shell_state);
+
+	exit(shell_state->last_exit_status);
 }
 
 int	close_pipe(int **pipefd, pid_t *pid)
@@ -69,10 +67,10 @@ int	close_pipe(int **pipefd, pid_t *pid)
 	close(pipefd[0][0]);
 	close(pipefd[0][1]);
 	waitpid(pid[0], &status, 0);
-	if (WIFEXITED(status) && WEXITSTATUS(status) == 1)
+	if (WIFEXITED(status) && WEXITSTATUS(status))
 		exit_flag = 1;
 	waitpid(pid[1], &status, 0);
-	if (WIFEXITED(status) && WEXITSTATUS(status) == 1)
+	if (WIFEXITED(status) && WEXITSTATUS(status))
 		exit_flag = 1;
 	free(pipefd[0]);
 	free(pipefd[1]);
@@ -101,25 +99,22 @@ void	run_pipe(pid_t *pid, int **pipefd, t_ASTNode *ast, char **env,
 	}
 }
 
-int	execute_pipe(t_ASTNode *ast, char **env, t_shell_state *shell_state)
+void	execute_pipe(t_ASTNode *ast, char **env, t_shell_state *shell_state)
 {
 	pid_t	*pid;
 	int		**pipefd;
-	int		exit_flag;
 
-	exit_flag = 0;
 	pid = malloc(sizeof(pid_t) * 2);
 	if (!pid)
-		return (1);
+		return ;
 	pipefd = setup_pipes(2);
 	if (!pipefd)
 	{
 		free(pid);
-		return (1);
+		return ;
 	}
 	run_pipe(pid, pipefd, ast, env, shell_state);
-	exit_flag = close_pipe(pipefd, pid);
+	shell_state->last_exit_status = close_pipe(pipefd, pid);
 	free(pipefd);
 	free(pid);
-	return (exit_flag);
 }

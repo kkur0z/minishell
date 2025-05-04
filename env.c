@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/04/12 22:40:22 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/04 17:21:26 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	set_env_var(char ***env, const char *key, const char *value,
 	return (1);
 }
 
-int	export_command(char **args, char ***env, t_shell_state *shell_state)
+void	export_command(char **args, char ***env, t_shell_state *shell_state)
 {
 	char	*key;
 	char	*value;
@@ -78,12 +78,12 @@ int	export_command(char **args, char ***env, t_shell_state *shell_state)
 		else
 		{
 			shell_state->last_exit_status = 1;
-			printf("Invalid export format\n");
-			return (0);
+			ft_putstr_fd("minishell: export: `", STDERR_FILENO);
+			ft_putstr_fd(args[i], STDERR_FILENO);
+			ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
 		}
 		i++;
 	}
-	return (1);
 }
 
 void	remove_env_variable(char *var_name, char ***env)
@@ -111,7 +111,7 @@ void	remove_env_variable(char *var_name, char ***env)
 	}
 }
 
-int	unset_command(char **args, char ***env, t_shell_state *shell_state)
+void	unset_command(char **args, char ***env, t_shell_state *shell_state)
 {
 	int	i;
 
@@ -119,7 +119,6 @@ int	unset_command(char **args, char ***env, t_shell_state *shell_state)
 	{
 		printf("unset: not enough arguments\n");
 		shell_state->last_exit_status = 1;
-		return (0);
 	}
 	i = 1;
 	while (args[i])
@@ -134,5 +133,4 @@ int	unset_command(char **args, char ***env, t_shell_state *shell_state)
 		i++;
 	}
 	shell_state->last_exit_status = 0;
-	return (1);
 }

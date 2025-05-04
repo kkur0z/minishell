@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   redirects.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:02:35 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/17 11:55:23 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/04 17:35:36 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ void	apply_redirections(t_ASTNode *cmd, t_redir_node **curr, bool *error)
 	}
 }
 
-int	redirects(t_ASTNode *cmd)
+int	redirects(t_ASTNode *cmd, t_shell_state *shell_state)
 {
 	t_redir_node	*curr;
 	bool			error;
@@ -107,7 +107,8 @@ int	redirects(t_ASTNode *cmd)
 		apply_redirections(cmd, &curr, &error);
 	if (error)
 	{
-		reset_redirects(cmd);
+		reset_redirects(cmd,shell_state);
+		shell_state->last_exit_status = 1;
 		return (-1);
 	}
 	return (0);

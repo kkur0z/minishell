@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 21:39:14 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/04 17:47:12 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/04 23:22:59 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	**setup_pipes(int len)
 	return (pipefd);
 }
 
-void	fork_and_execute(int i, int **pipefd, t_ASTNode *ast, char **env,
+void	fork_and_execute(int i, int **pipefd, t_ASTNode *ast,
 		t_shell_state *shell_state)
 {
 	int	j;
@@ -51,10 +51,9 @@ void	fork_and_execute(int i, int **pipefd, t_ASTNode *ast, char **env,
 		j++;
 	}
 	if (i == 0)
-		execute_ast(ast->left, &env, shell_state);
+		execute_ast(ast->left, shell_state);
 	else
-		execute_ast(ast->right, &env, shell_state);
-
+		execute_ast(ast->right, shell_state);
 	exit(shell_state->last_exit_status);
 }
 
@@ -77,7 +76,7 @@ int	close_pipe(int **pipefd, pid_t *pid)
 	return (exit_flag);
 }
 
-void	run_pipe(pid_t *pid, int **pipefd, t_ASTNode *ast, char **env,
+void	run_pipe(pid_t *pid, int **pipefd, t_ASTNode *ast,
 		t_shell_state *shell_state)
 {
 	int	i;
@@ -89,7 +88,7 @@ void	run_pipe(pid_t *pid, int **pipefd, t_ASTNode *ast, char **env,
 	{
 		pid[i] = fork();
 		if (pid[i] == 0)
-			fork_and_execute(i, pipefd, ast, env, shell_state);
+			fork_and_execute(i, pipefd, ast, shell_state);
 		else if (pid[i] < 0)
 		{
 			perror("fork failed");
@@ -99,7 +98,7 @@ void	run_pipe(pid_t *pid, int **pipefd, t_ASTNode *ast, char **env,
 	}
 }
 
-void	execute_pipe(t_ASTNode *ast, char **env, t_shell_state *shell_state)
+void	execute_pipe(t_ASTNode *ast, t_shell_state *shell_state)
 {
 	pid_t	*pid;
 	int		**pipefd;
@@ -113,7 +112,7 @@ void	execute_pipe(t_ASTNode *ast, char **env, t_shell_state *shell_state)
 		free(pid);
 		return ;
 	}
-	run_pipe(pid, pipefd, ast, env, shell_state);
+	run_pipe(pid, pipefd, ast, shell_state);
 	shell_state->last_exit_status = close_pipe(pipefd, pid);
 	free(pipefd);
 	free(pid);

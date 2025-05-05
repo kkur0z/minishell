@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/04 17:21:26 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/04 23:23:30 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ int	set_env_var(char ***env, const char *key, const char *value,
 	return (1);
 }
 
-void	export_command(char **args, char ***env, t_shell_state *shell_state)
+void	export_command(char **args, t_shell_state *shell_state)
 {
 	char	*key;
 	char	*value;
@@ -63,14 +63,14 @@ void	export_command(char **args, char ***env, t_shell_state *shell_state)
 	i = 1;
 	if (!args[1])
 	{
-		print_env(*env);
+		print_env(shell_state->env);
 		shell_state->last_exit_status = 0;
 	}
 	while (args[i])
 	{
 		if (parse_export(args[i], &key, &value))
 		{
-			set_env_var(env, key, args[i], shell_state);
+			set_env_var(&shell_state->env, key, args[i], shell_state);
 			free(key);
 			free(value);
 			shell_state->last_exit_status = 0;
@@ -111,7 +111,7 @@ void	remove_env_variable(char *var_name, char ***env)
 	}
 }
 
-void	unset_command(char **args, char ***env, t_shell_state *shell_state)
+void	unset_command(char **args, t_shell_state *shell_state)
 {
 	int	i;
 
@@ -129,7 +129,7 @@ void	unset_command(char **args, char ***env, t_shell_state *shell_state)
 			shell_state->last_exit_status = 1;
 		}
 		else
-			remove_env_variable(args[i], env);
+			remove_env_variable(args[i], &shell_state->env);
 		i++;
 	}
 	shell_state->last_exit_status = 0;

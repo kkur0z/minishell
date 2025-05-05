@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/04 17:19:29 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/04 23:20:07 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,7 +130,7 @@ void	echo_command(char **args, t_shell_state *shell_state)
 	execute_command(args, shell_state);
 }
 
-int	node_command(t_ASTNode *cmd, char ***env, t_shell_state *shell_state)
+int	node_command(t_ASTNode *cmd, t_shell_state *shell_state)
 {
 	char	**args;
 
@@ -138,9 +138,9 @@ int	node_command(t_ASTNode *cmd, char ***env, t_shell_state *shell_state)
 	if (ft_strncmp(args[0], "exit", 5) == 0)
 		exit(1);
 	else if (ft_strncmp(args[0], "unset", 5) == 0)
-		unset_command(args, env, shell_state);
+		unset_command(args, shell_state);
 	else if (ft_strncmp(args[0], "export", 6) == 0)
-		export_command(args, env, shell_state);
+		export_command(args, shell_state);
 	else if (ft_strncmp(args[0], "cd", 2) == 0)
 		cd_command(args, shell_state);
 	else if (ft_strncmp(args[0], "echo", 4) == 0)

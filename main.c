@@ -6,28 +6,49 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/04 23:17:03 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/05 10:13:16 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-void	execute_ast(t_ASTNode *ast, t_shell_state *shell_state)
+int	execute_ast(t_ASTNode *ast, t_shell_state *shell_state)
 {
-	if (ast->type == NODE_COMMAND && redirects(ast, shell_state) == 0)
+	int	res;
+
+	if (!ast)
+		return (0);
+	if (ast->type == NODE_COMMAND)
 	{
-		// if (redirects(ast) == 0)
-		node_command(ast, shell_state);
+		if (redirects(ast, shell_state) == 0)
+		{
+			res = node_command(ast, shell_state);
+			if (res == -1)
+				return (-1);
+			return (0);
+		}
+		else
+		{
+			reset_redirects(ast, shell_state);
+			return (0);
+		}
 	}
 	else if (ast->type == NODE_PIPE)
 	{
 		execute_pipe(ast, shell_state);
+		return (0);
 	}
 	else if (ast->type == NODE_SEQUENCE)
 	{
-		execute_ast(ast->left, shell_state);
-		execute_ast(ast->right, shell_state);
+		res = execute_ast(ast->left, shell_state);
+		if (res == -1)
+			return (-1);
+		res = execute_ast(ast->right, shell_state);
+		if (res == -1)
+			return (-1);
+		return (0);
 	}
+	return (0);
 }
 
 void	sigint_handler(int signum)
@@ -43,34 +64,30 @@ int	init_input(char *input, t_shell_state *shell_state)
 {
 	t_Token		*tokens;
 	t_ASTNode	*ast;
+	int			exec_res;
 
 	add_history(input);
 	tokens = tokenizer(input);
-	// show_tokens(tokens);
 	if (!tokens)
 	{
-		// printf("Error: Tokenization failed\n");
 		free(input);
 		shell_state->last_exit_status = 2;
 		return (1);
 	}
 	ast = parse_list(&tokens);
-	// print_ast(ast, 0);
 	if (!ast)
 	{
-		// printf("Error: Parsing failed\n");
 		free_tokens(tokens);
 		free(input);
-		shell_state->last_exit_status = 1;
 		return (1);
 	}
 	expand(ast);
-	// printf("After expansion...\n");
-	// print_ast(ast, 0);
-	execute_ast(ast, shell_state);
+	exec_res = execute_ast(ast, shell_state);
 	free_AST(&ast);
 	free_tokens(tokens);
 	free(input);
+	if (exec_res == -1)
+		return (2);
 	return (0);
 }
 
@@ -90,13 +107,18 @@ int	main(int argc, char **argv, char **envp)
 
 	shell_state.last_exit_status = 0;
 	shell_state.env = duplicate_env(envp);
+	if (!shell_state.env && envp && *envp)
+	{
+		perror("minishell: environment duplication failed");
+		return (1);
+	}
 	set_signal(argc, argv);
 	while (1)
 	{
 		input = readline("minishell> ");
 		if (!input)
 		{
-			printf("exit\n");
+			ft_putendl_fd("exit", STDOUT_FILENO);
 			break ;
 		}
 		if (*input)
@@ -107,7 +129,10 @@ int	main(int argc, char **argv, char **envp)
 			else if (res == 2)
 				break ;
 		}
+		else
+			free(input);
 	}
+	rl_clear_history();
 	free_env(shell_state.env);
-	return (0);
+	return (shell_state.last_exit_status);
 }

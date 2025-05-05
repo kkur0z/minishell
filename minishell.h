@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/04 23:25:49 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/05 10:15:51 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void		free_split(char **array_string);
 
 int			check_command(char *input, char ***env);
 void		execute_pipe(t_ASTNode *ast, t_shell_state *shell_state);
-void		execute_ast(t_ASTNode *ast, t_shell_state *shell_state);
+int			execute_ast(t_ASTNode *ast, t_shell_state *shell_state);
 char		*expand_variable(char *input);
 
 int			is_valid_identifier(const char *str);

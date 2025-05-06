@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/26 00:46:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/04 22:07:58 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/06 23:11:50 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ bool	is_variable(char *s)
 	return (s[0] == '$' && (ft_isalnum(s[1]) || s[1] == '_'));
 }
 
-void	expand_variable_str(char **dst, char **rest, char *p)
+void	expand_variable_str(char **dst, char **rest, char *p, t_shell_state *shell_state)
 {
 	char	*name;
 	char	*value;
@@ -56,7 +56,8 @@ void	expand_variable_str(char **dst, char **rest, char *p)
 	append_char(&name, *p++);
 	while ((ft_isalnum(*p) || *p == '_'))
 		append_char(&name, *p++);
-	value = getenv(name);
+	//value = getenv(name);
+	value = find_env_var_in_state(shell_state->env, name);
 	free(name);
 	if (value)
 		while (*value)
@@ -85,7 +86,7 @@ void	append_single_quote(char **dst, char **rest, char *p)
 		ft_putstr_fd("Expected single quote", STDERR_FILENO);
 }
 
-void	append_double_quote(char **dst, char **rest, char *p)
+void	append_double_quote(char **dst, char **rest, char *p, t_shell_state *shell_state)
 {
 	if (*p == DOUBLE_QUOTE)
 	{
@@ -98,7 +99,7 @@ void	append_double_quote(char **dst, char **rest, char *p)
 				return ;
 			}
 			else if (is_variable(p))
-				expand_variable_str(dst, &p, p);
+				expand_variable_str(dst, &p, p, shell_state);
 			else
 				append_char(dst, *p++);
 		}
@@ -109,7 +110,7 @@ void	append_double_quote(char **dst, char **rest, char *p)
 		ft_putstr_fd("Expected double quote", STDERR_FILENO);
 }
 
-char	*expand_arg(char *arg)
+char	*expand_arg(char *arg, t_shell_state *shell_state)
 {
 	char	*new_word;
 	char	*p;
@@ -133,12 +134,12 @@ char	*expand_arg(char *arg)
 		else if (*p == DOUBLE_QUOTE)
 		{
 			// printf("DOUBLE_QUOTE caught\n");
-			append_double_quote(&new_word, &p, p);
+			append_double_quote(&new_word, &p, p, shell_state);
 		}
 		else if (is_variable(p))
 		{
 			// printf("is_variable caught\n");
-			expand_variable_str(&new_word, &p, p);
+			expand_variable_str(&new_word, &p, p, shell_state);
 		}
 		else
 			append_char(&new_word, *p++);
@@ -147,7 +148,7 @@ char	*expand_arg(char *arg)
 	return (new_word);
 }
 
-void	expand_args(t_ASTNode *node)
+void	expand_args(t_ASTNode *node, t_shell_state *shell_state)
 {
 	int		i;
 	char	*new_arg;
@@ -159,14 +160,14 @@ void	expand_args(t_ASTNode *node)
 	{
 		// printf("node->args[%d]: [%s]\n", i, node->args[i]);
 		// printf("%s", node->args[i]);
-		new_arg = expand_arg(node->args[i]);
+		new_arg = expand_arg(node->args[i], shell_state);
    		// printf("-> %s\n", new_arg);
 		// free(node->args[i]);
 		node->args[i++] = new_arg;
 	}
 }
 
-void	expand_redir_path(t_ASTNode *node)
+void	expand_redir_path(t_ASTNode *node, t_shell_state *shell_state)
 {
 	t_redir_node *curr;
 	
@@ -176,22 +177,22 @@ void	expand_redir_path(t_ASTNode *node)
 	while (curr)
 	{
 		if (curr->filename)
-			curr->filename = expand_arg(curr->filename);
+			curr->filename = expand_arg(curr->filename, shell_state);
         curr = curr->next;
     }
 }
 
-void	expand_var(t_ASTNode *node)
+void	expand_var(t_ASTNode *node, t_shell_state *shell_state)
 {
 	if (node)
 	{
-		expand_args(node);
-		expand_redir_path(node);
+		expand_args(node, shell_state);
+		expand_redir_path(node, shell_state);
 	}
 	if (node->left)
-		expand_var(node->left);
+		expand_var(node->left, shell_state);
 	if (node->right)
-		expand_var(node->right);
+		expand_var(node->right, shell_state);
 }
 
 void	expand_quote_removal(t_ASTNode *node)
@@ -205,10 +206,10 @@ void	expand_quote_removal(t_ASTNode *node)
 		expand_quote_removal(node->right);
 }
 
-void	expand(t_ASTNode *node)
+void	expand(t_ASTNode *node, t_shell_state *shell_state)
 {
 	if (!node)
 		return ;
-	expand_var(node);
+	expand_var(node, shell_state);
 	expand_quote_removal(node);
 }

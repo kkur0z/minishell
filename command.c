@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/05 10:08:20 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/06 23:03:44 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -116,7 +116,7 @@ void	echo_command(char **args, t_shell_state *shell_state)
 				{
 					strncpy(var_name, args[i] + 2, var_len);
 					var_name[var_len] = '\0';
-					env_val = getenv(var_name);
+					env_val = find_env_var_in_state(shell_state->env, var_name);
 					free(args[i]);
 					if (env_val)
 						args[i] = ft_strdup(env_val);

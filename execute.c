@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:22:28 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/04 17:16:51 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/07 08:49:23 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ char	*get_env_path(char *path_env, const char *cmd)
 	return (NULL);
 }
 
-char	*find_command_path(const char *cmd)
+char	*find_command_path(const char *cmd, t_shell_state *shell_state)
 {
 	char	*path_env;
 
@@ -75,18 +75,18 @@ char	*find_command_path(const char *cmd)
 		return (NULL);
 	if (access(cmd, X_OK) == 0)
 		return (ft_strdup(cmd));
-	path_env = getenv("PATH");
+	path_env = find_env_var_in_state(shell_state->env, "PATH");
 	if (!path_env)
 		return (NULL);
 	return (get_env_path(path_env, cmd));
 }
 
-void	execute_child_process(char **args)
+void	execute_child_process(char **args, t_shell_state *shell_state)
 {
 	char		*full_path;
 	extern char	**environ;
 
-	full_path = find_command_path(args[0]);
+	full_path = find_command_path(args[0], shell_state);
 	if (!full_path)
 	{
 		perror("minishell: command not found");
@@ -108,7 +108,7 @@ void	execute_command(char **args, t_shell_state *shell_state)
 		return ;
 	pid = fork();
 	if (pid == 0)
-		execute_child_process(args);
+		execute_child_process(args, shell_state);
 	else if (pid < 0)
 		perror("minishell");
 	else

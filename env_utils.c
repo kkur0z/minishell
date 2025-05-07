@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:48:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 17:52:23 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/06 23:13:55 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,23 +60,31 @@ char	**duplicate_env(char **envp)
 	return (new_env);
 }
 
-char	*expand_variable(char *input)
+char	*find_env_var_in_state(char **env_list, const char *var_name)
 {
-	char	*expanded;
-	char	*env_var;
+	size_t	var_name_len;
+	int		i;
 
-	expanded = NULL;
-	if (input[0] == '$')
+	if (!env_list || !var_name)
 	{
-		env_var = getenv(input + 1);
-		if (env_var)
-			expanded = ft_strdup(env_var);
-		else
-			expanded = ft_strdup("");
+		return (NULL);
 	}
-	else
-		expanded = ft_strdup(input);
-	return (expanded);
+	var_name_len = ft_strlen(var_name);
+	if (var_name_len == 0)
+	{
+		return (NULL);
+	}
+	i = 0;
+	while (env_list[i] != NULL)
+	{
+		if (ft_strncmp(env_list[i], var_name, var_name_len) == 0
+			&& env_list[i][var_name_len] == '=')
+		{
+			return (env_list[i] + var_name_len + 1);
+		}
+		i++;
+	}
+	return (NULL);
 }
 
 void	print_env(char **env)

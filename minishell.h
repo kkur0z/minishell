@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/05 10:15:51 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/07 08:07:01 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ int			node_command(t_ASTNode *cmd, t_shell_state *shell_state);
 void		export_command(char **args, t_shell_state *shell_state);
 void		unset_command(char **args, t_shell_state *shell_state);
 void		print_env(char **env);
-int			set_env_var(char ***env, const char *key, const char *value,
+int			set_env_var(const char *key, const char *value,
 				t_shell_state *shell_state);
 char		**duplicate_env(char **envp);
 int			parse_export(const char *input, char **key, char **value);
@@ -51,7 +51,7 @@ void		free_split(char **array_string);
 int			check_command(char *input, char ***env);
 void		execute_pipe(t_ASTNode *ast, t_shell_state *shell_state);
 int			execute_ast(t_ASTNode *ast, t_shell_state *shell_state);
-char		*expand_variable(char *input);
+char		*find_env_var_in_state(char **env_list, const char *var_name);
 
 int			is_valid_identifier(const char *str);
 char		**duplicate_env(char **envp);

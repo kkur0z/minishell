@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/04 23:23:30 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/07 08:45:48 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,33 +24,62 @@ void	free_env(char **env)
 	free(env);
 }
 
-int	set_env_var(char ***env, const char *key, const char *value,
+static char	*ms_join_key_value(const char *key, const char *value_str)
+{
+	size_t	key_len;
+	size_t	value_len;
+	char	*result;
+
+	key_len = ft_strlen(key);
+	if (value_str)
+		value_len = ft_strlen(value_str);
+	else
+		value_len = 0;
+	result = (char *)malloc(key_len + 1 + value_len + 1);
+	if (!result)
+		return (NULL);
+	ft_strncpy(result, key, key_len);
+	result[key_len] = '=';
+	if (value_str)
+		ft_strncpy(result + key_len + 1, value_str, value_len);
+	else
+		result[key_len + 1] = '\0';
+	return (result);
+}
+
+int	set_env_var(const char *key, const char *val_str,
 		t_shell_state *shell_state)
 {
 	int		key_len;
 	int		i;
 	char	**new_env;
+	char	*full_entry;
 
 	key_len = ft_strlen(key);
 	i = 0;
-	while ((*env)[i])
+	full_entry = ms_join_key_value(key, val_str);
+	if (!full_entry)
+		return (0);
+	while ((shell_state->env)[i])
 	{
-		if (ft_strncmp((*env)[i], key, key_len) == 0
-			&& (*env)[i][key_len] == '=')
+		if (ft_strncmp((shell_state->env)[i], key, key_len) == 0
+			&& (shell_state->env)[i][key_len] == '=')
 		{
-			free((*env)[i]);
-			(*env)[i] = ft_strdup(value);
+			free((shell_state->env)[i]);
+			(shell_state->env)[i] = full_entry;
 			return (1);
 		}
 		i++;
 	}
-	new_env = realloc_env(*env, i + 1);
+	new_env = realloc_env(shell_state->env, i + 1);
 	if (!new_env)
+	{
+		free(full_entry);
 		return (0);
-	new_env[i] = ft_strdup(value);
+	}
+	new_env[i] = full_entry;
 	new_env[i + 1] = NULL;
-	*env = new_env;
-	shell_state->last_exit_status = 0;
+	shell_state->env = new_env;
 	return (1);
 }
 
@@ -70,7 +99,7 @@ void	export_command(char **args, t_shell_state *shell_state)
 	{
 		if (parse_export(args[i], &key, &value))
 		{
-			set_env_var(&shell_state->env, key, args[i], shell_state);
+			set_env_var(key, value, shell_state);
 			free(key);
 			free(value);
 			shell_state->last_exit_status = 0;

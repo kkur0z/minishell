@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/04 23:23:30 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/07 08:06:12 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ void	free_env(char **env)
 	free(env);
 }
 
-int	set_env_var(char ***env, const char *key, const char *value,
-		t_shell_state *shell_state)
+int	set_env_var(const char *key, const char *value, t_shell_state *shell_state)
 {
 	int		key_len;
 	int		i;
@@ -33,23 +32,23 @@ int	set_env_var(char ***env, const char *key, const char *value,
 
 	key_len = ft_strlen(key);
 	i = 0;
-	while ((*env)[i])
+	while ((shell_state->env)[i])
 	{
-		if (ft_strncmp((*env)[i], key, key_len) == 0
-			&& (*env)[i][key_len] == '=')
+		if (ft_strncmp((shell_state->env)[i], key, key_len) == 0
+			&& (shell_state->env)[i][key_len] == '=')
 		{
-			free((*env)[i]);
-			(*env)[i] = ft_strdup(value);
+			free((shell_state->env)[i]);
+			(shell_state->env)[i] = ft_strdup(value);
 			return (1);
 		}
 		i++;
 	}
-	new_env = realloc_env(*env, i + 1);
+	new_env = realloc_env(shell_state->env, i + 1);
 	if (!new_env)
 		return (0);
 	new_env[i] = ft_strdup(value);
 	new_env[i + 1] = NULL;
-	*env = new_env;
+	shell_state->env = new_env;
 	shell_state->last_exit_status = 0;
 	return (1);
 }
@@ -70,7 +69,7 @@ void	export_command(char **args, t_shell_state *shell_state)
 	{
 		if (parse_export(args[i], &key, &value))
 		{
-			set_env_var(&shell_state->env, key, args[i], shell_state);
+			set_env_var(key, args[i], shell_state);
 			free(key);
 			free(value);
 			shell_state->last_exit_status = 0;

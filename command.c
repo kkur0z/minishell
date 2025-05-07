@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/07 08:45:27 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/07 08:48:54 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ void	cd_command(char **args, t_shell_state *shell_state)
 
 	if (!args[1])
 	{
-		dir = getenv("HOME");
+		dir = find_env_var_in_state(shell_state->env, "HOME");
 		if (!dir)
 		{
 			perror("minishell: cd: HOME not set");

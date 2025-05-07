@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/07 08:07:01 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/07 11:08:35 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ typedef struct s_shell_state
 # include <unistd.h>
 # include <readline/history.h>
 # include <readline/readline.h>
+# include <limits.h>
+# include <errno.h> 
 
 char		*ft_strncpy(char *dst, const char *src, size_t len);
 

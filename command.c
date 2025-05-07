@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/07 08:48:54 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/07 11:08:27 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,40 +29,63 @@ void	free_split(char **array_string)
 
 void	cd_command(char **args, t_shell_state *shell_state)
 {
-	const char	*dir;
-	char		*old_pwd_val;
-	char		current_path[4096];
+	const char	*path_to_cd;
+	char		*current_pwd_value;
+	char		new_pwd_buffer[4096];
+	int			print_path_after_success;
 
-	if (!args[1])
+	print_path_after_success = 0;
+	current_pwd_value = find_env_var_in_state(shell_state->env, "PWD");
+	if (!args[1] || (args[1] && ft_strncmp(args[1], "~", 1) == 0))
 	{
-		dir = find_env_var_in_state(shell_state->env, "HOME");
-		if (!dir)
+		path_to_cd = find_env_var_in_state(shell_state->env, "HOME");
+		if (!path_to_cd)
 		{
-			perror("minishell: cd: HOME not set");
+			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
 			shell_state->last_exit_status = 1;
 			return ;
 		}
 	}
-	else
-		dir = args[1];
-	old_pwd_val = find_env_var_in_state(shell_state->env, "PWD");
-	if (chdir(dir) != 0)
+	else if (args[1] && ft_strncmp(args[1], "-", 1) == 0)
 	{
-		perror("minishell:cd");
+		path_to_cd = find_env_var_in_state(shell_state->env, "OLDPWD");
+		if (!path_to_cd)
+		{
+			ft_putstr_fd("minishell: cd: OLDPWD not set\n", STDERR_FILENO);
+			shell_state->last_exit_status = 1;
+			return ;
+		}
+		print_path_after_success = 1;
+	}
+	else
+	{
+		path_to_cd = args[1];
+	}
+	if (chdir(path_to_cd) != 0)
+	{
+		ft_putstr_fd("minishell: cd: ", STDERR_FILENO);
+		ft_putstr_fd((char *)path_to_cd, STDERR_FILENO);
+		ft_putstr_fd(": ", STDERR_FILENO);
+		ft_putendl_fd(strerror(errno), STDERR_FILENO);
 		shell_state->last_exit_status = 1;
 	}
 	else
 	{
-		if (getcwd(current_path, sizeof(current_path)) != NULL)
+		if (getcwd(new_pwd_buffer, sizeof(new_pwd_buffer)) != NULL)
 		{
-			if (old_pwd_val)
-				set_env_var("OLDPWD", old_pwd_val, shell_state);
-			set_env_var("PWD", current_path, shell_state);
+			set_env_var("OLDPWD", current_pwd_value, shell_state);
+			set_env_var("PWD", new_pwd_buffer, shell_state);
 			shell_state->last_exit_status = 0;
+			if (print_path_after_success)
+			{
+				ft_putendl_fd(new_pwd_buffer, STDOUT_FILENO);
+			}
 		}
 		else
 		{
-			perror("minishell:cd: getcwd failed");
+			ft_putstr_fd("minishell: cd: error retrieving current directory: getcwd: ",
+				STDERR_FILENO);
+			ft_putendl_fd(strerror(errno), STDERR_FILENO);
 			shell_state->last_exit_status = 1;
 		}
 	}
@@ -175,7 +198,7 @@ int	exit_command(char **args, t_shell_state *shell_state)
 			ft_putstr_fd("minishell: exit: ", STDERR_FILENO);
 			ft_putstr_fd(args[1], STDERR_FILENO);
 			ft_putendl_fd(": numeric argument required", STDERR_FILENO);
-			shell_state->last_exit_status = 2;
+			shell_state->last_exit_status = 255;
 			return (-1);
 		}
 		if (args[2])
@@ -203,6 +226,8 @@ int	node_command(t_ASTNode *cmd, t_shell_state *shell_state)
 	else if (ft_strncmp(args[0], "unset", 6) == 0)
 		unset_command(args, shell_state);
 	else if (ft_strncmp(args[0], "export", 7) == 0)
+		export_command(args, shell_state);
+	else if (ft_strncmp(args[0], "env", 4) == 0)
 		export_command(args, shell_state);
 	else if (ft_strncmp(args[0], "cd", 3) == 0)
 		cd_command(args, shell_state);

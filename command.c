@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/06 23:03:44 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/07 08:45:27 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,8 @@ void	free_split(char **array_string)
 void	cd_command(char **args, t_shell_state *shell_state)
 {
 	const char	*dir;
+	char		*old_pwd_val;
+	char		current_path[4096];
 
 	if (!args[1])
 	{
@@ -43,13 +45,27 @@ void	cd_command(char **args, t_shell_state *shell_state)
 	}
 	else
 		dir = args[1];
+	old_pwd_val = find_env_var_in_state(shell_state->env, "PWD");
 	if (chdir(dir) != 0)
 	{
 		perror("minishell:cd");
 		shell_state->last_exit_status = 1;
 	}
 	else
-		shell_state->last_exit_status = 0;
+	{
+		if (getcwd(current_path, sizeof(current_path)) != NULL)
+		{
+			if (old_pwd_val)
+				set_env_var("OLDPWD", old_pwd_val, shell_state);
+			set_env_var("PWD", current_path, shell_state);
+			shell_state->last_exit_status = 0;
+		}
+		else
+		{
+			perror("minishell:cd: getcwd failed");
+			shell_state->last_exit_status = 1;
+		}
+	}
 }
 
 static void	process_exit_status(char **q, const char **src, char *status_str,

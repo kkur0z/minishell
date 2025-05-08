@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/08 08:51:11 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/08 18:39:21 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,12 @@ typedef struct s_shell_state
 # include <readline/history.h>
 # include <readline/readline.h>
 # include <limits.h>
-# include <errno.h> 
+# include <errno.h>
+
+# define INTERACTIVE 0
+# define EXECUTING 1
+
+extern volatile sig_atomic_t g_signal_status;
 
 char		*ft_strncpy(char *dst, const char *src, size_t len);
 
@@ -60,5 +65,8 @@ int			is_valid_identifier(const char *str);
 char		**duplicate_env(char **envp);
 char		**realloc_env(char **env, int new_size);
 void		free_env(char **env);
+
+void		set_signal(int argc, char **argv);
+void		sigint_handler(int signum);
 
 #endif

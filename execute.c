@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execute.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:22:28 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/07 08:49:23 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/08 18:39:33 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,9 +83,15 @@ char	*find_command_path(const char *cmd, t_shell_state *shell_state)
 
 void	execute_child_process(char **args, t_shell_state *shell_state)
 {
-	char		*full_path;
-	extern char	**environ;
+	struct sigaction	sa_dfl;
+	char				*full_path;
+	extern char			**environ;
 
+	sigemptyset(&sa_dfl.sa_mask);
+	sa_dfl.sa_handler = SIG_DFL;
+	sa_dfl.sa_flags = 0;
+	sigaction(SIGINT, &sa_dfl, NULL);
+	sigaction(SIGQUIT, &sa_dfl, NULL);
 	full_path = find_command_path(args[0], shell_state);
 	if (!full_path)
 	{
@@ -108,12 +114,18 @@ void	execute_command(char **args, t_shell_state *shell_state)
 		return ;
 	pid = fork();
 	if (pid == 0)
+	{
+		g_signal_status = EXECUTING;
 		execute_child_process(args, shell_state);
+	}
 	else if (pid < 0)
 		perror("minishell");
 	else
 	{
+		g_signal_status = EXECUTING;
 		waitpid(pid, &status, 0);
+		g_signal_status = INTERACTIVE;
+		set_signal(0, NULL);
 		if (WIFEXITED(status))
 			shell_state->last_exit_status = WEXITSTATUS(status);
 		else if (WIFSIGNALED(status))

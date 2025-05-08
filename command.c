@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/07 11:08:27 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/08 08:56:14 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -212,29 +212,91 @@ int	exit_command(char **args, t_shell_state *shell_state)
 	}
 }
 
+static int	try_handle_env_assignment(t_ASTNode *cmd,
+		t_shell_state *shell_state)
+{
+	char	*first_arg;
+	char	*eq_ptr;
+	char	*key;
+	char	*value;
+	int		key_len;
+	int		var_idx;
+	int		set_result;
+
+	if (!cmd || !cmd->args || !cmd->args[0])
+		return (-1);
+	first_arg = cmd->args[0];
+	if (cmd->args[1] != NULL)
+		return (-1);
+	eq_ptr = ft_strchr(first_arg, '=');
+	if (eq_ptr == NULL || eq_ptr == first_arg)
+		return (-1);
+	key = ft_substr(first_arg, 0, eq_ptr - first_arg);
+	if (!key)
+	{
+		shell_state->last_exit_status = 1;
+		return (1);
+	}
+	value = ft_strdup(eq_ptr + 1);
+	if (!value)
+	{
+		free(key);
+		shell_state->last_exit_status = 1;
+		return (1);
+	}
+	key_len = ft_strlen(key);
+	var_idx = find_env_var_index(shell_state->env, key, key_len);
+	if (shell_state->env && shell_state->env[var_idx] != NULL
+		&& ft_strncmp(shell_state->env[var_idx], key, key_len) == 0
+		&& shell_state->env[var_idx][key_len] == '=')
+	{
+		set_result = set_env_var(key, value, shell_state);
+		if (set_result == 1)
+			shell_state->last_exit_status = 0;
+		else
+			shell_state->last_exit_status = 1;
+		free(key);
+		free(value);
+		return (shell_state->last_exit_status);
+	}
+	else
+	{
+		free(key);
+		free(value);
+		return (-1);
+	}
+}
+
 int	node_command(t_ASTNode *cmd, t_shell_state *shell_state)
 {
 	char	**args;
 	int		node_res;
+	int		assignment_handler_res;
 
 	args = cmd->args;
-	node_res = 0;
 	if (!args || !args[0])
 		return (0);
-	if (ft_strncmp(args[0], "exit", 5) == 0)
-		node_res = exit_command(args, shell_state);
-	else if (ft_strncmp(args[0], "unset", 6) == 0)
-		unset_command(args, shell_state);
-	else if (ft_strncmp(args[0], "export", 7) == 0)
-		export_command(args, shell_state);
-	else if (ft_strncmp(args[0], "env", 4) == 0)
-		export_command(args, shell_state);
-	else if (ft_strncmp(args[0], "cd", 3) == 0)
-		cd_command(args, shell_state);
-	else if (ft_strncmp(args[0], "echo", 5) == 0)
-		echo_command(args, shell_state);
+	assignment_handler_res = try_handle_env_assignment(cmd, shell_state);
+	if (assignment_handler_res >= 0)
+		node_res = assignment_handler_res;
 	else
-		execute_command(args, shell_state);
+	{
+		node_res = 0;
+		if (ft_strncmp(args[0], "exit", 5) == 0)
+			node_res = exit_command(args, shell_state);
+		else if (ft_strncmp(args[0], "unset", 6) == 0)
+			unset_command(args, shell_state);
+		else if (ft_strncmp(args[0], "export", 7) == 0)
+			export_command(args, shell_state);
+		else if (ft_strncmp(args[0], "env", 4) == 0)
+			export_command(args, shell_state);
+		else if (ft_strncmp(args[0], "cd", 3) == 0)
+			cd_command(args, shell_state);
+		else if (ft_strncmp(args[0], "echo", 5) == 0)
+			echo_command(args, shell_state);
+		else
+			execute_command(args, shell_state);
+	}
 	if (node_res != -1)
 		reset_redirects(cmd, shell_state);
 	return (node_res);

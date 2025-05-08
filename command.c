@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/08 08:56:14 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/08 13:33:48 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,9 +97,9 @@ static void	process_exit_status(char **q, const char **src, char *status_str,
 	size_t	len;
 
 	len = found - *src;
-	ft_memcpy(*q, *src, len);
+	ft_memcpy(*q, *src, len + 1);
 	*q += len;
-	ft_memcpy(*q, status_str, ft_strlen(status_str));
+	ft_memcpy(*q, status_str, ft_strlen(status_str) + 1);
 	*q += ft_strlen(status_str);
 	*src = found + 2;
 }
@@ -147,13 +147,13 @@ void	echo_command(char **args, t_shell_state *shell_state)
 		}
 		else if (args[i][0] == '$' && args[i][1] == '{')
 		{
-			end = strchr(args[i], '}');
+			end = ft_strchr(args[i], '}');
 			if (end != NULL && end > args[i] + 2)
 			{
 				var_len = end - (args[i] + 2);
 				if (var_len < 255)
 				{
-					strncpy(var_name, args[i] + 2, var_len);
+					ft_strncpy(var_name, args[i] + 2, var_len);
 					var_name[var_len] = '\0';
 					env_val = find_env_var_in_state(shell_state->env, var_name);
 					free(args[i]);

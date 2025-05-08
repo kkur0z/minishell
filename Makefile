@@ -30,7 +30,7 @@ LIBFT_LIB = -L$(LIBFT_DIR) -lft
 
 # Compiler
 CC			=	cc
-CFLAGS = -Wall -Wextra
+CFLAGS = -Wall -Wextra -Werror
 
 # Rules
 all: $(NAME)

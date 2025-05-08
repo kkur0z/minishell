@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/01 21:14:19 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/08 13:35:25 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ static bool	is_operator(const char *str)
 	i = 0;
 	while (i < sizeof(operators) / sizeof(*operators))
 	{
-		op_len = strlen(operators[i]);
+		op_len = ft_strlen(operators[i]);
 		if (strncmp(str, operators[i], op_len) == 0)
 			return (true);
 		i++;
@@ -68,7 +68,7 @@ static bool	is_redirection(const char *str)
 	i = 0;
 	while (i < sizeof(redirections) / sizeof(*redirections))
 	{
-		op_len = strlen(redirections[i]);
+		op_len = ft_strlen(redirections[i]);
 		if (strncmp(str, redirections[i], op_len) == 0)
 			return (true);
 		i++;
@@ -78,13 +78,13 @@ static bool	is_redirection(const char *str)
 
 bool	is_blank(char c)
 {
-	return (c && strchr(" \t\n", c));
+	return (c && ft_strchr(" \t\n", c));
 }
 
 bool	is_metacharacter(char c)
 {
 	// period '.' was removed for now
-	return (c && (is_blank(c) || strchr("|&;()<>", c)));
+	return (c && (is_blank(c) || ft_strchr("|&;()<>", c)));
 }
 
 static bool	is_word(const char *str) {
@@ -117,7 +117,7 @@ static t_Token	*operator(char **rest, char *line)
 	i = 0;
 	while (i < sizeof(operators) / sizeof(*operators))
 	{
-		op_len = strlen(operators[i]);
+		op_len = ft_strlen(operators[i]);
 		if (strncmp(line, operators[i], op_len) == 0)
 		{
 			op = strndup(operators[i], op_len);
@@ -142,7 +142,7 @@ static t_Token	*redirection(char **rest, char *line)
 	i = 0;
 	while (i < sizeof(redirections) / sizeof(*redirections))
 	{
-		op_len = strlen(redirections[i]);
+		op_len = ft_strlen(redirections[i]);
 		if (strncmp(line, redirections[i], op_len) == 0)
 		{
 			op = strdup(redirections[i]);

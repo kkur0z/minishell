@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/07 08:07:01 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/08 08:51:11 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@ typedef struct s_shell_state
 # include <unistd.h>
 # include <readline/history.h>
 # include <readline/readline.h>
+# include <limits.h>
+# include <errno.h> 
 
 char		*ft_strncpy(char *dst, const char *src, size_t len);
 
@@ -47,6 +49,7 @@ int			set_env_var(const char *key, const char *value,
 char		**duplicate_env(char **envp);
 int			parse_export(const char *input, char **key, char **value);
 void		free_split(char **array_string);
+int			find_env_var_index(char **env_list, const char *key, int key_len);
 
 int			check_command(char *input, char ***env);
 void		execute_pipe(t_ASTNode *ast, t_shell_state *shell_state);

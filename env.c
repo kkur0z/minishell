@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/07 08:45:48 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/08 08:50:38 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,40 +47,55 @@ static char	*ms_join_key_value(const char *key, const char *value_str)
 	return (result);
 }
 
+int	find_env_var_index(char **env_list, const char *key, int key_len)
+{
+	int	i;
+
+	i = 0;
+	while (env_list && env_list[i])
+	{
+		if (ft_strncmp(env_list[i], key, key_len) == 0
+			&& env_list[i][key_len] == '=')
+		{
+			return (i);
+		}
+		i++;
+	}
+	return (i);
+}
+
 int	set_env_var(const char *key, const char *val_str,
 		t_shell_state *shell_state)
 {
 	int		key_len;
-	int		i;
+	int		var_idx;
 	char	**new_env;
 	char	*full_entry;
 
 	key_len = ft_strlen(key);
-	i = 0;
 	full_entry = ms_join_key_value(key, val_str);
 	if (!full_entry)
 		return (0);
-	while ((shell_state->env)[i])
+	var_idx = find_env_var_index(shell_state->env, key, key_len);
+	if (shell_state->env && (shell_state->env)[var_idx] != NULL)
 	{
-		if (ft_strncmp((shell_state->env)[i], key, key_len) == 0
-			&& (shell_state->env)[i][key_len] == '=')
+		free((shell_state->env)[var_idx]);
+		(shell_state->env)[var_idx] = full_entry;
+		return (1);
+	}
+	else
+	{
+		new_env = realloc_env(shell_state->env, var_idx + 1);
+		if (!new_env)
 		{
-			free((shell_state->env)[i]);
-			(shell_state->env)[i] = full_entry;
-			return (1);
+			free(full_entry);
+			return (0);
 		}
-		i++;
+		new_env[var_idx] = full_entry;
+		new_env[var_idx + 1] = NULL;
+		shell_state->env = new_env;
+		return (1);
 	}
-	new_env = realloc_env(shell_state->env, i + 1);
-	if (!new_env)
-	{
-		free(full_entry);
-		return (0);
-	}
-	new_env[i] = full_entry;
-	new_env[i + 1] = NULL;
-	shell_state->env = new_env;
-	return (1);
 }
 
 void	export_command(char **args, t_shell_state *shell_state)

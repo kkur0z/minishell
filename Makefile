@@ -1,9 +1,13 @@
 NAME		=	minishell
 
 SRCS		=	main.c\
+				main_utils.c\
 				utils.c\
 				execute.c\
 				command.c\
+				echo_utils.c\
+				exit_utils.c\
+				cd_utils.c\
 				env.c\
 				env_utils.c\
 				pipe.c\
@@ -41,10 +45,10 @@ $(NAME): $(OBJS) $(LIBFT)
 
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
-
+    
 %.o: %.c
 	$(CC) $(CFLAGS) $(LIBFT_INC) -c $< -o $@
-	
+        
 clean:
 	$(RM) $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) clean

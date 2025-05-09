@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/08 18:39:21 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/09 16:30:06 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,7 @@ void		cd_command(char **args, t_shell_state *shell_state);
 void		execute_command(char **args, t_shell_state *shell_state);
 void		echo_command(char **args, t_shell_state *shell_state);
 int			node_command(t_ASTNode *cmd, t_shell_state *shell_state);
+int			exit_command(char **args, t_shell_state *shell_state);
 
 void		export_command(char **args, t_shell_state *shell_state);
 void		unset_command(char **args, t_shell_state *shell_state);
@@ -68,5 +69,6 @@ void		free_env(char **env);
 
 void		set_signal(int argc, char **argv);
 void		sigint_handler(int signum);
+int			get_assignment_parts(const char *arg, char **key, char **value);
 
 #endif

@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   libft.c                                            :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/05 16:10:51 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 17:50:32 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/09 16:26:26 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,4 +56,41 @@ int	parse_export(const char *input, char **key, char **value)
 	ft_strncpy(*value, &input[i + 1], (ft_strlen(input) - i - 1));
 	(*value)[ft_strlen(input) - i - 1] = '\0';
 	return (1);
+}
+
+void	free_split(char **array_string)
+{
+	int	i;
+
+	if (!array_string)
+		return ;
+	i = 0;
+	while (array_string[i])
+	{
+		free(array_string[i]);
+		i++;
+	}
+	free(array_string);
+}
+
+int	get_assignment_parts(const char *arg, char **key, char **value)
+{
+	char	*eq_ptr;
+
+	*key = NULL;
+	*value = NULL;
+	eq_ptr = ft_strchr(arg, '=');
+	if (eq_ptr == NULL || eq_ptr == arg)
+		return (1);
+	*key = ft_substr(arg, 0, eq_ptr - arg);
+	if (!(*key))
+		return (2);
+	*value = ft_strdup(eq_ptr + 1);
+	if (!(*value))
+	{
+		free(*key);
+		*key = NULL;
+		return (2);
+	}
+	return (0);
 }

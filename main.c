@@ -3,62 +3,34 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/08 18:42:01 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/09 14:18:12 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	execute_ast(t_ASTNode *ast, t_shell_state *shell_state)
+static t_ASTNode	*generate_ast(char *input_str, t_Token **tokens_ptr,
+		t_shell_state *shell_state)
 {
-	int	res;
+	t_ASTNode	*ast;
 
+	*tokens_ptr = tokenizer(input_str);
+	if (!(*tokens_ptr))
+	{
+		shell_state->last_exit_status = 2;
+		return (NULL);
+	}
+	ast = parse_list(tokens_ptr);
 	if (!ast)
-		return (0);
-	if (ast->type == NODE_COMMAND)
 	{
-		if (redirects(ast, shell_state) == 0)
-		{
-			res = node_command(ast, shell_state);
-			if (res == -1)
-				return (-1);
-			return (0);
-		}
-		else
-		{
-			reset_redirects(ast, shell_state);
-			return (0);
-		}
+		shell_state->last_exit_status = 2;
+		return (NULL);
 	}
-	else if (ast->type == NODE_PIPE)
-	{
-		execute_pipe(ast, shell_state);
-		return (0);
-	}
-	else if (ast->type == NODE_SEQUENCE)
-	{
-		res = execute_ast(ast->left, shell_state);
-		if (res == -1)
-			return (-1);
-		res = execute_ast(ast->right, shell_state);
-		if (res == -1)
-			return (-1);
-		return (0);
-	}
-	return (0);
+	return (ast);
 }
-
-// void	sigint_handler(int signum)
-// {
-// 	(void)signum;
-// 	printf("\n");
-// 	rl_on_new_line();
-// 	rl_replace_line("", 0);
-// 	rl_redisplay();
-// }
 
 int	init_input(char *input, t_shell_state *shell_state)
 {
@@ -66,18 +38,13 @@ int	init_input(char *input, t_shell_state *shell_state)
 	t_ASTNode	*ast;
 	int			exec_res;
 
+	tokens = NULL;
 	add_history(input);
-	tokens = tokenizer(input);
-	if (!tokens)
-	{
-		free(input);
-		shell_state->last_exit_status = 2;
-		return (1);
-	}
-	ast = parse_list(&tokens);
+	ast = generate_ast(input, &tokens, shell_state);
 	if (!ast)
 	{
-		free_tokens(tokens);
+		if (tokens)
+			free_tokens(tokens);
 		free(input);
 		return (1);
 	}
@@ -91,28 +58,11 @@ int	init_input(char *input, t_shell_state *shell_state)
 	return (0);
 }
 
-// void	set_signal(int argc, char **argv)
-// {
-// 	(void)argv;
-// 	(void)argc;
-// 	signal(SIGINT, sigint_handler);
-// 	signal(SIGQUIT, SIG_IGN);
-// }
-
-int	main(int argc, char **argv, char **envp)
+static void	main_loop(t_shell_state *shell_state)
 {
-	char			*input;
-	int				res;
-	t_shell_state	shell_state;
+	char	*input;
+	int		res;
 
-	shell_state.last_exit_status = 0;
-	shell_state.env = duplicate_env(envp);
-	if (!shell_state.env && envp && *envp)
-	{
-		perror("minishell: environment duplication failed");
-		return (1);
-	}
-	set_signal(argc, argv);
 	while (1)
 	{
 		input = readline("minishell> ");
@@ -123,7 +73,7 @@ int	main(int argc, char **argv, char **envp)
 		}
 		if (*input)
 		{
-			res = init_input(input, &shell_state);
+			res = init_input(input, shell_state);
 			if (res == 1)
 				continue ;
 			else if (res == 2)
@@ -132,6 +82,21 @@ int	main(int argc, char **argv, char **envp)
 		else
 			free(input);
 	}
+}
+
+int	main(int argc, char **argv, char **envp)
+{
+	t_shell_state	shell_state;
+
+	shell_state.last_exit_status = 0;
+	shell_state.env = duplicate_env(envp);
+	if (!shell_state.env && envp && *envp)
+	{
+		perror("minishell: environment duplication failed");
+		return (1);
+	}
+	set_signal(argc, argv);
+	main_loop(&shell_state);
 	rl_clear_history();
 	free_env(shell_state.env);
 	return (shell_state.last_exit_status);

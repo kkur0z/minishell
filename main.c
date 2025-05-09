@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/06 23:08:18 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/08 18:42:01 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,14 +51,14 @@ int	execute_ast(t_ASTNode *ast, t_shell_state *shell_state)
 	return (0);
 }
 
-void	sigint_handler(int signum)
-{
-	(void)signum;
-	printf("\n");
-	rl_on_new_line();
-	rl_replace_line("", 0);
-	rl_redisplay();
-}
+// void	sigint_handler(int signum)
+// {
+// 	(void)signum;
+// 	printf("\n");
+// 	rl_on_new_line();
+// 	rl_replace_line("", 0);
+// 	rl_redisplay();
+// }
 
 int	init_input(char *input, t_shell_state *shell_state)
 {
@@ -91,13 +91,13 @@ int	init_input(char *input, t_shell_state *shell_state)
 	return (0);
 }
 
-void	set_signal(int argc, char **argv)
-{
-	(void)argv;
-	(void)argc;
-	signal(SIGINT, sigint_handler);
-	signal(SIGQUIT, SIG_IGN);
-}
+// void	set_signal(int argc, char **argv)
+// {
+// 	(void)argv;
+// 	(void)argc;
+// 	signal(SIGINT, sigint_handler);
+// 	signal(SIGQUIT, SIG_IGN);
+// }
 
 int	main(int argc, char **argv, char **envp)
 {

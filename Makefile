@@ -7,6 +7,7 @@ SRCS		=	main.c\
 				env.c\
 				env_utils.c\
 				pipe.c\
+				signal.c\
 				tokenize/ft_split.c\
 				tokenize/is_valid_token_sequence.c\
 				tokenize/tokenizer.c\

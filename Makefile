@@ -14,6 +14,7 @@ SRCS		=	main.c\
 				parse/parser.c\
 				parse/parser_utils.c\
 				parse/parse_redirects.c\
+				redirects/heredoc_utils.c\
 				redirects/heredoc.c\
 				redirects/redirects_utils.c\
 				redirects/redirects.c\

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:02:35 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/10 14:23:57 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/10 21:58:04 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -105,6 +105,8 @@ int	redirects(t_ASTNode *cmd, t_shell_state *shell_state)
 	handle_heredoc(cmd, &curr, &error);
 	if (errno == EINTR && g_signal_status == SIGINT)
 	{
+		// if (error)
+		// 	printf("\nerror is already true\n");
 		shell_state->last_exit_status = 130;
 		error = true;
 		g_signal_status = INTERACTIVE;

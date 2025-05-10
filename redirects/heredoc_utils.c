@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/11 00:40:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/11 00:41:20 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/11 00:52:30 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	heredoc_child_process(char *delimiter, int *pfd)
 	{
 		line = readline("> ");
 		if (!line)
-			exit(1);
+			exit(0);
 		if (strcmp(line, delimiter) == 0)
 		{
 			free(line);

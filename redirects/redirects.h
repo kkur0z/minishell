@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   redirects.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:38:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/04 17:50:39 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/11 00:45:13 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,15 @@
 #include "fcntl.h"
 
 // heredoc.c
-int	read_heredoc(char *delimiter);
+int		read_heredoc(char *delimiter);
 void	handle_heredoc(t_ASTNode *cmd, t_redir_node **curr, bool *error);
 void	apply_heredoc(t_redir_node *heredoc, bool *error);
+
+// heredoc_utils.c
+int		setup_signal_ignore(struct sigaction *sa_restore);
+void	restore_signal(struct sigaction *sa_restore);
+void	heredoc_child_process(char *delimiter, int *pfd);
+int		handle_heredoc_exit_status(int status, int read_fd);
 
 // redirects.c
 int		open_redirfile(t_redir_node *redir);

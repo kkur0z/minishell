@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   redirects.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:02:35 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/04 17:35:36 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/10 21:58:04 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@ int		open_redirfile(t_redir_node *redir)
 	{
 		if (redir->type != REDIR_HEREDOC)
 			perror(redir->filename);
-		else
-			perror("heredoc");
+		// else
+		// 	perror("heredoc");
 		return (-1);
 	}
 	return (0);
@@ -103,12 +103,21 @@ int	redirects(t_ASTNode *cmd, t_shell_state *shell_state)
 		return (0);
 	
 	handle_heredoc(cmd, &curr, &error);
+	if (errno == EINTR && g_signal_status == SIGINT)
+	{
+		// if (error)
+		// 	printf("\nerror is already true\n");
+		shell_state->last_exit_status = 130;
+		error = true;
+		g_signal_status = INTERACTIVE;
+	}
 	if (!error)
 		apply_redirections(cmd, &curr, &error);
 	if (error)
 	{
 		reset_redirects(cmd,shell_state);
-		shell_state->last_exit_status = 1;
+		if (shell_state->last_exit_status != 130)
+			shell_state->last_exit_status = 1;
 		return (-1);
 	}
 	return (0);

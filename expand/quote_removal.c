@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 16:06:48 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/04 22:41:11 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/11 13:43:01 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ void	remove_double_quote(char **dst, char **rest, char *p)
 		{
 			if (*p == '\0')
 			{
-				ft_putstr_fd("Unclosed double quote", STDERR_FILENO);
+				ft_putstr_fd("Unclosed double quote\n", STDERR_FILENO);
 				return ;
 			}
 			append_char(dst, *p++);
@@ -52,7 +52,7 @@ void	remove_double_quote(char **dst, char **rest, char *p)
 		*rest = p;
 	}
 	else
-		ft_putstr_fd("Expected double quote", STDERR_FILENO);
+		ft_putstr_fd("Expected double quote\n", STDERR_FILENO);
 }
 
 char	*remove_quotes(char *arg)
@@ -72,15 +72,9 @@ char	*remove_quotes(char *arg)
 	while (*p && !is_metacharacter(*p))
 	{
 		if (*p == SINGLE_QUOTE)
-		{
-			// printf("SINGLE_QUOTE caught(inside remove_quotes)\n");
 			remove_single_quote(&new_word, &p, p);
-		}
 		else if (*p == DOUBLE_QUOTE)
-		{
-			// printf("DOUBLE_QUOTE caught(inside remove_quotes)\n");
 			remove_double_quote(&new_word, &p, p);
-		}
 		else
 			append_char(&new_word, *p++);
 	}

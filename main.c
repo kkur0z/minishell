@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/10 01:07:31 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/11 22:22:33 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,6 +104,7 @@ int	main(int argc, char **argv, char **envp)
 	char			*input;
 	int				res;
 	t_shell_state	shell_state;
+	extern int		rl_done;
 
 	shell_state.last_exit_status = 0;
 	shell_state.env = duplicate_env(envp);
@@ -113,13 +114,23 @@ int	main(int argc, char **argv, char **envp)
 		return (1);
 	}
 	set_signal(argc, argv);
+
 	while (1)
 	{
+		g_signal_status = INTERACTIVE;
+		rl_done = 0;
 		input = readline("minishell> ");
 		if (!input)
 		{
 			ft_putendl_fd("exit", STDOUT_FILENO);
 			break ;
+		}
+		if (g_signal_status == SIGINT)
+		{
+			free(input);
+			shell_state.last_exit_status = 130;
+			// g_signal_status = INTERACTIVE;
+			continue ;
 		}
 		if (*input)
 		{
@@ -136,3 +147,4 @@ int	main(int argc, char **argv, char **envp)
 	free_env(shell_state.env);
 	return (shell_state.last_exit_status);
 }
+

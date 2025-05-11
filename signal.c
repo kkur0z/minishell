@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/08 11:08:19 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/11 22:19:30 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/12 23:19:35 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,21 +18,12 @@ void	sigint_handler(int signum)
 {
 	extern int	rl_done;
 	
-	printf("\nrl_done in sigint_handler: %d\n", rl_done);
-	if (g_signal_status == INTERACTIVE)
-	{
-		write(STDOUT_FILENO, "\n", 1);
-		rl_on_new_line();
-		rl_replace_line("", 0);
-		rl_redisplay();
-		rl_done = 1;
-		g_signal_status = signum;
-	}
-	else
-	{
-		write(STDOUT_FILENO, "\n", 1);
-		g_signal_status = signum;
-	}
+	write(STDOUT_FILENO, "\n", 1);
+	rl_on_new_line();
+	rl_replace_line("", 0);
+	rl_redisplay();
+	rl_done = 1;
+	g_signal_status = signum;
 }
 
 void	set_signal(int argc, char **argv)

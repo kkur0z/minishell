@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 16:06:48 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/11 13:43:01 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/11 15:29:19 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ char	*remove_quotes(char *arg)
 	new_word = calloc(1, sizeof(char));
 	if (!new_word)
 	{
-		printf("malloc error\n");
+		perror("malloc");
 		return (NULL);
 	}
 	while (*p && !is_metacharacter(*p))
@@ -86,8 +86,8 @@ void	cmd_args_quote_removal(t_ASTNode *node)
 {
 	int				i;
 	char			*new_arg;
-	
-	if(!(node->args))
+
+	if (!(node->args))
 		return ;
 	i = 0;
 	while (node->args[i])
@@ -101,7 +101,7 @@ void	redir_paths_quote_removal(t_ASTNode *node)
 {
 	t_redir_node	*curr;
 	char			*new_path;
-	
+
 	if (!(node->redirects) || !(node->redirects->head))
 		return ;
 	curr = node->redirects->head;

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/11 00:40:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/11 00:52:30 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/11 15:20:22 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,35 @@ void	restore_signal(struct sigaction *sa_restore)
 	sigaction(SIGINT, sa_restore, NULL);
 }
 
-void	heredoc_child_process(char *delimiter, int *pfd)
+static char	*expand_in_heredoc(char *heredoc_input, t_shell_state *shell_state)
+{
+	char	*expanded;
+	char	*p;
+
+	if (!heredoc_input)
+		return (NULL);
+	p = heredoc_input;
+	expanded = calloc(1, sizeof(char));
+	if (!expanded)
+	{
+		perror("malloc");
+		return (NULL);
+	}
+	while (*p)
+	{
+		if (is_variable(p))
+		{
+			expand_variable_str(&expanded, &p, p, shell_state);
+		}
+		else
+			append_char(&expanded, *p++);
+	}
+	free(heredoc_input);
+	return (expanded);
+}
+
+void	heredoc_child_process(char *delimiter, bool is_quoted_delimiter,
+	int *pfd, t_shell_state *shell_state)
 {
 	char				*line;
 	struct sigaction	sa_default;
@@ -52,6 +80,8 @@ void	heredoc_child_process(char *delimiter, int *pfd)
 			free(line);
 			break ;
 		}
+		if (!is_quoted_delimiter)
+			line = expand_in_heredoc(line, shell_state);
 		ft_putendl_fd(line, pfd[1]);
 		free(line);
 	}

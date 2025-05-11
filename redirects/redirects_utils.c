@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 18:20:26 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/04 20:24:23 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/11 15:20:47 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	reset_redirects(t_ASTNode *cmd, t_shell_state *shell_state)
 {
 	t_redir_node	*curr;
-	
+
 	if (cmd->type != NODE_COMMAND || !cmd->redirects || !cmd->redirects->head)
 		return ;
 	(void)shell_state;

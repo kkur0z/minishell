@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:17 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/03 20:00:57 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/11 12:46:54 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ typedef struct s_redir_node {
 	int					target_fd;
 	int					stashed_fd;
 	char				*delimiter;
+	bool				quoted_delimiter;
 	struct s_redir_node	*next;
 }	t_redir_node;
 

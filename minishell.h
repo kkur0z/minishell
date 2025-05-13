@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/11 14:24:31 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/14 01:58:10 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ typedef struct s_shell_state
 # include "redirects/redirects.h"
 # include "tokenize/tokenizer.h"
 # include "expand/expand.h"
+# include "signal/signal.h"
 # include <signal.h>
 # include <stdio.h>
 # include <stdlib.h>
@@ -65,8 +66,5 @@ int			is_valid_identifier(const char *str);
 char		**duplicate_env(char **envp);
 char		**realloc_env(char **env, int new_size);
 void		free_env(char **env);
-
-void		set_signal(int argc, char **argv);
-void		sigint_handler(int signum);
 
 #endif

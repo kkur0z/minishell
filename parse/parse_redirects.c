@@ -6,11 +6,12 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 14:56:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/04 01:09:03 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/11 14:29:59 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
+#include "../minishell.h"
 
 t_redirects	*init_redirects(void)
 {
@@ -34,6 +35,7 @@ t_redirects	*init_redirects(void)
 t_redir_node	*new_redir_node(t_RedirType type, char *word)
 {
 	t_redir_node	*node;
+	char			*delimiter_input;
 
 	node = (t_redir_node *)malloc(sizeof(t_redir_node));
 	if (!node)
@@ -41,12 +43,17 @@ t_redir_node	*new_redir_node(t_RedirType type, char *word)
 	node->type = type;
 	node->filename = NULL;
 	node->delimiter = NULL;
-	
+	node->quoted_delimiter = false;
 	if (type == REDIR_HEREDOC)
-		node->delimiter = strdup(word);
+	{
+		delimiter_input = strdup(word);
+		node->delimiter = remove_quotes(delimiter_input);
+		if (strcmp(word, node->delimiter) != 0)
+			node->quoted_delimiter = true;
+		// printf("quote_delimiter: %d\n", node->quoted_delimiter);
+	}
 	else
 		node->filename = strdup(word);
-	
 	node->file_fd = -1;
 	node->target_fd = -1;
 	node->stashed_fd = -1;

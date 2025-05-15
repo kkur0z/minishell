@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/08 13:35:25 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/11 15:31:00 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,7 +170,7 @@ char	*find_next_quote(char *line)
 			line++;
 		if (!*line)
 		{
-			ft_putstr_fd("Error: unclosed quote", STDERR_FILENO);
+			ft_putstr_fd("Error: unclosed quote\n", STDERR_FILENO);
 			return (NULL);
 		}
 		return (++line);

@@ -11,18 +11,20 @@ SRCS		=	main.c\
 				env.c\
 				env_utils.c\
 				pipe.c\
-				signal.c\
 				tokenize/ft_split.c\
 				tokenize/is_valid_token_sequence.c\
 				tokenize/tokenizer.c\
 				parse/parser.c\
 				parse/parser_utils.c\
 				parse/parse_redirects.c\
+				redirects/heredoc_utils.c\
 				redirects/heredoc.c\
 				redirects/redirects_utils.c\
 				redirects/redirects.c\
 				expand/expand.c\
-				expand/quote_removal.c
+				expand/quote_removal.c\
+				signal/signal.c\
+				signal/signal_child.c
 
 
 OBJS 		=	$(SRCS:.c=.o)

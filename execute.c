@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:22:28 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/08 18:39:33 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/14 02:04:24 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,15 +83,9 @@ char	*find_command_path(const char *cmd, t_shell_state *shell_state)
 
 void	execute_child_process(char **args, t_shell_state *shell_state)
 {
-	struct sigaction	sa_dfl;
 	char				*full_path;
 	extern char			**environ;
 
-	sigemptyset(&sa_dfl.sa_mask);
-	sa_dfl.sa_handler = SIG_DFL;
-	sa_dfl.sa_flags = 0;
-	sigaction(SIGINT, &sa_dfl, NULL);
-	sigaction(SIGQUIT, &sa_dfl, NULL);
 	full_path = find_command_path(args[0], shell_state);
 	if (!full_path)
 	{
@@ -107,28 +101,39 @@ void	execute_child_process(char **args, t_shell_state *shell_state)
 
 void	execute_command(char **args, t_shell_state *shell_state)
 {
-	pid_t	pid;
-	int		status;
+	pid_t				pid;
+	int					status;
+	struct sigaction	old_int;
+	struct sigaction	old_quit;
 
 	if (!args[0])
 		return ;
 	pid = fork();
 	if (pid == 0)
 	{
-		g_signal_status = EXECUTING;
+		// g_signal_status = EXECUTING;
+		set_child_signals();
 		execute_child_process(args, shell_state);
 	}
 	else if (pid < 0)
 		perror("minishell");
 	else
 	{
-		g_signal_status = EXECUTING;
+		// g_signal_status = EXECUTING;
+		set_parent_ignore(&old_int, &old_quit);
 		waitpid(pid, &status, 0);
-		g_signal_status = INTERACTIVE;
-		set_signal(0, NULL);
+		restore_sig_handlers(&old_int, &old_quit);
+		// g_signal_status = INTERACTIVE;
 		if (WIFEXITED(status))
 			shell_state->last_exit_status = WEXITSTATUS(status);
 		else if (WIFSIGNALED(status))
+		{
+			if (WTERMSIG(status) == SIGINT)
+				ft_putendl_fd("", STDOUT_FILENO);
+			else if (WTERMSIG(status) == SIGQUIT)
+				ft_putendl_fd("Quit (core dumped)", 1);
 			shell_state->last_exit_status = 128 + WTERMSIG(status);
+		}
+		set_interactive_signals();
 	}
 }

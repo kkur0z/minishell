@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/09 14:18:12 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/15 12:03:12 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,11 +65,20 @@ static void	main_loop(t_shell_state *shell_state)
 
 	while (1)
 	{
+		g_signal_status = INTERACTIVE;
+		rl_done = 0;
 		input = readline("minishell> ");
 		if (!input)
 		{
 			ft_putendl_fd("exit", STDOUT_FILENO);
 			break ;
+		}
+		if (g_signal_status == SIGINT)
+		{
+			free(input);
+			shell_state.last_exit_status = 130;
+			// g_signal_status = INTERACTIVE;
+			continue ;
 		}
 		if (*input)
 		{

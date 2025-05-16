@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/15 12:06:09 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 18:38:15 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	init_input(char *input, t_shell_state *shell_state)
 	}
 	expand(ast, shell_state);
 	exec_res = execute_ast(ast, shell_state);
-	free_AST(&ast);
+	free_ast(&ast);
 	free_tokens(tokens);
 	free(input);
 	if (exec_res == -1)

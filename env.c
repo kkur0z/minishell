@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/16 16:57:47 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 20:24:33 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,37 +70,6 @@ int	find_env_var_index(char **env_list, const char *key, int key_len)
 	return (i);
 }
 
-static int	handle_existing_var(const char *key, const char *val_str,
-		t_shell_state *shell_state, bool is_append, int var_idx)
-{
-	char	*full_entry;
-	char	*old_value;
-	char	*new_value;
-
-	if (!val_str)
-		return (1);
-	old_value = (shell_state->env)[var_idx] + ft_strlen(key) + 1;
-	if (ft_strncmp((shell_state->env)[var_idx], key, ft_strlen(key)) == 0)
-	{
-		if (is_append)
-		{
-			new_value = ft_strjoin(old_value, val_str);
-			if (!new_value)
-				return (0);
-			full_entry = ms_join_key_value(key, new_value);
-			free(new_value);
-		}
-		else
-			full_entry = ms_join_key_value(key, val_str);
-		if (!full_entry)
-			return (0);
-		free((shell_state->env)[var_idx]);
-		(shell_state->env)[var_idx] = full_entry;
-		return (1);
-	}
-	return (0);
-}
-
 static int	handle_new_var(const char *key, const char *val_str,
 		t_shell_state *shell_state)
 {
@@ -143,6 +112,43 @@ static char	*clean_env_key(const char *key)
 	return (clean_key);
 }
 
+static int	update_existing_var(char **env, const char *key,
+		const char *val_str, bool is_append)
+{
+	char	*old_value;
+	char	*new_value;
+	char	*full_entry;
+
+	if (!val_str)
+		return (1);
+	old_value = env[0] + ft_strlen(key) + 1;
+	if (ft_strncmp(env[0], key, ft_strlen(key)) != 0)
+		return (0);
+	if (is_append)
+	{
+		new_value = ft_strjoin(old_value, val_str);
+		if (!new_value)
+			return (0);
+		full_entry = ms_join_key_value(key, new_value);
+		free(new_value);
+	}
+	else
+		full_entry = ms_join_key_value(key, val_str);
+	if (!full_entry)
+		return (0);
+	free(env[0]);
+	env[0] = full_entry;
+	return (1);
+}
+
+static int	handle_var_update(char **env, const char *key, const char *val_str,
+		bool is_append)
+{
+	if (!env || !env[0])
+		return (0);
+	return (update_existing_var(env, key, val_str, is_append));
+}
+
 int	set_env_var(const char *key, const char *val_str,
 		t_shell_state *shell_state, bool is_append)
 {
@@ -155,46 +161,52 @@ int	set_env_var(const char *key, const char *val_str,
 		return (0);
 	var_idx = find_env_var_index(shell_state->env, clean_key,
 			ft_strlen(clean_key));
-	if (shell_state->env && (shell_state->env)[var_idx] != NULL)
-		result = handle_existing_var(clean_key, val_str, shell_state, is_append,
-				var_idx);
+	if (shell_state->env && shell_state->env[var_idx])
+		result = handle_var_update(&shell_state->env[var_idx], clean_key,
+				val_str, is_append);
 	else
 		result = handle_new_var(clean_key, val_str, shell_state);
 	free(clean_key);
 	return (result);
 }
 
-void	export_command(char **args, t_shell_state *shell_state)
+static void	handle_single_export(char *arg, t_shell_state *shell_state)
 {
 	char	*key;
 	char	*value;
 	bool	is_append;
-	int		i;
 
-	i = 1;
+	if (parse_export(arg, &key, &value, &is_append))
+	{
+		set_env_var(key, value, shell_state, is_append);
+		free(key);
+		if (value)
+			free(value);
+		shell_state->last_exit_status = 0;
+	}
+	else
+	{
+		shell_state->last_exit_status = 1;
+		ft_putstr_fd("minishell: export: `", STDERR_FILENO);
+		ft_putstr_fd(arg, STDERR_FILENO);
+		ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
+	}
+}
+
+void	export_command(char **args, t_shell_state *shell_state)
+{
+	int	i;
+
 	if (!args[1])
 	{
 		print_env(shell_state->env);
 		shell_state->last_exit_status = 0;
 		return ;
 	}
+	i = 1;
 	while (args[i])
 	{
-		if (parse_export(args[i], &key, &value, &is_append))
-		{
-			set_env_var(key, value, shell_state, is_append);
-			free(key);
-			if (value)
-				free(value);
-			shell_state->last_exit_status = 0;
-		}
-		else
-		{
-			shell_state->last_exit_status = 1;
-			ft_putstr_fd("minishell: export: `", STDERR_FILENO);
-			ft_putstr_fd(args[i], STDERR_FILENO);
-			ft_putstr_fd("': not a valid identifier\n", STDERR_FILENO);
-		}
+		handle_single_export(args[i], shell_state);
 		i++;
 	}
 }

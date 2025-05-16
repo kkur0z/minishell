@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 14:17:46 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/09 14:18:59 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 19:33:12 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,4 +54,41 @@ int	execute_ast(t_ASTNode *ast, t_shell_state *shell_state)
 		return (0);
 	}
 	return (0);
+}
+
+void	free_redirects(t_redirects **redirects)
+{
+	t_redir_node	*curr;
+	t_redir_node	*next;
+
+	if (!redirects || !(*redirects))
+		return ;
+	curr = (*redirects)->head;
+	while (curr)
+	{
+		next = curr->next;
+		if (curr->filename)
+			free(curr->filename);
+		if (curr->delimiter)
+			free(curr->delimiter);
+		free(curr);
+		curr = next;
+	}
+	free(*redirects);
+	*redirects = NULL;
+	return ;
+}
+
+void	free_ast(t_ASTNode **node)
+{
+	if (!node || !(*node))
+		return ;
+	if ((*node)->args)
+		free_strs((*node)->args, count_strs((*node)->args));
+	if ((*node)->redirects)
+		free_redirects(&((*node)->redirects));
+	free_ast(&((*node)->left));
+	free_ast(&((*node)->right));
+	free(*node);
+	*node = NULL;
 }

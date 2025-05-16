@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/16 18:38:46 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 19:54:29 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,12 @@ typedef struct s_shell_state
 	char						**env;
 }								t_shell_state;
 
-# include "expand/expand.h"
 # include "libft.h"
 # include "parse/parser.h"
 # include "redirects/redirects.h"
 # include "signal/signal.h"
 # include "tokenize/tokenizer.h"
+# include "expand/expand.h"
 # include <errno.h>
 # include <limits.h>
 # include <readline/history.h>
@@ -87,5 +87,6 @@ int								get_assignment_parts(const char *arg,
 									char **key, char **value);
 void							free_redirects(t_redirects **redirects);
 void							free_ast(t_ASTNode **node);
+char							*join_path(const char *dir, const char *cmd);
 
 #endif

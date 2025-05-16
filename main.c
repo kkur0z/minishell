@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/16 18:38:15 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 19:13:23 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,39 +58,40 @@ int	init_input(char *input, t_shell_state *shell_state)
 	return (0);
 }
 
-static void	main_loop(t_shell_state *shell_state)
+static int	handle_input(char *input, t_shell_state *shell_state)
+{
+	int	res;
+
+	if (!*input)
+	{
+		free(input);
+		return (0);
+	}
+	res = init_input(input, shell_state);
+	if (res == 1)
+		return (0);
+	else if (res == 2)
+		return (1);
+	return (0);
+}
+
+static int	process_input(t_shell_state *shell_state)
 {
 	char	*input;
-	int		res;
 
-	while (1)
+	input = readline("minishell> ");
+	if (!input)
 	{
-		g_signal_status = INTERACTIVE;
-		rl_done = 0;
-		input = readline("minishell> ");
-		if (!input)
-		{
-			ft_putendl_fd("exit", STDOUT_FILENO);
-			break ;
-		}
-		if (g_signal_status == SIGINT)
-		{
-			free(input);
-			shell_state->last_exit_status = 130;
-			// g_signal_status = INTERACTIVE;
-			continue ;
-		}
-		if (*input)
-		{
-			res = init_input(input, shell_state);
-			if (res == 1)
-				continue ;
-			else if (res == 2)
-				break ;
-		}
-		else
-			free(input);
+		ft_putendl_fd("exit", STDOUT_FILENO);
+		return (1);
 	}
+	if (g_signal_status == SIGINT)
+	{
+		free(input);
+		shell_state->last_exit_status = 130;
+		return (0);
+	}
+	return (handle_input(input, shell_state));
 }
 
 int	main(int argc, char **argv, char **envp)
@@ -105,7 +106,13 @@ int	main(int argc, char **argv, char **envp)
 		return (1);
 	}
 	set_signal(argc, argv);
-	main_loop(&shell_state);
+	while (1)
+	{
+		g_signal_status = INTERACTIVE;
+		rl_done = 0;
+		if (process_input(&shell_state))
+			break ;
+	}
 	rl_clear_history();
 	free_env(shell_state.env);
 	return (shell_state.last_exit_status);

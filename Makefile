@@ -4,6 +4,7 @@ SRCS		=	main.c\
 				main_utils.c\
 				utils.c\
 				execute.c\
+				execute_utils.c\
 				command.c\
 				echo_utils.c\
 				exit_utils.c\

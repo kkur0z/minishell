@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/07 14:44:22 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 18:41:09 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 20:35:19 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static bool	check_pipe(t_Token *prev, t_Token *current)
 {
-	if (current && strcmp(current->word, "|") == 0
+	if (current && ft_strncmp(current->word, "|", 1) == 0
 		&& prev && prev->kind != TK_WORD)
 	{
 		ft_putstr_fd("bash: syntax error near unexpected token `|'\n",
@@ -26,7 +26,8 @@ static bool	check_pipe(t_Token *prev, t_Token *current)
 
 static bool	check_operator(t_Token *prev, t_Token *current)
 {
-	if (prev && prev->kind == TK_OPERATOR && strcmp(current->word, "|") != 0
+	if (prev && prev->kind == TK_OPERATOR
+		&& ft_strncmp(current->word, "|", 1) != 0
 		&& (current->kind == TK_OPERATOR || current->kind == TK_EOF))
 	{
 		ft_putstr_fd("bash: syntax error near unexpected token `",
@@ -59,7 +60,7 @@ static bool	check_redirection(t_Token *prev, t_Token *current)
 
 static bool	check_last_token(t_Token *prev, int tk_count)
 {
-	if (prev && strcmp(prev->word, ";") == 0 && tk_count > 1)
+	if (prev && ft_strncmp(prev->word, ";", 1) == 0 && tk_count > 1)
 		return (true);
 	if (prev && prev->kind == TK_OPERATOR)
 	{

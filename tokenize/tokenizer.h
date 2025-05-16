@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 19:59:08 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 20:32:10 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,23 +42,16 @@ typedef struct s_Token
 	struct s_Token	*next;
 }	t_Token;
 
-bool	is_blank(char c);
-void	free_input(char **input);
-void	token_error(const char *msg, char **rest, char *line);
-t_Token	*tokenizer(char *line);
+// tokenizer_utils
+t_Token	*new_token(char *word, t_TokenKind kind, char quote_type);
+int		token_counter(t_Token *current, t_TokenKind tk_kind);
 void	free_tokens(t_Token *token);
 
-void	show_tokens(t_Token *token);
-char	**free_strs(char **strs, size_t i);
-
-bool	is_metacharacter(char c);
-
-// utils
-int		token_counter(t_Token *current, t_TokenKind tk_kind);
-
-// is_valid_token_sequence
 bool	is_valid_token_sequence(t_Token *tokens, int tk_counter);
+t_Token	*operator(char **rest, char *line);
+t_Token	*redirection(char **rest, char *line);
+t_Token	*word(char **rest, char *line);
 
-// To be remeoved
-void	show_tokens(t_Token *token);
+t_Token	*tokenizer(char *line);
+
 #endif

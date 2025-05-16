@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_operator.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 20:16:16 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 21:06:09 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 01:25:28 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ t_Token	*operator(char **rest, char *line)
 		op_len = ft_strlen(entry);
 		if (ft_strncmp(line, entry, op_len) == 0)
 		{
-			op = ft_strndup(entry, op_len);
+			op = ft_strdup(entry);
 			if (!op)
 				printf("strdup error\n");
 			*rest = line + op_len;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/05 16:10:51 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/16 21:10:33 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 01:24:34 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,75 +30,91 @@ char	*ft_strncpy(char *dst, const char *src, size_t len)
 	return (dst);
 }
 
-int	parse_export(const char *input, char **key, char **value)
+static int	extract_key(const char *input, char **key, bool *is_append)
 {
 	int	i;
 
 	i = 0;
 	while (input[i] && input[i] != '=')
 		i++;
-	if (input[i] != '=' || i == 0)
+	if (i == 0)
 		return (0);
+	if (i > 0 && input[i - 1] == '+')
+	{
+		*is_append = true;
+		i--;
+	}
 	*key = malloc(sizeof(char) * (i + 1));
 	if (!*key)
 		return (0);
 	ft_strncpy(*key, input, i);
 	(*key)[i] = '\0';
-	if (!is_valid_identifier(*key))
+	return (i);
+}
+
+static int	extract_value(const char *input, int key_len, char **value,
+		bool is_append)
+{
+	int	value_len;
+
+	if (input[key_len] != '=')
 	{
-		return (free(*key), 0);
+		*value = NULL;
+		return (1);
 	}
-	*value = malloc(sizeof(char) * (ft_strlen(input) - i));
+	if (is_append)
+		value_len = ft_strlen(input) - key_len - 2;
+	else
+		value_len = ft_strlen(input) - key_len - 1;
+	*value = malloc(sizeof(char) * (value_len + 1));
 	if (!*value)
-	{
-		return (free(*key), 0);
-	}
-	ft_strncpy(*value, &input[i + 1], (ft_strlen(input) - i - 1));
-	(*value)[ft_strlen(input) - i - 1] = '\0';
+		return (0);
+	if (is_append)
+		ft_strncpy(*value, &input[key_len + 2], value_len);
+	else
+		ft_strncpy(*value, &input[key_len + 1], value_len);
+	(*value)[value_len] = '\0';
 	return (1);
 }
 
-void	free_redirects(t_redirects **redirects)
+int	parse_export(const char *input, char **key, char **value, bool *is_append)
 {
-	t_redir_node	*curr;
-	t_redir_node	*next;
+	int	key_len;
 
-	if (!redirects || !(*redirects))
-		return ;
-	curr = (*redirects)->head;
-	while (curr)
+	*is_append = false;
+	key_len = extract_key(input, key, is_append);
+	if (!key_len || !is_valid_identifier(*key))
 	{
-		next = curr->next;
-		if (curr->filename)
-			free(curr->filename);
-		if (curr->delimiter)
-			free(curr->delimiter);
-		free(curr);
-		curr = next;
+		if (*key)
+			free(*key);
+		return (0);
 	}
-	free(*redirects);
-	*redirects = NULL;
-	return ;
+	if (!extract_value(input, key_len, value, *is_append))
+	{
+		free(*key);
+		return (0);
+	}
+	return (1);
 }
 
-char	**free_strs(char **strs, size_t i)
+int	get_assignment_parts(const char *arg, char **key, char **value)
 {
-	while (i-- > 0)
-		free(strs[i]);
-	free(strs);
-	return (NULL);
-}
+	char	*eq_ptr;
 
-void	free_ast(t_ASTNode **node)
-{
-	if (!node || !(*node))
-		return ;
-	if ((*node)->args)
-		free_strs((*node)->args, count_strs((*node)->args));
-	if ((*node)->redirects)
-		free_redirects(&((*node)->redirects));
-	free_ast(&((*node)->left));
-	free_ast(&((*node)->right));
-	free(*node);
-	*node = NULL;
+	*key = NULL;
+	*value = NULL;
+	eq_ptr = ft_strchr(arg, '=');
+	if (eq_ptr == NULL || eq_ptr == arg)
+		return (1);
+	*key = ft_substr(arg, 0, eq_ptr - arg);
+	if (!(*key))
+		return (2);
+	*value = ft_strdup(eq_ptr + 1);
+	if (!(*value))
+	{
+		free(*key);
+		*key = NULL;
+		return (2);
+	}
+	return (0);
 }

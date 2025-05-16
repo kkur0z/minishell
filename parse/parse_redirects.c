@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_redirects.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 14:56:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 18:29:25 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 18:51:13 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,7 @@ t_redir_node	*new_redir_node(t_RedirType type, char *word)
 	{
 		delimiter_input = ft_strdup(word);
 		node->delimiter = remove_quotes(delimiter_input);
-		if (ft_strcmp(word, node->delimiter) != 0)
+		if (ft_strncmp(word, node->delimiter, 1) != 0)
 			node->quoted_delimiter = true;
 	}
 	else
@@ -64,15 +64,15 @@ t_RedirType	set_redirtype(t_Token **token)
 {
 	t_RedirType	type;
 
-	if (ft_strcmp((*token)->word, "<") == 0)
+	if (ft_strncmp((*token)->word, "<", 1) == 0)
 		type = REDIR_IN;
-	else if (ft_strcmp((*token)->word, "<<") == 0)
+	else if (ft_strncmp((*token)->word, "<<", 2) == 0)
 		type = REDIR_HEREDOC;
-	else if (ft_strcmp((*token)->word, ">") == 0)
+	else if (ft_strncmp((*token)->word, ">", 1) == 0)
 		type = REDIR_OUT;
-	else if (ft_strcmp((*token)->word, ">>") == 0)
+	else if (ft_strncmp((*token)->word, ">>", 2) == 0)
 		type = REDIR_APP;
-	else if (ft_strcmp((*token)->word, "2>") == 0)
+	else if (ft_strncmp((*token)->word, "2>", 2) == 0)
 		type = REDIR_ERR;
 	else
 		return (REDIR_NULL);

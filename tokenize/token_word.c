@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_word.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 20:23:41 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 00:00:57 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 01:25:41 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ t_Token	*word(char **rest, char *line)
 			line++;
 	}
 	end = line;
-	word = ft_strndup(start, end - start);
+	word = ft_strdup(start);
 	if (!word)
 		printf("strndup error\n");
 	*rest = end;

@@ -1,11 +1,18 @@
 NAME		=	minishell
 
 SRCS		=	main.c\
+				main_utils.c\
 				utils.c\
 				execute.c\
+				execute_utils.c\
 				command.c\
+				echo_utils.c\
+				exit_utils.c\
+				cd_utils.c\
 				env.c\
 				env_utils.c\
+				env_add.c\
+				env_remove.c\
 				pipe.c\
 				tokenize/is_valid_token_sequence.c\
 				tokenize/token_operator.c\

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:48:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/06 23:13:55 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 16:50:22 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,14 +16,23 @@ char	**realloc_env(char **env, int new_size)
 {
 	char	**new_env;
 	int		i;
+	int		env_size;
 
+	env_size = 0;
+	while (env[env_size])
+		env_size++;
 	new_env = malloc((sizeof(char *) * (new_size + 1)));
 	if (!new_env)
 		return (NULL);
 	i = 0;
-	while (env[i] && i < new_size)
+	while (env[i] && i < env_size)
 	{
 		new_env[i] = ft_strdup(env[i]);
+		i++;
+	}
+	while (i < new_size)
+	{
+		new_env[i] = NULL;
 		i++;
 	}
 	new_env[i] = NULL;

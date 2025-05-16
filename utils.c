@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/05 16:10:51 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/09 16:26:26 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 16:30:53 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,15 +30,21 @@ char	*ft_strncpy(char *dst, const char *src, size_t len)
 	return (dst);
 }
 
-int	parse_export(const char *input, char **key, char **value)
+int	parse_export(const char *input, char **key, char **value, bool *is_append)
 {
 	int	i;
 
 	i = 0;
+	*is_append = false;
 	while (input[i] && input[i] != '=')
 		i++;
-	if (input[i] != '=' || i == 0)
+	if (i == 0)
 		return (0);
+	if (i > 0 && input[i - 1] == '+')
+	{
+		*is_append = true;
+		i--;
+	}
 	*key = malloc(sizeof(char) * (i + 1));
 	if (!*key)
 		return (0);
@@ -48,13 +54,20 @@ int	parse_export(const char *input, char **key, char **value)
 	{
 		return (free(*key), 0);
 	}
-	*value = malloc(sizeof(char) * (ft_strlen(input) - i));
-	if (!*value)
+	if (input[i] == '=')
 	{
-		return (free(*key), 0);
+		*value = malloc(sizeof(char) * (ft_strlen(input) - i
+					- (*is_append ? 2 : 1)));
+		if (!*value)
+		{
+			return (free(*key), 0);
+		}
+		ft_strncpy(*value, &input[i + (*is_append ? 2 : 1)], (ft_strlen(input)
+				- i - (*is_append ? 2 : 1)));
+		(*value)[ft_strlen(input) - i - (*is_append ? 2 : 1)] = '\0';
 	}
-	ft_strncpy(*value, &input[i + 1], (ft_strlen(input) - i - 1));
-	(*value)[ft_strlen(input) - i - 1] = '\0';
+	else
+		*value = NULL;
 	return (1);
 }
 

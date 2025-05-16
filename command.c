@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/09 16:26:48 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 10:52:20 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ static int	attempt_update_existing_env_var(char *key, char *value,
 		&& ft_strncmp(shell_state->env[var_idx], key, key_len) == 0
 		&& shell_state->env[var_idx][key_len] == '=')
 	{
-		set_res = set_env_var(key, value, shell_state);
+		set_res = set_env_var(key, value, shell_state, false);
 		if (set_res == 1)
 			shell_state->last_exit_status = 0;
 		else

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/15 12:03:23 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 18:35:06 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,12 +19,12 @@ typedef struct s_shell_state
 	char						**env;
 }								t_shell_state;
 
-# include "expand/expand.h"
 # include "libft.h"
 # include "parse/parser.h"
 # include "redirects/redirects.h"
 # include "signal/signal.h"
 # include "tokenize/tokenizer.h"
+# include "expand/expand.h"
 # include <errno.h>
 # include <limits.h>
 # include <readline/history.h>
@@ -60,10 +60,10 @@ void							unset_command(char **args,
 									t_shell_state *shell_state);
 void							print_env(char **env);
 int								set_env_var(const char *key, const char *value,
-									t_shell_state *shell_state);
+									t_shell_state *shell_state, bool is_append);
 char							**duplicate_env(char **envp);
 int								parse_export(const char *input, char **key,
-									char **value);
+									char **value, bool *is_append);
 void							free_split(char **array_string);
 int								find_env_var_index(char **env_list,
 									const char *key, int key_len);

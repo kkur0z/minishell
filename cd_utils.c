@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:24:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/09 16:27:31 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 10:52:25 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,8 @@ void	cd_command(char **args, t_shell_state *shell_state)
 	{
 		if (getcwd(new_pwd_buffer, sizeof(new_pwd_buffer)) != NULL)
 		{
-			set_env_var("OLDPWD", current_pwd_value, shell_state);
-			set_env_var("PWD", new_pwd_buffer, shell_state);
+			set_env_var("OLDPWD", current_pwd_value, shell_state, false);
+			set_env_var("PWD", new_pwd_buffer, shell_state, false);
 			shell_state->last_exit_status = 0;
 			if (print_path_after_success)
 			{

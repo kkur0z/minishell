@@ -6,16 +6,11 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 20:23:41 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 21:10:00 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 00:00:57 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
-
-static bool	is_metacharacter(char c)
-{
-	return (c && (is_blank(c) || ft_strchr("|&;()<>", c)));
-}
 
 bool	is_word(const char *str)
 {

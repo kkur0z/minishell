@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 20:07:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 21:10:18 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 00:01:13 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,11 @@ t_Token	*new_token(char *word, t_TokenKind kind, char quote_type)
 bool	is_blank(char c)
 {
 	return (c && ft_strchr(" \t\n", c));
+}
+
+bool	is_metacharacter(char c)
+{
+	return (c && (is_blank(c) || ft_strchr("|&;()<>", c)));
 }
 
 int	token_counter(t_Token *current, t_TokenKind tk_kind)

@@ -11,6 +11,8 @@ SRCS		=	main.c\
 				cd_utils.c\
 				env.c\
 				env_utils.c\
+				env_add.c\
+				env_remove.c\
 				pipe.c\
 				tokenize/ft_split.c\
 				tokenize/is_valid_token_sequence.c\

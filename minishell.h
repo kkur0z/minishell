@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/16 19:54:29 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 01:13:39 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,8 @@ int								parse_export(const char *input, char **key,
 void							free_split(char **array_string);
 int								find_env_var_index(char **env_list,
 									const char *key, int key_len);
+char							*ms_join_key_value(const char *key,
+									const char *value_str);
 
 int								check_command(char *input, char ***env);
 void							execute_pipe(t_ASTNode *ast,

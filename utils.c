@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   libft.c                                            :+:      :+:    :+:   */
+/*   utils.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/05 16:10:51 by lchuang           #+#    #+#             */
-/*   Updated: 2025/03/24 17:50:32 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 18:16:10 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,4 +56,41 @@ int	parse_export(const char *input, char **key, char **value)
 	ft_strncpy(*value, &input[i + 1], (ft_strlen(input) - i - 1));
 	(*value)[ft_strlen(input) - i - 1] = '\0';
 	return (1);
+}
+
+void	free_redirects(t_redirects **redirects)
+{
+	t_redir_node	*curr;
+	t_redir_node	*next;
+
+	if (!redirects || !(*redirects))
+		return ;
+	curr = (*redirects)->head;
+	while (curr)
+	{
+		next = curr->next;
+		if (curr->filename)
+			free(curr->filename);
+		if (curr->delimiter)
+			free(curr->delimiter);
+		free(curr);
+		curr = next;
+	}
+	free(*redirects);
+	*redirects = NULL;
+	return ;
+}
+
+void	free_ast(t_ASTNode **node)
+{
+	if (!node || !(*node))
+		return ;
+	if ((*node)->args)
+		free_strs((*node)->args, count_strs((*node)->args));
+	if ((*node)->redirects)
+		free_redirects(&((*node)->redirects));
+	free_ast(&((*node)->left));
+	free_ast(&((*node)->right));
+	free(*node);
+	*node = NULL;
 }

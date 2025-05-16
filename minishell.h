@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/14 01:58:10 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 18:16:29 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,5 +66,7 @@ int			is_valid_identifier(const char *str);
 char		**duplicate_env(char **envp);
 char		**realloc_env(char **env, int new_size);
 void		free_env(char **env);
+void		free_redirects(t_redirects **redirects);
+void		free_ast(t_ASTNode **node);
 
 #endif

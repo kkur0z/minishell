@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/05 16:10:51 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/16 18:16:10 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 21:10:33 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,6 +79,14 @@ void	free_redirects(t_redirects **redirects)
 	free(*redirects);
 	*redirects = NULL;
 	return ;
+}
+
+char	**free_strs(char **strs, size_t i)
+{
+	while (i-- > 0)
+		free(strs[i]);
+	free(strs);
+	return (NULL);
 }
 
 void	free_ast(t_ASTNode **node)

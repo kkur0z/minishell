@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 20:39:38 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 20:39:39 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 21:06:16 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static const char	*get_redir_symbol(size_t i)
 	return (NULL);
 }
 
-static bool	is_redirection(const char *str)
+bool	is_redirection(const char *str)
 {
 	size_t		i;
 	size_t		symbol_len;

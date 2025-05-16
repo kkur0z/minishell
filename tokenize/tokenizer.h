@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 20:32:10 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 21:10:27 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,12 +44,21 @@ typedef struct s_Token
 
 // tokenizer_utils
 t_Token	*new_token(char *word, t_TokenKind kind, char quote_type);
+bool	is_blank(char c);
 int		token_counter(t_Token *current, t_TokenKind tk_kind);
 void	free_tokens(t_Token *token);
-
 bool	is_valid_token_sequence(t_Token *tokens, int tk_counter);
+
+// token_operator.c
+bool	is_operator(const char *str);
 t_Token	*operator(char **rest, char *line);
+
+// token_redirect.c
+bool	is_redirection(const char *str);
 t_Token	*redirection(char **rest, char *line);
+
+// token_word.c
+bool	is_word(const char *str);
 t_Token	*word(char **rest, char *line);
 
 t_Token	*tokenizer(char *line);

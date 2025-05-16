@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 20:16:16 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 20:24:41 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 21:06:09 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static const char	*get_operator(size_t i)
 	return (NULL);
 }
 
-static bool	is_operator(const char *str)
+bool	is_operator(const char *str)
 {
 	size_t		i;
 	size_t		op_len;

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 19:48:10 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 20:02:43 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static t_Token	*new_token(char *word, t_TokenKind kind, char quote_type)
 	}
 	if (word)
 	{
-		token->word = strdup(word);
+		token->word = ft_strdup(word);
 		free(word);
 		if (!token->word)
 		{
@@ -79,7 +79,7 @@ static bool	is_operator(const char *str)
 	{
 		op = get_operator(i);
 		op_len = ft_strlen(op);
-		if (strncmp(str, op, op_len) == 0)
+		if (ft_strncmp(str, op, op_len) == 0)
 			return (true);
 		i++;
 	}
@@ -112,7 +112,7 @@ static bool	is_redirection(const char *str)
 	{
 		redir_symbol = get_redir_symbol(i);
 		symbol_len = ft_strlen(get_redir_symbol(i));
-		if (strncmp(str, redir_symbol, symbol_len) == 0)
+		if (ft_strncmp(str, redir_symbol, symbol_len) == 0)
 			return (true);
 		i++;
 	}
@@ -161,9 +161,9 @@ static t_Token	*operator(char **rest, char *line)
 	{
 		entry = get_operator(i);
 		op_len = ft_strlen(entry);
-		if (strncmp(line, entry, op_len) == 0)
+		if (ft_strncmp(line, entry, op_len) == 0)
 		{
-			op = strndup(entry, op_len);
+			op = ft_strndup(entry, op_len);
 			if (!op)
 				printf("strdup error\n");
 			*rest = line + op_len;
@@ -187,7 +187,7 @@ static t_Token	*redirection(char **rest, char *line)
 	{
 		entry = get_redir_symbol(i);
 		symbol_len = ft_strlen(entry);
-		if (strncmp(line, get_redir_symbol(i), symbol_len) == 0)
+		if (ft_strncmp(line, get_redir_symbol(i), symbol_len) == 0)
 		{
 			redir_symbol = strdup(entry);
 			if (!redir_symbol)
@@ -243,8 +243,8 @@ static t_Token	*word(char **rest, char *line)
 			line++;
 	}
 	end = line;
-	word = strndup(start, end - start);
-	if (word == NULL)
+	word = ft_strndup(start, end - start);
+	if (!word)
 		printf("strndup error\n");
 	*rest = end;
 	return (new_token(word, TK_WORD, '\0'));
@@ -276,13 +276,6 @@ static t_Token	*next_token(char **line)
 		return (word(line, *line));
 	return (NULL);
 }
-
-// static bool	invalid_or_empty(t_Token *token, t_Token *head)
-// {
-// 	if (!token)
-// 		return (free_tokens(head), true);
-// 	return (false);
-// }
 
 static void	link_token(t_Token **curr, t_Token *next)
 {

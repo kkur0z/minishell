@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/08 08:50:38 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/16 16:57:47 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,18 +32,24 @@ static char	*ms_join_key_value(const char *key, const char *value_str)
 
 	key_len = ft_strlen(key);
 	if (value_str)
+	{
 		value_len = ft_strlen(value_str);
-	else
-		value_len = 0;
-	result = (char *)malloc(key_len + 1 + value_len + 1);
-	if (!result)
-		return (NULL);
-	ft_strncpy(result, key, key_len);
-	result[key_len] = '=';
-	if (value_str)
+		result = (char *)malloc(key_len + 1 + value_len + 1);
+		if (!result)
+			return (NULL);
+		ft_strncpy(result, key, key_len);
+		result[key_len] = '=';
 		ft_strncpy(result + key_len + 1, value_str, value_len);
+		result[key_len + 1 + value_len] = '\0';
+	}
 	else
-		result[key_len + 1] = '\0';
+	{
+		result = (char *)malloc(key_len + 1);
+		if (!result)
+			return (NULL);
+		ft_strncpy(result, key, key_len);
+		result[key_len] = '\0';
+	}
 	return (result);
 }
 
@@ -55,7 +61,7 @@ int	find_env_var_index(char **env_list, const char *key, int key_len)
 	while (env_list && env_list[i])
 	{
 		if (ft_strncmp(env_list[i], key, key_len) == 0
-			&& env_list[i][key_len] == '=')
+			&& (env_list[i][key_len] == '=' || env_list[i][key_len] == '\0'))
 		{
 			return (i);
 		}
@@ -64,44 +70,105 @@ int	find_env_var_index(char **env_list, const char *key, int key_len)
 	return (i);
 }
 
-int	set_env_var(const char *key, const char *val_str,
-		t_shell_state *shell_state)
+static int	handle_existing_var(const char *key, const char *val_str,
+		t_shell_state *shell_state, bool is_append, int var_idx)
 {
-	int		key_len;
-	int		var_idx;
-	char	**new_env;
 	char	*full_entry;
+	char	*old_value;
+	char	*new_value;
 
-	key_len = ft_strlen(key);
-	full_entry = ms_join_key_value(key, val_str);
-	if (!full_entry)
-		return (0);
-	var_idx = find_env_var_index(shell_state->env, key, key_len);
-	if (shell_state->env && (shell_state->env)[var_idx] != NULL)
+	if (!val_str)
+		return (1);
+	old_value = (shell_state->env)[var_idx] + ft_strlen(key) + 1;
+	if (ft_strncmp((shell_state->env)[var_idx], key, ft_strlen(key)) == 0)
 	{
+		if (is_append)
+		{
+			new_value = ft_strjoin(old_value, val_str);
+			if (!new_value)
+				return (0);
+			full_entry = ms_join_key_value(key, new_value);
+			free(new_value);
+		}
+		else
+			full_entry = ms_join_key_value(key, val_str);
+		if (!full_entry)
+			return (0);
 		free((shell_state->env)[var_idx]);
 		(shell_state->env)[var_idx] = full_entry;
 		return (1);
 	}
-	else
+	return (0);
+}
+
+static int	handle_new_var(const char *key, const char *val_str,
+		t_shell_state *shell_state)
+{
+	char	**new_env;
+	char	*full_entry;
+	int		env_size;
+
+	env_size = 0;
+	while (shell_state->env[env_size])
+		env_size++;
+	if (!val_str || val_str[0] != '\0')
 	{
-		new_env = realloc_env(shell_state->env, var_idx + 1);
+		full_entry = ms_join_key_value(key, val_str);
+		if (!full_entry)
+			return (0);
+		new_env = realloc_env(shell_state->env, env_size + 1);
 		if (!new_env)
 		{
 			free(full_entry);
 			return (0);
 		}
-		new_env[var_idx] = full_entry;
-		new_env[var_idx + 1] = NULL;
+		new_env[env_size] = full_entry;
+		new_env[env_size + 1] = NULL;
 		shell_state->env = new_env;
-		return (1);
 	}
+	return (1);
+}
+
+static char	*clean_env_key(const char *key)
+{
+	char	*clean_key;
+	char	*plus_pos;
+
+	clean_key = ft_strdup(key);
+	if (!clean_key)
+		return (NULL);
+	plus_pos = ft_strchr(clean_key, '+');
+	if (plus_pos)
+		*plus_pos = '\0';
+	return (clean_key);
+}
+
+int	set_env_var(const char *key, const char *val_str,
+		t_shell_state *shell_state, bool is_append)
+{
+	char	*clean_key;
+	int		var_idx;
+	int		result;
+
+	clean_key = clean_env_key(key);
+	if (!clean_key)
+		return (0);
+	var_idx = find_env_var_index(shell_state->env, clean_key,
+			ft_strlen(clean_key));
+	if (shell_state->env && (shell_state->env)[var_idx] != NULL)
+		result = handle_existing_var(clean_key, val_str, shell_state, is_append,
+				var_idx);
+	else
+		result = handle_new_var(clean_key, val_str, shell_state);
+	free(clean_key);
+	return (result);
 }
 
 void	export_command(char **args, t_shell_state *shell_state)
 {
 	char	*key;
 	char	*value;
+	bool	is_append;
 	int		i;
 
 	i = 1;
@@ -109,14 +176,16 @@ void	export_command(char **args, t_shell_state *shell_state)
 	{
 		print_env(shell_state->env);
 		shell_state->last_exit_status = 0;
+		return ;
 	}
 	while (args[i])
 	{
-		if (parse_export(args[i], &key, &value))
+		if (parse_export(args[i], &key, &value, &is_append))
 		{
-			set_env_var(key, value, shell_state);
+			set_env_var(key, value, shell_state, is_append);
 			free(key);
-			free(value);
+			if (value)
+				free(value);
 			shell_state->last_exit_status = 0;
 		}
 		else

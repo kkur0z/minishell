@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/16 18:16:29 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 18:38:46 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,58 +15,77 @@
 
 typedef struct s_shell_state
 {
-	int		last_exit_status;
-	char	**env;
-}			t_shell_state;
+	int							last_exit_status;
+	char						**env;
+}								t_shell_state;
 
+# include "expand/expand.h"
 # include "libft.h"
 # include "parse/parser.h"
 # include "redirects/redirects.h"
-# include "tokenize/tokenizer.h"
-# include "expand/expand.h"
 # include "signal/signal.h"
+# include "tokenize/tokenizer.h"
+# include <errno.h>
+# include <limits.h>
+# include <readline/history.h>
+# include <readline/readline.h>
 # include <signal.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <sys/wait.h>
 # include <unistd.h>
-# include <readline/history.h>
-# include <readline/readline.h>
-# include <limits.h>
-# include <errno.h>
 
 # define INTERACTIVE 0
 # define EXECUTING 1
 
-extern volatile sig_atomic_t g_signal_status;
+extern volatile sig_atomic_t	g_signal_status;
 
-char		*ft_strncpy(char *dst, const char *src, size_t len);
+char							*ft_strncpy(char *dst, const char *src,
+									size_t len);
 
-void		cd_command(char **args, t_shell_state *shell_state);
-void		execute_command(char **args, t_shell_state *shell_state);
-void		echo_command(char **args, t_shell_state *shell_state);
-int			node_command(t_ASTNode *cmd, t_shell_state *shell_state);
+void							cd_command(char **args,
+									t_shell_state *shell_state);
+void							execute_command(char **args,
+									t_shell_state *shell_state);
+void							echo_command(char **args,
+									t_shell_state *shell_state);
+int								node_command(t_ASTNode *cmd,
+									t_shell_state *shell_state);
+int								exit_command(char **args,
+									t_shell_state *shell_state);
 
-void		export_command(char **args, t_shell_state *shell_state);
-void		unset_command(char **args, t_shell_state *shell_state);
-void		print_env(char **env);
-int			set_env_var(const char *key, const char *value,
-				t_shell_state *shell_state);
-char		**duplicate_env(char **envp);
-int			parse_export(const char *input, char **key, char **value);
-void		free_split(char **array_string);
-int			find_env_var_index(char **env_list, const char *key, int key_len);
+void							export_command(char **args,
+									t_shell_state *shell_state);
+void							unset_command(char **args,
+									t_shell_state *shell_state);
+void							print_env(char **env);
+int								set_env_var(const char *key, const char *value,
+									t_shell_state *shell_state, bool is_append);
+char							**duplicate_env(char **envp);
+int								parse_export(const char *input, char **key,
+									char **value, bool *is_append);
+void							free_split(char **array_string);
+int								find_env_var_index(char **env_list,
+									const char *key, int key_len);
 
-int			check_command(char *input, char ***env);
-void		execute_pipe(t_ASTNode *ast, t_shell_state *shell_state);
-int			execute_ast(t_ASTNode *ast, t_shell_state *shell_state);
-char		*find_env_var_in_state(char **env_list, const char *var_name);
+int								check_command(char *input, char ***env);
+void							execute_pipe(t_ASTNode *ast,
+									t_shell_state *shell_state);
+int								execute_ast(t_ASTNode *ast,
+									t_shell_state *shell_state);
+char							*find_env_var_in_state(char **env_list,
+									const char *var_name);
 
-int			is_valid_identifier(const char *str);
-char		**duplicate_env(char **envp);
-char		**realloc_env(char **env, int new_size);
-void		free_env(char **env);
-void		free_redirects(t_redirects **redirects);
-void		free_ast(t_ASTNode **node);
+int								is_valid_identifier(const char *str);
+char							**duplicate_env(char **envp);
+char							**realloc_env(char **env, int new_size);
+void							free_env(char **env);
+
+void							set_signal(int argc, char **argv);
+void							sigint_handler(int signum);
+int								get_assignment_parts(const char *arg,
+									char **key, char **value);
+void							free_redirects(t_redirects **redirects);
+void							free_ast(t_ASTNode **node);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/13 11:47:06 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/14 01:57:45 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 02:52:44 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,8 @@ void	set_parent_ignore(struct sigaction *old_int, struct sigaction *old_quit)
 	sigaction(SIGQUIT, &sa, NULL);
 }
 
-void	restore_sig_handlers(struct sigaction *old_int, struct sigaction *old_quit)
+void	restore_sig_handlers(struct sigaction *old_int,
+	struct sigaction *old_quit)
 {
 	if (old_int)
 		sigaction(SIGINT, old_int, NULL);

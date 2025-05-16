@@ -6,112 +6,14 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/26 00:46:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/11 15:27:50 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 02:38:38 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 #include "expand.h"
 
-void	append_char(char **s, char c)
-{
-	size_t	size;
-	char	*new;
-
-	size = 2;
-	if (*s)
-		size += ft_strlen(*s);
-	new = malloc(size);
-	if (!new)
-	{
-		ft_putstr_fd("malloc", STDERR_FILENO);
-		return ;
-	}
-	if (*s)
-		ft_strlcpy(new, *s, size);
-	new[size - 2] = c;
-	new[size - 1] = '\0';
-	if (*s)
-		free(*s);
-	*s = new;
-}
-
-bool	is_variable(char *s)
-{
-	return (s[0] == '$' && (ft_isalnum(s[1]) || s[1] == '_'));
-}
-
-void	expand_variable_str(char **dst, char **rest,
-	char *p, t_shell_state *shell_state)
-{
-	char	*name;
-	char	*value;
-
-	name = calloc(1, sizeof(char));
-	if (!name)
-	{
-		ft_putstr_fd("calloc", STDERR_FILENO);
-		return ;
-	}
-	p++;
-	append_char(&name, *p++);
-	while ((ft_isalnum(*p) || *p == '_'))
-		append_char(&name, *p++);
-	value = find_env_var_in_state(shell_state->env, name);
-	free(name);
-	if (value)
-		while (*value)
-			append_char(dst, *value++);
-	*rest = p;
-}
-
-void	append_single_quote(char **dst, char **rest, char *p)
-{
-	if (*p == SINGLE_QUOTE)
-	{
-		append_char(dst, *p++);
-		while (*p != SINGLE_QUOTE)
-		{
-			if (*p == '\0')
-			{
-				ft_putstr_fd("Unclosed single quote", STDERR_FILENO);
-				return ;
-			}
-			append_char(dst, *p++);
-		}
-		append_char(dst, *p++);
-		*rest = p;
-	}
-	else
-		ft_putstr_fd("Expected single quote", STDERR_FILENO);
-}
-
-void	append_double_quote(char **dst, char **rest,
-	char *p, t_shell_state *shell_state)
-{
-	if (*p == DOUBLE_QUOTE)
-	{
-		append_char(dst, *p++);
-		while (*p != DOUBLE_QUOTE)
-		{
-			if (*p == '\0')
-			{
-				ft_putstr_fd("Unclosed double quote", STDERR_FILENO);
-				return ;
-			}
-			else if (is_variable(p))
-				expand_variable_str(dst, &p, p, shell_state);
-			else
-				append_char(dst, *p++);
-		}
-		append_char(dst, *p++);
-		*rest = p;
-	}
-	else
-		ft_putstr_fd("Expected double quote", STDERR_FILENO);
-}
-
-char	*expand_arg(char *arg, t_shell_state *shell_state)
+static char	*expand_arg(char *arg, t_shell_state *shell_state)
 {
 	char	*new_word;
 	char	*p;
@@ -140,7 +42,7 @@ char	*expand_arg(char *arg, t_shell_state *shell_state)
 	return (new_word);
 }
 
-void	expand_args(t_ASTNode *node, t_shell_state *shell_state)
+static void	expand_args(t_ASTNode *node, t_shell_state *shell_state)
 {
 	int		i;
 	char	*new_arg;
@@ -155,7 +57,7 @@ void	expand_args(t_ASTNode *node, t_shell_state *shell_state)
 	}
 }
 
-void	expand_redir_path(t_ASTNode *node, t_shell_state *shell_state)
+static void	expand_redir_path(t_ASTNode *node, t_shell_state *shell_state)
 {
 	t_redir_node	*curr;
 
@@ -181,17 +83,6 @@ void	expand_var(t_ASTNode *node, t_shell_state *shell_state)
 		expand_var(node->left, shell_state);
 	if (node->right)
 		expand_var(node->right, shell_state);
-}
-
-void	expand_quote_removal(t_ASTNode *node)
-{
-	if (!node)
-		return ;
-	quote_removal(node);
-	if (node->left)
-		expand_quote_removal(node->left);
-	if (node->right)
-		expand_quote_removal(node->right);
 }
 
 void	expand(t_ASTNode *node, t_shell_state *shell_state)

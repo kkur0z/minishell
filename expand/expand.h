@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 21:38:13 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/11 15:28:38 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 02:42:26 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,23 @@
 
 # include "../minishell.h"
 
-// expand.c
+// expand_utils.c
 void	append_char(char **s, char c);
 bool	is_variable(char *s);
 void	expand_variable_str(char **dst, char **rest,
 			char *p, t_shell_state *shell_state);
+
+// expand.c
+void	expand_var(t_ASTNode *node, t_shell_state *shell_state);
 void	expand(t_ASTNode *node, t_shell_state *shell_state);
+
+// handle_quotes.c
+void	append_single_quote(char **dst, char **rest, char *p);
+void	append_double_quote(char **dst, char **rest,
+			char *p, t_shell_state *shell_state);
+void	remove_single_quote(char **dst, char **rest, char *p);
+void	remove_double_quote(char **dst, char **rest, char *p);
+char	*remove_quotes(char *arg);
 
 // quote_removal.c
 void	quote_removal(t_ASTNode *node);

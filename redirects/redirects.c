@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:02:35 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/11 15:23:19 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 02:47:22 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,6 @@ int	open_redirfile(t_redir_node *redir, t_shell_state *shell_state)
 	{
 		if (redir->type != REDIR_HEREDOC)
 			perror(redir->filename);
-		// else
-		// 	perror("heredoc");
 		return (-1);
 	}
 	return (0);

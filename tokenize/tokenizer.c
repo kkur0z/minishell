@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/18 11:48:42 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 19:39:21 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 19:48:10 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -159,7 +159,7 @@ static t_Token	*operator(char **rest, char *line)
 	i = 0;
 	while (i < NUM_OPERATORS)
 	{
-		entry = get_operator_at(i);
+		entry = get_operator(i);
 		op_len = ft_strlen(entry);
 		if (strncmp(line, entry, op_len) == 0)
 		{
@@ -171,7 +171,7 @@ static t_Token	*operator(char **rest, char *line)
 		}
 		i++;
 	}
-	ft_purstr_fd("Unexpected Operator\n", STDERR_FILENO);
+	ft_putstr_fd("Unexpected Operator\n", STDERR_FILENO);
 	return (NULL);
 }
 
@@ -197,7 +197,7 @@ static t_Token	*redirection(char **rest, char *line)
 		}
 		i++;
 	}
-	ft_purstr_fd("Unexpected Operator\n", STDERR_FILENO);
+	ft_putstr_fd("Unexpected Operator\n", STDERR_FILENO);
 	return (NULL);
 }
 
@@ -277,30 +277,12 @@ static t_Token	*next_token(char **line)
 	return (NULL);
 }
 
-static bool	invalid_or_empty(t_Token *token, t_Token *head)
-{
-	if (!token)
-		return (free_tokens(head), true);
-	return (false);
-}
-
-static t_Token	*next_token(char **line)
-{
-	if (is_operator(*line))
-		return (operator(line, *line));
-	if (is_redirection(*line))
-		return (redirection(line, *line));
-	if (is_word(*line))
-		return (word(line, *line));
-	return (NULL);
-}
-
-static bool	invalid_or_empty(t_Token *token, t_Token *head)
-{
-	if (!token)
-		return (free_tokens(head), true);
-	return (false);
-}
+// static bool	invalid_or_empty(t_Token *token, t_Token *head)
+// {
+// 	if (!token)
+// 		return (free_tokens(head), true);
+// 	return (false);
+// }
 
 static void	link_token(t_Token **curr, t_Token *next)
 {

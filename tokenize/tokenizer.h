@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/04/30 00:10:29 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 19:59:08 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,22 +25,23 @@
 # define SINGLE_QUOTE '\''
 # define DOUBLE_QUOTE '"'
 
-typedef	enum	e_TokenKind {
+typedef enum e_TokenKind
+{
 	TK_WORD,
 	TK_OPERATOR,
 	TK_REDIRECTION,
-  	TK_RESERVED,
+	TK_RESERVED,
 	TK_EOF
 }	t_TokenKind;
 
-typedef struct s_Token {
-	char  			*word;
-	t_TokenKind 	kind;
+typedef struct s_Token
+{
+	char			*word;
+	t_TokenKind		kind;
 	char			quote_type;
-	struct s_Token  *next; 
+	struct s_Token	*next;
 }	t_Token;
 
-// char	**split_input(const char *input);
 bool	is_blank(char c);
 void	free_input(char **input);
 void	token_error(const char *msg, char **rest, char *line);
@@ -53,7 +54,7 @@ char	**free_strs(char **strs, size_t i);
 bool	is_metacharacter(char c);
 
 // utils
-int	token_counter(t_Token *current, t_TokenKind tk_kind);
+int		token_counter(t_Token *current, t_TokenKind tk_kind);
 
 // is_valid_token_sequence
 bool	is_valid_token_sequence(t_Token *tokens, int tk_counter);

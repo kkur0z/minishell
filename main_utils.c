@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 14:17:46 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/16 19:33:12 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 01:23:13 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,6 +77,14 @@ void	free_redirects(t_redirects **redirects)
 	free(*redirects);
 	*redirects = NULL;
 	return ;
+}
+
+char	**free_strs(char **strs, size_t i)
+{
+	while (i-- > 0)
+		free(strs[i]);
+	free(strs);
+	return (NULL);
 }
 
 void	free_ast(t_ASTNode **node)

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 01:13:39 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 01:22:13 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,8 @@ typedef struct s_shell_state
 # define INTERACTIVE 0
 # define EXECUTING 1
 
+# define NUM_OPERATORS 11
+# define NUM_REDIR_SYMBOLS 5
 extern volatile sig_atomic_t	g_signal_status;
 
 char							*ft_strncpy(char *dst, const char *src,

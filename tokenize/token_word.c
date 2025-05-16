@@ -1,0 +1,67 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   token_word.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/05/16 20:23:41 by kkurose           #+#    #+#             */
+/*   Updated: 2025/05/17 01:25:41 by lchuang          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "../minishell.h"
+
+bool	is_word(const char *str)
+{
+	return (*str && !is_metacharacter(*str));
+}
+
+char	*find_next_quote(char *line)
+{
+	char	quote_encountered;
+
+	if (*line != SINGLE_QUOTE && *line != DOUBLE_QUOTE)
+		return (NULL);
+	else
+	{
+		quote_encountered = *line;
+		line++;
+		while (*line && *line != quote_encountered)
+			line++;
+		if (!*line)
+		{
+			ft_putstr_fd("Error: unclosed quote\n", STDERR_FILENO);
+			return (NULL);
+		}
+		return (++line);
+	}
+}
+
+t_Token	*word(char **rest, char *line)
+{
+	char		*start;
+	char		*end;
+	char		*word;
+	char		*next;
+
+	start = line;
+	while (*line && !is_metacharacter(*line))
+	{
+		if (*line == SINGLE_QUOTE || *line == DOUBLE_QUOTE)
+		{
+			next = find_next_quote(line);
+			if (!next)
+				return (NULL);
+			line = next;
+		}
+		else
+			line++;
+	}
+	end = line;
+	word = ft_strdup(start);
+	if (!word)
+		printf("strndup error\n");
+	*rest = end;
+	return (new_token(word, TK_WORD, '\0'));
+}

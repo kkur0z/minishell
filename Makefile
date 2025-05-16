@@ -14,8 +14,11 @@ SRCS		=	main.c\
 				env_add.c\
 				env_remove.c\
 				pipe.c\
-				tokenize/ft_split.c\
 				tokenize/is_valid_token_sequence.c\
+				tokenize/token_operator.c\
+				tokenize/token_redirect.c\
+				tokenize/token_word.c\
+				tokenize/tokenizer_utils.c\
 				tokenize/tokenizer.c\
 				parse/parser.c\
 				parse/parser_utils.c\
@@ -50,10 +53,10 @@ $(NAME): $(OBJS) $(LIBFT)
 
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
-    
+
 %.o: %.c
 	$(CC) $(CFLAGS) $(LIBFT_INC) -c $< -o $@
-        
+	
 clean:
 	$(RM) $(OBJS)
 	$(MAKE) -C $(LIBFT_DIR) clean

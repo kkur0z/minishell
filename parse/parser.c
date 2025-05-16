@@ -6,12 +6,12 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 18:27:42 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/16 23:55:38 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
-#include "minishell.h"
+#include "../minishell.h"
 
 static char	**fill_cmd_args(t_Token **token, int count)
 {

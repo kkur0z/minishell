@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 15:01:49 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:57:32 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ static char	**fill_cmd_args(t_Token **token, int count)
 	int		i;
 
 	args = malloc(sizeof(char *) * (count + 1));
+	if (!args)
+		return NULL;
 	i = 0;
 	while (*token && (*token)->kind == TK_WORD)
 	{

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 21:39:14 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/04 23:22:59 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:54:57 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,14 @@ int	**setup_pipes(int len)
 	int	i;
 
 	pipefd = malloc(sizeof(int *) * (len - 1));
+	if (!pipefd)
+		return (NULL);
 	i = 0;
 	while (i < len - 1)
 	{
 		pipefd[i] = malloc(sizeof(int) * 2);
+		if (!pipefd[i])
+			return (NULL);
 		if (pipe(pipefd[i]) == -1)
 		{
 			perror("pipe failed");

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/26 00:46:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 02:38:38 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:59:46 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static char	*expand_arg(char *arg, t_shell_state *shell_state)
 	if (!arg)
 		return (NULL);
 	p = arg;
-	new_word = calloc(1, sizeof(char));
+	new_word = ft_calloc(1, sizeof(char));
 	if (!new_word)
 	{
 		perror("malloc");

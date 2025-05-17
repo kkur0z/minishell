@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 02:28:48 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 15:17:45 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:59:38 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ void	expand_variable_str(char **dst, char **rest,
 	char	*name;
 	char	*value;
 
-	name = calloc(1, sizeof(char));
+	name = ft_calloc(1, sizeof(char));
 	if (!name)
 	{
 		ft_putstr_fd("calloc", STDERR_FILENO);

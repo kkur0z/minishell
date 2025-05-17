@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 02:34:29 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 15:17:58 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:59:49 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -108,7 +108,7 @@ char	*remove_quotes(char *arg)
 	if (!arg)
 		return (NULL);
 	p = arg;
-	new_word = calloc(1, sizeof(char));
+	new_word = ft_calloc(1, sizeof(char));
 	if (!new_word)
 	{
 		perror("malloc");

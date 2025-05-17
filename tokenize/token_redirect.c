@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   token_redirect.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 20:39:38 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/16 21:06:16 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 16:11:55 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ t_Token	*redirection(char **rest, char *line)
 		symbol_len = ft_strlen(entry);
 		if (ft_strncmp(line, get_redir_symbol(i), symbol_len) == 0)
 		{
-			redir_symbol = strdup(entry);
+			redir_symbol = ft_strdup(entry);
 			if (!redir_symbol)
 				printf("strdup error\n");
 			*rest = line + symbol_len;

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 15:57:32 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:40:43 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,8 +65,8 @@ t_ASTNode	*parse_pipeline(t_Token **token)
 	left = parse_command(token);
 	if (!left)
 		return (NULL);
-	while (*token && (*token)->kind == TK_OPERATOR && ft_strncmp((*token)->word,
-			"|", 1) == 0)
+	while (*token && (*token)->kind == TK_OPERATOR && ft_strcmp((*token)->word,
+			"|") == 0)
 	{
 		*token = (*token)->next;
 		right = parse_command(token);
@@ -86,8 +86,7 @@ t_ASTNode	*parse_pipeline(t_Token **token)
 
 static int	is_sequence_token(t_Token *token, t_NodeType *type)
 {
-	if (token && token->kind == TK_OPERATOR && ft_strncmp(token->word, ";",
-			1) == 0)
+	if (token && token->kind == TK_OPERATOR && ft_strcmp(token->word, ";") == 0)
 		return (*type = NODE_SEQUENCE, true);
 	return (false);
 }

@@ -6,10 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 02:28:48 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 15:59:38 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 03:05:40 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../minishell.h"
 #include "expand.h"
 
 void	append_char(char **s, char c)

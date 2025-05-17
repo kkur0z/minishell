@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 16:06:48 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 02:36:11 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 03:04:25 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	redir_paths_quote_removal(t_ASTNode *node)
 	}
 }
 
-void	quote_removal(t_ASTNode *node)
+static void	quote_removal(t_ASTNode *node)
 {
 	cmd_args_quote_removal(node);
 	redir_paths_quote_removal(node);

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/11 00:40:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 17:06:05 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:41:00 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ void	heredoc_child_process(char *delimiter, bool is_quoted_delimiter,
 		line = readline("> ");
 		if (!line)
 			exit(0);
-		if (ft_strncmp(line, delimiter, ft_strlen(delimiter)) == 0)
+		if (ft_strcmp(line, delimiter) == 0)
 		{
 			free(line);
 			break ;

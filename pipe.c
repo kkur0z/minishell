@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 21:39:14 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 15:54:57 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 18:28:08 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,13 @@ int	**setup_pipes(int len)
 	{
 		pipefd[i] = malloc(sizeof(int) * 2);
 		if (!pipefd[i])
+		{
+			free_pipes(pipefd, i);
 			return (NULL);
+		}
 		if (pipe(pipefd[i]) == -1)
 		{
+			free_pipes(pipefd, i + 1);
 			perror("pipe failed");
 			return (NULL);
 		}
@@ -66,6 +70,8 @@ int	close_pipe(int **pipefd, pid_t *pid)
 	int	status;
 	int	exit_flag;
 
+	if (!pipefd || !pid)
+		return (1);
 	exit_flag = 0;
 	close(pipefd[0][0]);
 	close(pipefd[0][1]);

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:24:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 16:23:51 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 17:04:24 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static int	change_directory(const char *path, t_shell_state *shell_state)
 		ft_putstr_fd("minishell: cd: ", STDERR_FILENO);
 		ft_putstr_fd((char *)path, STDERR_FILENO);
 		ft_putstr_fd(": ", STDERR_FILENO);
-		ft_putendl_fd("No such file or directory", STDERR_FILENO);
+		ft_putendl_fd(strerror(errno), STDERR_FILENO);
 		shell_state->last_exit_status = 1;
 		return (0);
 	}
@@ -74,7 +74,7 @@ static void	update_pwd_vars(const char *current_pwd, t_shell_state *shell_state,
 		ft_putstr_fd("minishell:", STDERR_FILENO);
 		ft_putstr_fd("cd: error retrieving current directory: getcwd: ",
 			STDERR_FILENO);
-		ft_putendl_fd("No such file or directory", STDERR_FILENO);
+		ft_putendl_fd(strerror(errno), STDERR_FILENO);
 		shell_state->last_exit_status = 1;
 	}
 }

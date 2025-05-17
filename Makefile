@@ -29,6 +29,8 @@ SRCS		=	main.c\
 				redirects/redirects.c\
 				expand/expand.c\
 				expand/quote_removal.c\
+				expand/expand_utils.c\
+				expand/handle_quotes.c\
 				signal/signal.c\
 				signal/signal_child.c
 

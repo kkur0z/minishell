@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   redirects.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/20 11:38:10 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 02:52:14 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:06:55 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef REDIRECTS_H
 # define REDIRECTS_H
 
-# include "../parse/parser.h"
 # include "../minishell.h"
 # include "fcntl.h"
 

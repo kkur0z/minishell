@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   handle_quotes.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 02:34:29 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 02:35:25 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:17:58 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
+#include "expand.h"
 
 void	append_single_quote(char **dst, char **rest, char *p)
 {

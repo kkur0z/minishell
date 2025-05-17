@@ -6,11 +6,10 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 01:20:57 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:01:49 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
 #include "parser.h"
 
 static char	**fill_cmd_args(t_Token **token, int count)

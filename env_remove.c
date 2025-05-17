@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 01:05:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 01:10:30 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 17:50:40 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,8 @@ static void	remove_env_variable(char *var_name, char ***env)
 	{
 		var = (*env)[j];
 		if (ft_strncmp(var, var_name, ft_strlen(var_name)) == 0
-			&& var[ft_strlen(var_name)] == '=')
+			&& (var[ft_strlen(var_name)] == '='
+				|| var[ft_strlen(var_name)] == '\0'))
 		{
 			free(var);
 			while ((*env)[j + 1])

@@ -6,28 +6,17 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/05 16:10:51 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 15:34:21 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 18:28:12 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	*ft_strncpy(char *dst, const char *src, size_t len)
+void	free_pipes(int **pipefd, int upto)
 {
-	size_t	i;
-
-	i = 0;
-	while (src[i] && i < len)
-	{
-		dst[i] = src[i];
-		i++;
-	}
-	while (i < len)
-	{
-		dst[i] = '\0';
-		i++;
-	}
-	return (dst);
+	while (--upto >= 0)
+		free(pipefd[upto]);
+	free(pipefd);
 }
 
 static int	extract_key(const char *input, char **key, bool *is_append)

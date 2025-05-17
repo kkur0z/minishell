@@ -6,11 +6,12 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 02:28:48 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 02:37:44 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 03:05:40 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
+#include "expand.h"
 
 void	append_char(char **s, char c)
 {

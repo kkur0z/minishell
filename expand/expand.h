@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/04/28 21:38:13 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 02:42:26 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 03:04:28 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,8 +34,9 @@ void	remove_double_quote(char **dst, char **rest, char *p);
 char	*remove_quotes(char *arg);
 
 // quote_removal.c
-void	quote_removal(t_ASTNode *node);
 char	*remove_quotes(char *arg);
 void	cmd_args_quote_removal(t_ASTNode *node);
 void	redir_paths_quote_removal(t_ASTNode *node);
+void	expand_quote_removal(t_ASTNode *node);
+
 #endif

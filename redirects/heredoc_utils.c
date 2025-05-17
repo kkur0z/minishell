@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/11 00:40:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 16:24:58 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 17:06:05 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static char	*expand_in_heredoc(char *heredoc_input, t_shell_state *shell_state)
 }
 
 void	heredoc_child_process(char *delimiter, bool is_quoted_delimiter,
-	int *pfd, t_shell_state *shell_state)
+		int *pfd, t_shell_state *shell_state)
 {
 	char				*line;
 	struct sigaction	sa_default;
@@ -75,7 +75,7 @@ void	heredoc_child_process(char *delimiter, bool is_quoted_delimiter,
 		line = readline("> ");
 		if (!line)
 			exit(0);
-		if (ft_strncmp(line, delimiter,ft_strlen(delimiter)) == 0)
+		if (ft_strncmp(line, delimiter, ft_strlen(delimiter)) == 0)
 		{
 			free(line);
 			break ;
@@ -95,6 +95,7 @@ int	handle_heredoc_exit_status(int status, int read_fd)
 	{
 		close(read_fd);
 		g_signal_status = SIGINT;
+		errno = EINTR;
 		rl_on_new_line();
 		rl_replace_line("", 0);
 		write(STDOUT_FILENO, "\n", 1);

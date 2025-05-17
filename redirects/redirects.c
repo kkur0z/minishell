@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:02:35 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 16:25:06 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 17:06:17 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,17 +17,17 @@ int	open_redirfile(t_redir_node *redir, t_shell_state *shell_state)
 	if (redir->type == REDIR_IN)
 		redir->file_fd = open(redir->filename, O_RDONLY);
 	else if (redir->type == REDIR_OUT)
-		redir->file_fd = open(redir->filename,
-				O_CREAT | O_WRONLY | O_TRUNC, 0644);
+		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_TRUNC,
+				0644);
 	else if (redir->type == REDIR_APP)
-		redir->file_fd = open(redir->filename,
-				O_CREAT | O_WRONLY | O_APPEND, 0644);
+		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_APPEND,
+				0644);
 	else if (redir->type == REDIR_HEREDOC)
-		redir->file_fd = read_heredoc(redir->delimiter,
-				redir->quoted_delimiter, shell_state);
+		redir->file_fd = read_heredoc(redir->delimiter, redir->quoted_delimiter,
+				shell_state);
 	else if (redir->type == REDIR_ERR)
-		redir->file_fd = open(redir->filename,
-				O_CREAT | O_WRONLY | O_TRUNC, 0644);
+		redir->file_fd = open(redir->filename, O_CREAT | O_WRONLY | O_TRUNC,
+				0644);
 	if (redir->file_fd == -1)
 	{
 		if (redir->type != REDIR_HEREDOC)
@@ -67,8 +67,8 @@ int	stash_fd(t_redir_node *redir, t_redirects *redirects)
 	return (0);
 }
 
-void	apply_redirections(t_ASTNode *cmd, t_redir_node **curr,
-	bool *error, t_shell_state *shell_state)
+void	apply_redirections(t_ASTNode *cmd, t_redir_node **curr, bool *error,
+		t_shell_state *shell_state)
 {
 	*curr = cmd->redirects->head;
 	while (*curr && !(*error))
@@ -105,7 +105,7 @@ int	redirects(t_ASTNode *cmd, t_shell_state *shell_state)
 	if (cmd->type != NODE_COMMAND || !cmd->redirects || !cmd->redirects->head)
 		return (0);
 	handle_heredoc(cmd, &curr, &error, shell_state);
-	if (g_signal_status == SIGINT)
+	if (errno == EINTR && g_signal_status == SIGINT)
 	{
 		shell_state->last_exit_status = 130;
 		error = true;

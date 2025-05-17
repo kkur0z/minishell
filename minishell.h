@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 16:23:57 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 17:03:35 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@
 # include <stdlib.h>
 # include <string.h>
 # include <sys/wait.h>
+# include <errno.h>
 # include <unistd.h>
 # include "defined.h"
 # include "expand/expand.h"

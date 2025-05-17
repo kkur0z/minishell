@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/11 00:40:04 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 16:04:17 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 16:24:58 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,7 +95,6 @@ int	handle_heredoc_exit_status(int status, int read_fd)
 	{
 		close(read_fd);
 		g_signal_status = SIGINT;
-		errno = EINTR;
 		rl_on_new_line();
 		rl_replace_line("", 0);
 		write(STDOUT_FILENO, "\n", 1);

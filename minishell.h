@@ -6,14 +6,13 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 15:35:32 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 16:23:57 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-# include <errno.h>
 # include <fcntl.h>
 # include <limits.h>
 # include <readline/history.h>

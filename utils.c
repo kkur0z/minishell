@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/05 16:10:51 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 01:24:34 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:34:21 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ int	parse_export(const char *input, char **key, char **value, bool *is_append)
 	key_len = extract_key(input, key, is_append);
 	if (!key_len || !is_valid_identifier(*key))
 	{
-		if (*key)
+		if (*key && key_len > 0)
 			free(*key);
 		return (0);
 	}

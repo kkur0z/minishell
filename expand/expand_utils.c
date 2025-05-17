@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   expand_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 02:28:48 by kkurose           #+#    #+#             */
 /*   Updated: 2025/05/17 03:05:40 by kkurose          ###   ########.fr       */
@@ -47,7 +47,7 @@ void	expand_variable_str(char **dst, char **rest,
 	char	*name;
 	char	*value;
 
-	name = calloc(1, sizeof(char));
+	name = ft_calloc(1, sizeof(char));
 	if (!name)
 	{
 		ft_putstr_fd("calloc", STDERR_FILENO);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/25 16:02:09 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 00:01:07 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/17 15:35:48 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,23 +24,6 @@
 
 # define SINGLE_QUOTE '\''
 # define DOUBLE_QUOTE '"'
-
-typedef enum e_TokenKind
-{
-	TK_WORD,
-	TK_OPERATOR,
-	TK_REDIRECTION,
-	TK_RESERVED,
-	TK_EOF
-}	t_TokenKind;
-
-typedef struct s_Token
-{
-	char			*word;
-	t_TokenKind		kind;
-	char			quote_type;
-	struct s_Token	*next;
-}	t_Token;
 
 // tokenizer_utils
 t_Token	*new_token(char *word, t_TokenKind kind, char quote_type);

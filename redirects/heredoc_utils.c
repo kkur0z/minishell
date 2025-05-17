@@ -3,7 +3,7 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/11 00:40:04 by kkurose           #+#    #+#             */
 /*   Updated: 2025/05/17 15:41:00 by kkurose          ###   ########.fr       */
@@ -40,7 +40,7 @@ static char	*expand_in_heredoc(char *heredoc_input, t_shell_state *shell_state)
 	if (!heredoc_input)
 		return (NULL);
 	p = heredoc_input;
-	expanded = calloc(1, sizeof(char));
+	expanded = ft_calloc(1, sizeof(char));
 	if (!expanded)
 	{
 		perror("malloc");
@@ -60,7 +60,7 @@ static char	*expand_in_heredoc(char *heredoc_input, t_shell_state *shell_state)
 }
 
 void	heredoc_child_process(char *delimiter, bool is_quoted_delimiter,
-	int *pfd, t_shell_state *shell_state)
+		int *pfd, t_shell_state *shell_state)
 {
 	char				*line;
 	struct sigaction	sa_default;

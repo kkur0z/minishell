@@ -6,40 +6,39 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 01:22:13 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/17 17:03:35 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
-typedef struct s_shell_state
-{
-	int							last_exit_status;
-	char						**env;
-}								t_shell_state;
-
+# include <fcntl.h>
+# include <limits.h>
+# include <readline/history.h>
+# include <readline/readline.h>
+# include <signal.h>
+# include <stdbool.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <string.h>
+# include <sys/wait.h>
+# include <errno.h>
+# include <unistd.h>
+# include "defined.h"
+# include "expand/expand.h"
 # include "libft.h"
 # include "parse/parser.h"
 # include "redirects/redirects.h"
 # include "signal/signal.h"
 # include "tokenize/tokenizer.h"
-# include "expand/expand.h"
-# include <errno.h>
-# include <limits.h>
-# include <readline/history.h>
-# include <readline/readline.h>
-# include <signal.h>
-# include <stdio.h>
-# include <stdlib.h>
-# include <sys/wait.h>
-# include <unistd.h>
 
 # define INTERACTIVE 0
 # define EXECUTING 1
 
 # define NUM_OPERATORS 11
 # define NUM_REDIR_SYMBOLS 5
+
 extern volatile sig_atomic_t	g_signal_status;
 
 char							*ft_strncpy(char *dst, const char *src,

@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../minishell.h"
 #include "parser.h"
 
 static char	**fill_cmd_args(t_Token **token, int count)
@@ -19,6 +18,8 @@ static char	**fill_cmd_args(t_Token **token, int count)
 	int		i;
 
 	args = malloc(sizeof(char *) * (count + 1));
+	if (!args)
+		return NULL;
 	i = 0;
 	while (*token && (*token)->kind == TK_WORD)
 	{

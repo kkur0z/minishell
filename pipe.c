@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pipe.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 21:39:14 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 18:28:08 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/18 23:57:48 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,13 +76,12 @@ int	close_pipe(int **pipefd, pid_t *pid)
 	close(pipefd[0][0]);
 	close(pipefd[0][1]);
 	waitpid(pid[0], &status, 0);
-	if (WIFEXITED(status) && WEXITSTATUS(status))
-		exit_flag = 1;
+	if (WEXITSTATUS(status))
+		exit_flag = WEXITSTATUS(status);
 	waitpid(pid[1], &status, 0);
-	if (WIFEXITED(status) && WEXITSTATUS(status))
-		exit_flag = 1;
+	if (WEXITSTATUS(status))
+		exit_flag = WEXITSTATUS(status);
 	free(pipefd[0]);
-	free(pipefd[1]);
 	return (exit_flag);
 }
 

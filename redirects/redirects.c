@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   redirects.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/26 17:02:35 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 17:06:17 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/19 07:31:36 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,7 +102,7 @@ int	redirects(t_ASTNode *cmd, t_shell_state *shell_state)
 	bool			error;
 
 	error = false;
-	if (cmd->type != NODE_COMMAND || !cmd->redirects || !cmd->redirects->head)
+	if (!cmd->redirects || !cmd->redirects->head)
 		return (0);
 	handle_heredoc(cmd, &curr, &error, shell_state);
 	if (errno == EINTR && g_signal_status == SIGINT)

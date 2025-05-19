@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 14:17:46 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 01:23:13 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/19 07:35:13 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,13 +36,15 @@ int	execute_ast(t_ASTNode *ast, t_shell_state *shell_state)
 
 	if (!ast)
 		return (0);
+	if (ast->type == NODE_REDIRECT)
+	{
+		redirects(ast, shell_state);
+		reset_redirects(ast, shell_state);
+	}
 	if (ast->type == NODE_COMMAND)
 		return (execute_command_node(ast, shell_state));
 	else if (ast->type == NODE_PIPE)
-	{
-		execute_pipe(ast, shell_state);
-		return (0);
-	}
+		return (execute_pipe(ast, shell_state), 0);
 	else if (ast->type == NODE_SEQUENCE)
 	{
 		res = execute_ast(ast->left, shell_state);

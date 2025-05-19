@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
+/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 10:10:05 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 18:39:22 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/19 07:35:39 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,17 +40,20 @@ t_ASTNode	*parse_command(t_Token **token)
 	redirects = NULL;
 	if (!token || !*token)
 		return (NULL);
-	pre_cmd_redirects = NULL;
-	redirects = NULL;
 	if ((*token)->kind == TK_REDIRECTION)
 		pre_cmd_redirects = parse_redirects(token);
 	if (!*token || (*token)->kind != TK_WORD)
 	{
-		if (pre_cmd_redirects)
-			free_redirects(&pre_cmd_redirects);
-		return (NULL);
+		if (!pre_cmd_redirects)
+			return (NULL);
+		return (new_ast_node(NODE_REDIRECT, NULL, pre_cmd_redirects));
 	}
-	args = fill_cmd_args(token, count_tokens(*token));
+	else
+	{
+		args = fill_cmd_args(token, count_tokens(*token));
+		if (!args)
+			return (free_redirects(&pre_cmd_redirects), NULL);
+	}
 	redirects = parse_redirects(token);
 	merge_redirects(&pre_cmd_redirects, &redirects);
 	return (new_ast_node(NODE_COMMAND, args, redirects));

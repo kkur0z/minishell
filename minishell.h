@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 18:28:58 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/20 22:36:31 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,6 @@
 
 # include <fcntl.h>
 # include <limits.h>
-# include <readline/history.h>
-# include <readline/readline.h>
 # include <signal.h>
 # include <stdbool.h>
 # include <stdio.h>
@@ -32,6 +30,8 @@
 # include "redirects/redirects.h"
 # include "signal/signal.h"
 # include "tokenize/tokenizer.h"
+# include <readline/history.h>
+# include <readline/readline.h>
 
 # define INTERACTIVE 0
 # define EXECUTING 1
@@ -54,6 +54,7 @@ int								node_command(t_ASTNode *cmd,
 									t_shell_state *shell_state);
 int								exit_command(char **args,
 									t_shell_state *shell_state);
+void							pwd_command(t_shell_state *shell_state);
 
 void							export_command(char **args,
 									t_shell_state *shell_state);

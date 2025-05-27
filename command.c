@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/20 22:36:21 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/27 14:18:04 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,6 +92,8 @@ static int	execute_builtin_or_external(char **args, t_shell_state *shell_state)
 		echo_command(args, shell_state);
 	else if (ft_strncmp(args[0], "pwd", 4) == 0)
 		pwd_command(shell_state);
+	else if (ft_strncmp(args[0], "expr", 5) == 0)
+		expr_command(args, shell_state);
 	else
 		execute_command(args, shell_state);
 	return (node_res);

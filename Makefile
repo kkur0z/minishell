@@ -14,6 +14,7 @@ SRCS		=	main.c\
 				env_add.c\
 				env_remove.c\
 				pwd_utils.c\
+				expr_utils.c\
 				pipe.c\
 				tokenize/is_valid_token_sequence.c\
 				tokenize/token_operator.c\

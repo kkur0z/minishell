@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/20 22:36:31 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/27 14:35:32 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,5 +93,6 @@ int								get_assignment_parts(const char *arg,
 void							free_redirects(t_redirects **redirects);
 void							free_ast(t_ASTNode **node);
 char							*join_path(const char *dir, const char *cmd);
+void	expr_command(char **args, t_shell_state *shell_state);
 
 #endif

@@ -6,11 +6,36 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 01:05:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 17:50:40 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/27 21:31:02 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+
+int	is_valid_identifier(const char *str)
+{
+	int	i;
+
+	if (!str || str[0] == '\0')
+		return (0);
+	if (!((str[0] >= 'A' && str[0] <= 'Z') || (str[0] >= 'a' && str[0] <= 'z')
+			|| (str[0] == '_')))
+	{
+		return (0);
+	}
+	i = 1;
+	while (str[i])
+	{
+		if (!((str[i] >= 'A' && str[i] <= 'Z') || (str[i] >= 'a'
+					&& str[i] <= 'z') || (str[i] >= '0' && str[i] <= '9')
+				|| str[i] == '_'))
+		{
+			return (0);
+		}
+		i++;
+	}
+	return (1);
+}
 
 void	free_env(char **env)
 {

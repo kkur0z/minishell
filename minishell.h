@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/27 14:35:32 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/27 21:33:01 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,12 @@ int								get_assignment_parts(const char *arg,
 void							free_redirects(t_redirects **redirects);
 void							free_ast(t_ASTNode **node);
 char							*join_path(const char *dir, const char *cmd);
-void	expr_command(char **args, t_shell_state *shell_state);
+void							expr_command(char **args, t_shell_state *shell_state);
+int								update_existing_var(char **env, const char *key,const char *val_str, bool is_append);
+int								handle_new_var(const char *key, const char *val_str,
+		t_shell_state *shell_state);
+char	*prepare_appended_value_entry(const char *current_env_str,
+		const char *key, const char *val_str);
+char	*prepare_set_value_entry(const char *key, const char *val_str);
 
 #endif

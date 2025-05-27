@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:48:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/16 16:50:22 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/27 21:31:31 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,27 +110,25 @@ void	print_env(char **env)
 	}
 }
 
-int	is_valid_identifier(const char *str)
+int	update_existing_var(char **env, const char *key, const char *val_str,
+		bool is_append)
 {
-	int	i;
+	char	*current_env_str;
+	char	*full_entry;
 
-	if (!str || str[0] == '\0')
-		return (0);
-	if (!((str[0] >= 'A' && str[0] <= 'Z') || (str[0] >= 'a' && str[0] <= 'z')
-			|| (str[0] == '_')))
+	current_env_str = *env;
+	if (is_append)
 	{
+		full_entry = prepare_appended_value_entry(current_env_str, key,
+				val_str);
+		if (full_entry == NULL && val_str == NULL)
+			return (1);
+	}
+	else
+		full_entry = prepare_set_value_entry(key, val_str);
+	if (!full_entry)
 		return (0);
-	}
-	i = 1;
-	while (str[i])
-	{
-		if (!((str[i] >= 'A' && str[i] <= 'Z') || (str[i] >= 'a'
-					&& str[i] <= 'z') || (str[i] >= '0' && str[i] <= '9')
-				|| str[i] == '_'))
-		{
-			return (0);
-		}
-		i++;
-	}
+	free(*env);
+	*env = full_entry;
 	return (1);
 }

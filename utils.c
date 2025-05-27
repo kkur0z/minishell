@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/05 16:10:51 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 18:28:12 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/27 21:12:22 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,28 +41,31 @@ static int	extract_key(const char *input, char **key, bool *is_append)
 	return (i);
 }
 
-static int	extract_value(const char *input, int key_len, char **value,
-		bool is_append)
+static int	extract_value(const char *input, int key_len_from_extract_key,
+		char **value, bool is_append)
 {
-	int	value_len;
+	const char	*value_ptr;
+	size_t		parsed_key_len;
 
-	if (input[key_len] != '=')
+	parsed_key_len = key_len_from_extract_key;
+	if (is_append)
+		parsed_key_len++;
+	if (input[parsed_key_len] != '=')
 	{
 		*value = NULL;
 		return (1);
 	}
-	if (is_append)
-		value_len = ft_strlen(input) - key_len - 2;
-	else
-		value_len = ft_strlen(input) - key_len - 1;
-	*value = malloc(sizeof(char) * (value_len + 1));
+	value_ptr = input + parsed_key_len + 1;
+	if (*value_ptr == '\\0')
+	{
+		*value = ft_strdup("");
+		if (!*value)
+			return (0);
+		return (1);
+	}
+	*value = ft_strdup(value_ptr);
 	if (!*value)
 		return (0);
-	if (is_append)
-		ft_strncpy(*value, &input[key_len + 2], value_len);
-	else
-		ft_strncpy(*value, &input[key_len + 1], value_len);
-	(*value)[value_len] = '\0';
 	return (1);
 }
 

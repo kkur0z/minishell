@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 01:13:57 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/27 21:27:58 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,46 @@ char	*ms_join_key_value(const char *key, const char *value_str)
 		ft_strncpy(result, key, key_len);
 		result[key_len] = '\0';
 	}
+	return (result);
+}
+
+static char	*clean_env_key(const char *key)
+{
+	char	*clean_key;
+	char	*plus_pos;
+
+	clean_key = ft_strdup(key);
+	if (!clean_key)
+		return (NULL);
+	plus_pos = ft_strchr(clean_key, '+');
+	if (plus_pos)
+		*plus_pos = '\0';
+	return (clean_key);
+}
+
+int	set_env_var(const char *key, const char *val_str,
+		t_shell_state *shell_state, bool is_append)
+{
+	char	*clean_key;
+	int		var_idx;
+	int		result;
+
+	clean_key = clean_env_key(key);
+	if (!clean_key)
+		return (0);
+	var_idx = find_env_var_index(shell_state->env, clean_key,
+			ft_strlen(clean_key));
+	if (shell_state->env && shell_state->env[var_idx])
+	{
+		if (!shell_state->env[var_idx])
+			result = 0;
+		else
+			result = update_existing_var(&shell_state->env[var_idx], clean_key,
+					val_str, is_append);
+	}
+	else
+		result = handle_new_var(clean_key, val_str, shell_state);
+	free(clean_key);
 	return (result);
 }
 

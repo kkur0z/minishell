@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 22:36:16 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/27 20:46:59 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/27 21:12:57 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,9 +50,9 @@ static int	perform_operation(int a, int b, const char *op)
 
 void	expr_command(char **args, t_shell_state *shell_state)
 {
-	int result;
-	int operand1;
-	int operand2;
+	int	result;
+	int	operand1;
+	int	operand2;
 
 	if (!args[1] || !args[2] || !args[3] || args[4])
 	{

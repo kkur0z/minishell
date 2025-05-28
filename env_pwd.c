@@ -28,7 +28,6 @@ void	update_pwd_vars(const char *current_pwd_val_to_set_as_oldpwd,
 		shell_state->last_exit_status = 0;
 		if (print_path)
 			ft_putendl_fd(new_pwd_buffer, STDOUT_FILENO);
-		free((void *)current_pwd_val_to_set_as_oldpwd);
 	}
 	else
 	{

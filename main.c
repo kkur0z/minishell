@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/18 16:20:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/19 04:38:22 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/27 22:28:28 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,10 +99,9 @@ int	main(int argc, char **argv, char **envp)
 	t_shell_state	shell_state;
 
 	shell_state.last_exit_status = 0;
-	shell_state.env = duplicate_env(envp);
-	if (!shell_state.env && envp && *envp)
+	if (initialize_environment(envp, &shell_state) == 0)
 	{
-		perror("minishell: environment duplication failed");
+		perror("minishell: environment initialization failed");
 		return (1);
 	}
 	set_signal(argc, argv);
@@ -114,6 +113,6 @@ int	main(int argc, char **argv, char **envp)
 			break ;
 	}
 	rl_clear_history();
-	free_env(shell_state.env);
+	free_env_list(shell_state.env_list);
 	return (shell_state.last_exit_status);
 }

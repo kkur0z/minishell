@@ -6,37 +6,57 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:18:53 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/09 16:23:47 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/28 11:46:53 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+static bool	extract_and_validate_var(char *arg, char *var_name_buf, int buf_len,
+		char **suffix_ptr)
+{
+	char	*end_brace;
+	int		var_len;
+
+	*suffix_ptr = NULL;
+	if (!(arg[0] == '$' && arg[1] == '{'))
+		return (false);
+	end_brace = ft_strchr(arg, '}');
+	if (!end_brace || end_brace <= arg + 2)
+		return (false);
+	var_len = end_brace - (arg + 2);
+	if (var_len <= 0 || var_len >= buf_len)
+		return (false);
+	ft_strncpy(var_name_buf, arg + 2, var_len);
+	var_name_buf[var_len] = '\0';
+	*suffix_ptr = end_brace + 1;
+	return (true);
+}
+
 static void	handle_echo_var_expansion(char **arg_ptr,
 		t_shell_state *shell_state)
 {
 	char	*original_arg;
-	char	*end;
-	int		var_len;
+	char	*suffix;
+	char	*value_str;
+	char	*expanded_arg;
 	char	var_name[256];
-	char	*env_val;
 
 	original_arg = *arg_ptr;
-	end = ft_strchr(original_arg, '}');
-	if (end != NULL && end > original_arg + 2)
+	if (extract_and_validate_var(original_arg, var_name, sizeof(var_name),
+			&suffix))
 	{
-		var_len = end - (original_arg + 2);
-		if (var_len < 255)
-		{
-			ft_strncpy(var_name, original_arg + 2, var_len);
-			var_name[var_len] = '\0';
-			env_val = find_env_var_in_state(shell_state->env, var_name);
-			free(original_arg);
-			if (env_val)
-				*arg_ptr = ft_strdup(env_val);
-			else
-				*arg_ptr = ft_strdup("");
-		}
+		value_str = get_replacement_value(var_name, shell_state);
+		expanded_arg = NULL;
+		if (value_str != NULL)
+			expanded_arg = ft_strjoin(value_str, suffix);
+		else
+			expanded_arg = ft_strdup(suffix);
+		free(original_arg);
+		if (expanded_arg)
+			*arg_ptr = expanded_arg;
+		else
+			*arg_ptr = ft_strdup("");
 	}
 }
 

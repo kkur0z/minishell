@@ -6,129 +6,116 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:48:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/27 21:31:31 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/28 11:47:36 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
+#include <stdio.h>
 
-char	**realloc_env(char **env, int new_size)
+void	print_export_format(t_shell_state *shell_state)
 {
-	char	**new_env;
-	int		i;
-	int		env_size;
+	t_env_var	*current;
 
-	env_size = 0;
-	while (env[env_size])
-		env_size++;
-	new_env = malloc((sizeof(char *) * (new_size + 1)));
-	if (!new_env)
-		return (NULL);
-	i = 0;
-	while (env[i] && i < env_size)
+	if (!shell_state || !shell_state->env_list)
+		return ;
+	current = shell_state->env_list;
+	while (current != NULL)
 	{
-		new_env[i] = ft_strdup(env[i]);
-		i++;
+		if (current->exported)
+		{
+			if (current->value)
+				printf("declare -x %s=\"%s\"\n", current->key, current->value);
+			else
+				printf("declare -x %s\n", current->key);
+		}
+		current = current->next;
 	}
-	while (i < new_size)
-	{
-		new_env[i] = NULL;
-		i++;
-	}
-	new_env[i] = NULL;
-	free_env(env);
-	return (new_env);
 }
 
-char	**duplicate_env(char **envp)
+char	*get_env_path(char *path_env, const char *cmd)
 {
-	char	**new_env;
-	int		len;
 	int		i;
+	char	*full_path;
+	char	**paths;
 
-	len = 0;
-	while (envp[len])
-		len++;
-	new_env = malloc(sizeof(char *) * (len + 1));
-	if (!new_env)
+	paths = ft_split(path_env, ':');
+	if (!paths)
 		return (NULL);
 	i = 0;
-	while (i < len)
+	while (paths[i])
 	{
-		new_env[i] = ft_strdup(envp[i]);
-		if (!new_env[i])
+		full_path = join_path(paths[i], cmd);
+		if (!full_path)
+			break ;
+		if (access(full_path, X_OK) == 0)
 		{
-			while (i-- && i > 0)
-				free(new_env[i]);
-			free(new_env);
-			return (NULL);
+			free_split(paths);
+			return (full_path);
 		}
+		free(full_path);
 		i++;
 	}
-	new_env[i] = NULL;
-	return (new_env);
-}
-
-char	*find_env_var_in_state(char **env_list, const char *var_name)
-{
-	size_t	var_name_len;
-	int		i;
-
-	if (!env_list || !var_name)
-	{
-		return (NULL);
-	}
-	var_name_len = ft_strlen(var_name);
-	if (var_name_len == 0)
-	{
-		return (NULL);
-	}
-	i = 0;
-	while (env_list[i] != NULL)
-	{
-		if (ft_strncmp(env_list[i], var_name, var_name_len) == 0
-			&& env_list[i][var_name_len] == '=')
-		{
-			return (env_list[i] + var_name_len + 1);
-		}
-		i++;
-	}
+	free_split(paths);
 	return (NULL);
 }
 
-void	print_env(char **env)
+int	parse_export(const char *input, char **key, char **value, bool *is_append)
+{
+	int	key_len;
+
+	*is_append = false;
+	key_len = extract_key(input, key, is_append);
+	if (!key_len || !is_valid_identifier(*key))
+	{
+		if (*key && key_len > 0)
+			free(*key);
+		return (0);
+	}
+	if (!extract_value(input, key_len, value, *is_append))
+	{
+		free(*key);
+		return (0);
+	}
+	return (1);
+}
+
+int	is_valid_identifier(const char *str)
 {
 	int	i;
 
-	if (!env)
-		return ;
-	i = 0;
-	while (env[i])
+	if (!str || str[0] == '\0')
+		return (0);
+	if (!((str[0] >= 'A' && str[0] <= 'Z') || (str[0] >= 'a' && str[0] <= 'z')
+			|| (str[0] == '_')))
 	{
-		printf("%s\n", env[i]);
+		return (0);
+	}
+	i = 1;
+	while (str[i])
+	{
+		if (!((str[i] >= 'A' && str[i] <= 'Z') || (str[i] >= 'a'
+					&& str[i] <= 'z') || (str[i] >= '0' && str[i] <= '9')
+				|| str[i] == '_'))
+		{
+			return (0);
+		}
 		i++;
 	}
+	return (1);
 }
 
-int	update_existing_var(char **env, const char *key, const char *val_str,
-		bool is_append)
+char	*get_replacement_value(const char *var_name, t_shell_state *shell_state)
 {
-	char	*current_env_str;
-	char	*full_entry;
+	t_env_var	*env_node;
 
-	current_env_str = *env;
-	if (is_append)
+	env_node = find_env_node(shell_state->env_list, (char *)var_name);
+	if (env_node)
 	{
-		full_entry = prepare_appended_value_entry(current_env_str, key,
-				val_str);
-		if (full_entry == NULL && val_str == NULL)
-			return (1);
+		if (env_node->value)
+			return (env_node->value);
+		else
+			return ("");
 	}
-	else
-		full_entry = prepare_set_value_entry(key, val_str);
-	if (!full_entry)
-		return (0);
-	free(*env);
-	*env = full_entry;
-	return (1);
+	return (NULL);
 }

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:24:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 17:04:24 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/28 11:16:44 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,31 +15,24 @@
 static const char	*get_cd_path(char **args, t_shell_state *shell_state,
 		int *print_path)
 {
-	const char	*path;
+	char	*allocated_path;
 
 	*print_path = 0;
-	if (!args[1] || (args[1] && ft_strncmp(args[1], "~", 1) == 0))
+	allocated_path = NULL;
+	if (!args[1] || (args[1] && args[1][0] == '~'))
 	{
-		path = find_env_var_in_state(shell_state->env, "HOME");
-		if (!path)
+		if ((args[1][1] == '\0' || args[1][1] == '/'))
 		{
-			ft_putstr_fd("minishell: cd: HOME not set\n", STDERR_FILENO);
-			return (shell_state->last_exit_status = 1, NULL);
+			allocated_path = get_path_for_home_dir(args, shell_state);
+			return (allocated_path);
 		}
 	}
-	else if (args[1] && ft_strncmp(args[1], "-", 1) == 0)
+	else if (args[1] && ft_strncmp(args[1], "-", 2) == 0)
 	{
-		path = find_env_var_in_state(shell_state->env, "OLDPWD");
-		if (!path)
-		{
-			ft_putstr_fd("minishell: cd: OLDPWD not set\n", STDERR_FILENO);
-			return (shell_state->last_exit_status = 1, NULL);
-		}
-		*print_path = 1;
+		allocated_path = get_path_for_oldpwd(shell_state, print_path);
+		return (allocated_path);
 	}
-	else
-		path = args[1];
-	return (path);
+	return (args[1]);
 }
 
 static int	change_directory(const char *path, t_shell_state *shell_state)
@@ -56,40 +49,53 @@ static int	change_directory(const char *path, t_shell_state *shell_state)
 	return (1);
 }
 
-static void	update_pwd_vars(const char *current_pwd, t_shell_state *shell_state,
-		int print_path)
+static char	*finalize_cd_path(const char *path_const, char **args,
+		t_shell_state *shell_state, char *pwd_to_free_on_error)
 {
-	char	new_pwd_buffer[4096];
+	char	*modifiable_path;
 
-	if (getcwd(new_pwd_buffer, sizeof(new_pwd_buffer)) != NULL)
+	if (path_const == args[1])
 	{
-		set_env_var("OLDPWD", current_pwd, shell_state, false);
-		set_env_var("PWD", new_pwd_buffer, shell_state, false);
-		shell_state->last_exit_status = 0;
-		if (print_path)
-			ft_putendl_fd(new_pwd_buffer, STDOUT_FILENO);
+		modifiable_path = ft_strdup(path_const);
+		if (!modifiable_path && path_const != NULL)
+		{
+			free(pwd_to_free_on_error);
+			perror("minishell: cd: ft_strdup error for path");
+			shell_state->last_exit_status = 1;
+			return (NULL);
+		}
 	}
 	else
 	{
-		ft_putstr_fd("minishell:", STDERR_FILENO);
-		ft_putstr_fd("cd: error retrieving current directory: getcwd: ",
-			STDERR_FILENO);
-		ft_putendl_fd(strerror(errno), STDERR_FILENO);
-		shell_state->last_exit_status = 1;
+		modifiable_path = (char *)path_const;
 	}
+	return (modifiable_path);
 }
 
 void	cd_command(char **args, t_shell_state *shell_state)
 {
-	const char	*path_to_cd;
+	const char	*path_to_cd_const;
+	char		*path_to_cd_modifiable;
 	char		*current_pwd_value;
 	int			print_path_after_success;
 
-	current_pwd_value = find_env_var_in_state(shell_state->env, "PWD");
-	path_to_cd = get_cd_path(args, shell_state, &print_path_after_success);
-	if (!path_to_cd)
+	current_pwd_value = get_current_pwd_value(shell_state);
+	path_to_cd_const = get_cd_path(args, shell_state,
+			&print_path_after_success);
+	if (!path_to_cd_const)
+	{
+		free(current_pwd_value);
 		return ;
-	if (change_directory(path_to_cd, shell_state))
+	}
+	path_to_cd_modifiable = finalize_cd_path(path_to_cd_const, args,
+			shell_state, current_pwd_value);
+	if (!path_to_cd_modifiable)
+		return ;
+	if (change_directory(path_to_cd_modifiable, shell_state))
+	{
 		update_pwd_vars(current_pwd_value, shell_state,
 			print_path_after_success);
+	}
+	free(current_pwd_value);
+	free(path_to_cd_modifiable);
 }

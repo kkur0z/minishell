@@ -6,20 +6,20 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 22:36:16 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/27 21:12:57 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/28 09:57:41 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-static int	handle_exit_status(const char *arg, t_shell_state *shell_state)
+static int	handle_exit_status(char *arg, t_shell_state *shell_state)
 {
 	if (ft_strcmp(arg, "$?") == 0)
 		return (shell_state->last_exit_status);
 	return (ft_atoi(arg));
 }
 
-static int	perform_operation(int a, int b, const char *op)
+static int	perform_operation(int a, int b, char *op)
 {
 	if (ft_strcmp(op, "+") == 0)
 		return (a + b);

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   quote_removal.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 16:06:48 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/17 03:04:25 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/28 16:51:59 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 
 void	cmd_args_quote_removal(t_ASTNode *node)
 {
-	int				i;
-	char			*new_arg;
+	int		i;
+	char	*new_arg;
 
 	if (!(node->args))
 		return ;
@@ -62,4 +62,9 @@ void	expand_quote_removal(t_ASTNode *node)
 		expand_quote_removal(node->left);
 	if (node->right)
 		expand_quote_removal(node->right);
+}
+
+bool	is_variable(char *s)
+{
+	return (s[0] == '$' && (ft_isalnum(s[1]) || s[1] == '_'));
 }

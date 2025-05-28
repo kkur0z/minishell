@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:18:53 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:46:53 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/28 17:53:23 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,12 +79,14 @@ char	*replace_exit_status(const char *src, int status)
 	char	*result;
 	char	*q;
 	char	*found;
+	int		all_size;
 
 	status_str = ft_itoa(status);
+	all_size = ft_strlen(src);
 	result = malloc(ft_strlen(src) + 20);
-	q = result;
 	if (!result || !status_str)
 		return (NULL);
+	q = result;
 	while (*src)
 	{
 		found = ft_strnstr(src, "$?", ft_strlen(src));
@@ -93,7 +95,7 @@ char	*replace_exit_status(const char *src, int status)
 		process_exit_status(&q, &src, status_str, found);
 	}
 	if (*src)
-		ft_strncpy(q, src, ft_strlen(src));
+		ft_strncpy(q, src, (all_size - 2 + ft_strlen(status_str)));
 	free(status_str);
 	return (result);
 }

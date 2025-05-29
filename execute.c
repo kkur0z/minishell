@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:22:28 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:49:36 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/29 23:34:21 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ static void	prepare_execution_data(char **args, t_shell_state *shell_state,
 		ft_putstr_fd(": command not found\n", STDERR_FILENO);
 		exit(127);
 	}
-	*exec_envp_out = convert_env_list_to_array(shell_state->env_list);
+	*exec_envp_out = convert_list_to_array(shell_state->env_list);
 	if (!(*exec_envp_out) && shell_state->env_list != NULL)
 	{
 		ft_putstr_fd("minishell: failed to ", STDERR_FILENO);

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:24:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:16:44 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/29 23:36:56 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,30 +72,54 @@ static char	*finalize_cd_path(const char *path_const, char **args,
 	return (modifiable_path);
 }
 
+static char	*resolve_cd_target_path(char **args, t_shell_state *shell_state,
+		char **out_current_pwd_value, int *out_print_path_flag)
+{
+	const char	*path_const;
+	char		*path_modifiable;
+
+	if (args[2])
+	{
+		ft_putendl_fd("minishell: cd: too many arguments", STDERR_FILENO);
+		shell_state->last_exit_status = 1;
+		*out_current_pwd_value = NULL;
+		return (NULL);
+	}
+	*out_current_pwd_value = get_pwd_value(shell_state);
+	path_const = get_cd_path(args, shell_state, out_print_path_flag);
+	if (!path_const)
+	{
+		if (*out_current_pwd_value)
+			free(*out_current_pwd_value);
+		*out_current_pwd_value = NULL;
+		return (NULL);
+	}
+	path_modifiable = finalize_cd_path(path_const, args, shell_state,
+			*out_current_pwd_value);
+	if (!path_modifiable)
+		return (NULL);
+	return (path_modifiable);
+}
+
 void	cd_command(char **args, t_shell_state *shell_state)
 {
-	const char	*path_to_cd_const;
-	char		*path_to_cd_modifiable;
-	char		*current_pwd_value;
-	int			print_path_after_success;
+	char	*path_to_cd;
+	char	*pwd_val_for_oldpwd;
+	int		print_path;
 
-	current_pwd_value = get_current_pwd_value(shell_state);
-	path_to_cd_const = get_cd_path(args, shell_state,
-			&print_path_after_success);
-	if (!path_to_cd_const)
+	path_to_cd = resolve_cd_target_path(args, shell_state, &pwd_val_for_oldpwd,
+			&print_path);
+	if (!path_to_cd)
 	{
-		free(current_pwd_value);
+		if (pwd_val_for_oldpwd)
+			free(pwd_val_for_oldpwd);
 		return ;
 	}
-	path_to_cd_modifiable = finalize_cd_path(path_to_cd_const, args,
-			shell_state, current_pwd_value);
-	if (!path_to_cd_modifiable)
-		return ;
-	if (change_directory(path_to_cd_modifiable, shell_state))
+	if (change_directory(path_to_cd, shell_state))
 	{
-		update_pwd_vars(current_pwd_value, shell_state,
-			print_path_after_success);
+		update_pwd_vars(pwd_val_for_oldpwd, shell_state, print_path);
 	}
-	free(current_pwd_value);
-	free(path_to_cd_modifiable);
+	if (pwd_val_for_oldpwd)
+		free(pwd_val_for_oldpwd);
+	free(path_to_cd);
 }

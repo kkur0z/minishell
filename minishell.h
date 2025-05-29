@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:48:28 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/29 23:37:04 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,13 +41,12 @@
 
 extern volatile sig_atomic_t	g_signal_status;
 
-// Enum for set_env_var modes
 typedef enum e_env_set_mode
 {
-	ENV_MODE_SET_ONLY,     // Normal set, no force export, no append
-	ENV_MODE_EXPORT,       // Set and force export, no append
-	ENV_MODE_APPEND,       // Append, no force export
-	ENV_MODE_APPEND_EXPORT // Append and force export
+	ENV_MODE_SET_ONLY,
+	ENV_MODE_EXPORT,
+	ENV_MODE_APPEND,
+	ENV_MODE_APPEND_EXPORT
 }								t_env_set_mode;
 
 char							*ft_strncpy(char *dst, const char *src,
@@ -64,7 +63,7 @@ void							add_env_node_to_list(t_env_var **list_head,
 									t_env_var *new_node);
 void							free_env_list(t_env_var *list_head);
 t_env_var						*find_env_node(t_env_var *list_head, char *key);
-char							**convert_env_list_to_array(t_env_var *env_list);
+char							**convert_list_to_array(t_env_var *env_list);
 
 int								initialize_environment(char **envp,
 									t_shell_state *shell_state);
@@ -109,9 +108,9 @@ void							set_signal(int argc, char **argv);
 void							sigint_handler(int signum);
 void							free_ast(t_ASTNode **node);
 void							free_redirects(t_redirects **redirects);
-void							update_pwd_vars(const char *current_pwd_val_to_set_as_oldpwd,
+void							update_pwd_vars(const char *to_set_oldpwd,
 									t_shell_state *shell_state, int print_path);
-char							*get_current_pwd_value(t_shell_state *shell_state);
+char							*get_pwd_value(t_shell_state *shell_state);
 char							*get_path_for_oldpwd(t_shell_state *shell_state,
 									int *print_path);
 char							*get_path_for_home_dir(char **args,

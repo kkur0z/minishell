@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 00:00:00 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:28:33 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/29 23:34:21 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static char	**free_array_on_error(char **array, int upto_index)
 	return (NULL);
 }
 
-char	**convert_env_list_to_array(t_env_var *env_list)
+char	**convert_list_to_array(t_env_var *env_list)
 {
 	t_env_var	*current;
 	char		**env_array;

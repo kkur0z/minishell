@@ -12,16 +12,15 @@
 
 #include "minishell.h"
 
-void	update_pwd_vars(const char *current_pwd_val_to_set_as_oldpwd,
-		t_shell_state *shell_state, int print_path)
+void	update_pwd_vars(const char *to_set_oldpwd, t_shell_state *shell_state,
+		int print_path)
 {
 	char	new_pwd_buffer[4096];
 
 	if (getcwd(new_pwd_buffer, sizeof(new_pwd_buffer)) != NULL)
 	{
-		if (current_pwd_val_to_set_as_oldpwd)
-			set_env_var("OLDPWD", current_pwd_val_to_set_as_oldpwd, shell_state,
-				ENV_MODE_EXPORT);
+		if (to_set_oldpwd)
+			set_env_var("OLDPWD", to_set_oldpwd, shell_state, ENV_MODE_EXPORT);
 		else
 			set_env_var("OLDPWD", "", shell_state, ENV_MODE_EXPORT);
 		set_env_var("PWD", new_pwd_buffer, shell_state, ENV_MODE_EXPORT);
@@ -39,7 +38,7 @@ void	update_pwd_vars(const char *current_pwd_val_to_set_as_oldpwd,
 	}
 }
 
-char	*get_current_pwd_value(t_shell_state *shell_state)
+char	*get_pwd_value(t_shell_state *shell_state)
 {
 	t_env_var	*pwd_node;
 	char		*current_pwd;

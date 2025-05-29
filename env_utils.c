@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:48:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:47:36 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/29 23:15:02 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -117,5 +117,5 @@ char	*get_replacement_value(const char *var_name, t_shell_state *shell_state)
 		else
 			return ("");
 	}
-	return (NULL);
+	return ("");
 }

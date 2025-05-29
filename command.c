@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:08:36 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/29 23:29:27 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,14 +79,40 @@ static int	execute_builtin_or_external(char **args, t_shell_state *shell_state)
 	return (node_res);
 }
 
+static char	**prepare_command_args(t_ASTNode *cmd)
+{
+	char	**args;
+	int		i;
+
+	args = cmd->args;
+	if (!args || !args[0])
+		return (NULL);
+	if (args[0][0] == '\0')
+	{
+		if (!args[1])
+			return (NULL);
+		i = 0;
+		free(args[0]);
+		while (args[i + 1])
+		{
+			args[i] = args[i + 1];
+			i++;
+		}
+		args[i] = NULL;
+		if (!args[0] || args[0][0] == '\0')
+			return (NULL);
+	}
+	return (args);
+}
+
 int	node_command(t_ASTNode *cmd, t_shell_state *shell_state)
 {
 	char	**args;
 	int		node_res;
 	int		assignment_handler_res;
 
-	args = cmd->args;
-	if (!args || !args[0])
+	args = prepare_command_args(cmd);
+	if (!args)
 		return (0);
 	assignment_handler_res = try_handle_env_assignment(cmd, shell_state);
 	if (assignment_handler_res >= 0)

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 16:06:48 by kkurose           #+#    #+#             */
-/*   Updated: 2025/05/28 16:51:59 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/28 23:15:28 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,5 +66,11 @@ void	expand_quote_removal(t_ASTNode *node)
 
 bool	is_variable(char *s)
 {
-	return (s[0] == '$' && (ft_isalnum(s[1]) || s[1] == '_'));
+	if (!s || s[0] != '$')
+		return (false);
+	if (s[1] == '\0')
+		return (false);
+	if (s[1] == '?' || ft_isalnum(s[1]) || s[1] == '_')
+		return (true);
+	return (false);
 }

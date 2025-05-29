@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:21:33 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/09 16:21:58 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/29 21:05:11 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	exit_command(char **args, t_shell_state *shell_state)
 			ft_putstr_fd("minishell: exit: ", STDERR_FILENO);
 			ft_putstr_fd(args[1], STDERR_FILENO);
 			ft_putendl_fd(": numeric argument required", STDERR_FILENO);
-			shell_state->last_exit_status = 255;
+			shell_state->last_exit_status = 2;
 			return (-1);
 		}
 		if (args[2])

@@ -6,18 +6,20 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 14:55:01 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/17 15:23:57 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/29 23:32:35 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef DEFINED_H
 # define DEFINED_H
 
-typedef struct s_shell_state
+typedef struct s_env_var
 {
-	int		last_exit_status;
-	char	**env;
-}			t_shell_state;
+	char				*key;
+	char				*value;
+	bool				exported;
+	struct s_env_var	*next;
+}						t_env_var;
 
 # define MAX_FD_TRACKED 10
 
@@ -58,6 +60,15 @@ typedef struct s_redirects
 	bool				fd_stash_status[MAX_FD_TRACKED];
 }						t_redirects;
 
+typedef struct s_shell_state
+{
+	t_env_var			*env_list;
+	int					last_exit_status;
+	int					original_stdin;
+	int					original_stdout;
+	t_redirects			*redirects;
+}						t_shell_state;
+
 typedef struct s_ASTNode
 {
 	t_NodeType			type;
@@ -74,14 +85,14 @@ typedef enum e_TokenKind
 	TK_REDIRECTION,
 	TK_RESERVED,
 	TK_EOF
-}	t_TokenKind;
+}						t_TokenKind;
 
 typedef struct s_Token
 {
-	char			*word;
-	t_TokenKind		kind;
-	char			quote_type;
-	struct s_Token	*next;
-}	t_Token;
+	char				*word;
+	t_TokenKind			kind;
+	char				quote_type;
+	struct s_Token		*next;
+}						t_Token;
 
 #endif

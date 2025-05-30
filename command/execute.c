@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:22:28 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/30 19:04:02 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:44:57 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 #include <sys/stat.h>
 
 static void	prepare_execution_data(char **args, t_shell_state *shell_state,
@@ -61,7 +61,7 @@ void	execute_child_process(char **args, t_shell_state *shell_state)
 	char		*full_path;
 	char		**exec_envp;
 	struct stat	st;
-
+	
 	prepare_execution_data(args, shell_state, &full_path, &exec_envp);
 	if (execve(full_path, args, exec_envp) == -1)
 	{
@@ -83,6 +83,7 @@ void	execute_child_process(char **args, t_shell_state *shell_state)
 		}
 		handle_execve_error(full_path, args, exec_envp);
 	}
+	
 }
 
 static void	handle_parent_process(pid_t pid, t_shell_state *shell_state)

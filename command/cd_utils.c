@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:24:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/29 23:36:56 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:33:07 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 static const char	*get_cd_path(char **args, t_shell_state *shell_state,
 		int *print_path)

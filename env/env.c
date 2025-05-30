@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/09 15:08:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:18:40 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:22:15 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 #include <stdio.h>
 
 char	*ms_join_key_value(const char *key, const char *value_str)

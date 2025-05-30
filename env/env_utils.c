@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/03/24 16:48:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/29 23:15:02 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:22:13 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 #include <stdio.h>
 
 void	print_export_format(t_shell_state *shell_state)

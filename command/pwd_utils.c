@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/20 22:25:36 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/27 23:10:07 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:33:48 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 void	pwd_command(t_shell_state *shell_state)
 {

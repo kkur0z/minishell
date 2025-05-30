@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/05 16:10:51 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:48:06 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:33:57 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 void	free_pipes(int **pipefd, int upto)
 {

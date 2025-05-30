@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 01:09:16 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:14:50 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:21:52 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 static char	*calculate_new_value_for_existing(t_env_var *env_node,
 		const char *value_str, bool is_append_mode)

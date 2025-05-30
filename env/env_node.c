@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 11:26:38 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:27:29 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:22:04 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 static int	populate_env_node_strings(t_env_var *node, const char *key,
 		const char *value)

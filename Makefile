@@ -1,26 +1,26 @@
 NAME		=	minishell
 
 SRCS		=	main.c\
-				main_utils.c\
-				utils.c\
-				execute.c\
-				execute_utils.c\
-				command.c\
-				command_utils.c\
-				echo_utils.c\
-				exit_utils.c\
-				cd_utils.c\
-				env.c\
-				env_utils.c\
-				env_add.c\
-				env_remove.c\
-				env_list_utils.c\
-				env_pwd.c\
-				env_node.c\
-				pwd_utils.c\
-				expr_utils.c\
-				env_init.c\
-				pipe.c\
+				command/main_utils.c\
+				command/utils.c\
+				command/execute.c\
+				command/execute_utils.c\
+				command/command.c\
+				command/command_utils.c\
+				command/echo_utils.c\
+				command/exit_utils.c\
+				command/cd_utils.c\
+				command/pwd_utils.c\
+				command/expr_utils.c\
+				command/pipe.c\
+				env/env.c\
+				env/env_utils.c\
+				env/env_add.c\
+				env/env_remove.c\
+				env/env_list_utils.c\
+				env/env_pwd.c\
+				env/env_node.c\
+				env/env_init.c\
 				tokenize/is_valid_token_sequence.c\
 				tokenize/token_operator.c\
 				tokenize/token_redirect.c\

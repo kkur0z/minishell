@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:21:33 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/29 21:05:11 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:33:32 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 static int	ft_str_is_numeric(const char *str)
 {

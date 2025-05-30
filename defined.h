@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 14:55:01 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/29 23:32:35 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:29:56 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,14 @@ typedef struct s_env_var
 }						t_env_var;
 
 # define MAX_FD_TRACKED 10
+
+typedef enum e_env_set_mode
+{
+	ENV_MODE_SET_ONLY,
+	ENV_MODE_EXPORT,
+	ENV_MODE_APPEND,
+	ENV_MODE_APPEND_EXPORT
+}						t_env_set_mode;
 
 typedef enum e_NodeType
 {

@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 00:00:00 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/29 23:34:21 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:22:01 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 static int	count_exported_vars(t_env_var *env_list)
 {

@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/17 01:05:07 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:25:13 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:22:10 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 static void	remove_env_variable_from_list(char *var_name,
 		t_shell_state *shell_state)

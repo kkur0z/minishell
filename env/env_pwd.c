@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 void	update_pwd_vars(const char *to_set_oldpwd, t_shell_state *shell_state,
 		int print_path)

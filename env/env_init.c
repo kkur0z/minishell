@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/28 11:36:00 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/28 11:47:23 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:21:56 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 static t_env_var	*create_kv_node(char *env_entry, char *eq_ptr)
 {

@@ -6,14 +6,12 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/15 10:48:59 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/30 19:02:56 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:33:15 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 #include <sys/stat.h>
-
-
 
 static int	handle_dot_open_read_checks(char *filename, int fd,
 		t_shell_state *shell_state)

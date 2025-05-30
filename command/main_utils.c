@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
+/*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 14:17:46 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/30 02:13:03 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:33:39 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 static int	execute_command_node(t_ASTNode *ast, t_shell_state *shell_state)
 {

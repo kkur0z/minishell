@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/30 19:02:49 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/30 19:03:13 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:42:31 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 static int	handle_parse_error(int parse_res_val, char *key, char *value,
 		t_shell_state *shell_state)
@@ -56,6 +56,7 @@ int	handle_dot_stat_failure(char *filename, t_shell_state *shell_state)
 {
 	ft_putstr_fd("bash: .: ", STDERR_FILENO);
 	ft_putstr_fd(filename, STDERR_FILENO);
+
 	if (errno == ENOENT)
 		ft_putstr_fd(": No such file or directory\n", STDERR_FILENO);
 	else if (errno == EACCES)

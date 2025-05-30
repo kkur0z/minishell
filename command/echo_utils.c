@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:18:53 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/29 00:16:14 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:33:20 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 #include <stdbool.h>
 #include <stdlib.h>
 #include <unistd.h>

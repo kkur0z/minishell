@@ -6,11 +6,11 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 19:05:33 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/30 19:04:06 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:33:25 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 char	*join_path(const char *dir, const char *cmd)
 {

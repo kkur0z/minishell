@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 16:24:23 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/30 19:33:07 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 21:23:46 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,12 @@ static const char	*get_cd_path(char **args, t_shell_state *shell_state,
 
 	*print_path = 0;
 	allocated_path = NULL;
-	if (!args[1] || (args[1] && args[1][0] == '~'))
+	if (!args[1])
+	{
+		allocated_path = get_path_for_home_dir(args, shell_state);
+		return (allocated_path);
+	}
+	else if (args[1][0] == '~')
 	{
 		if ((args[1][1] == '\0' || args[1][1] == '/'))
 		{
@@ -72,19 +77,12 @@ static char	*finalize_cd_path(const char *path_const, char **args,
 	return (modifiable_path);
 }
 
-static char	*resolve_cd_target_path(char **args, t_shell_state *shell_state,
+static char	*resolve_cd(char **args, t_shell_state *shell_state,
 		char **out_current_pwd_value, int *out_print_path_flag)
 {
 	const char	*path_const;
 	char		*path_modifiable;
 
-	if (args[2])
-	{
-		ft_putendl_fd("minishell: cd: too many arguments", STDERR_FILENO);
-		shell_state->last_exit_status = 1;
-		*out_current_pwd_value = NULL;
-		return (NULL);
-	}
 	*out_current_pwd_value = get_pwd_value(shell_state);
 	path_const = get_cd_path(args, shell_state, out_print_path_flag);
 	if (!path_const)
@@ -104,22 +102,28 @@ static char	*resolve_cd_target_path(char **args, t_shell_state *shell_state,
 void	cd_command(char **args, t_shell_state *shell_state)
 {
 	char	*path_to_cd;
-	char	*pwd_val_for_oldpwd;
+	char	*oldpwd;
 	int		print_path;
 
-	path_to_cd = resolve_cd_target_path(args, shell_state, &pwd_val_for_oldpwd,
-			&print_path);
-	if (!path_to_cd)
+	if (args[1] != NULL && args[2] != NULL)
 	{
-		if (pwd_val_for_oldpwd)
-			free(pwd_val_for_oldpwd);
+		ft_putendl_fd("minishell: cd: too many arguments", STDERR_FILENO);
+		shell_state->last_exit_status = 1;
 		return ;
 	}
-	if (change_directory(path_to_cd, shell_state))
+	else
 	{
-		update_pwd_vars(pwd_val_for_oldpwd, shell_state, print_path);
+		path_to_cd = resolve_cd(args, shell_state, &oldpwd, &print_path);
+		if (!path_to_cd)
+		{
+			if (oldpwd)
+				free(oldpwd);
+			return ;
+		}
 	}
-	if (pwd_val_for_oldpwd)
-		free(pwd_val_for_oldpwd);
+	if (change_directory(path_to_cd, shell_state))
+		update_pwd_vars(oldpwd, shell_state, print_path);
+	if (oldpwd)
+		free(oldpwd);
 	free(path_to_cd);
 }

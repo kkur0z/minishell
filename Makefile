@@ -6,6 +6,7 @@ SRCS		=	main.c\
 				execute.c\
 				execute_utils.c\
 				command.c\
+				command_utils.c\
 				echo_utils.c\
 				exit_utils.c\
 				cd_utils.c\

@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/16 19:05:33 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/16 19:31:13 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:04:06 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,4 +53,20 @@ void	free_split(char **array_string)
 		i++;
 	}
 	free(array_string);
+}
+
+char	*find_command_path(const char *cmd, t_shell_state *shell_state)
+{
+	char		*path_env_value;
+	t_env_var	*path_node;
+
+	if (!cmd || !*cmd)
+		return (NULL);
+	if (ft_strchr(cmd, '/') && access(cmd, X_OK) == 0)
+		return (ft_strdup(cmd));
+	path_node = find_env_node(shell_state->env_list, "PATH");
+	if (!path_node || !path_node->value || !path_node->exported)
+		return (NULL);
+	path_env_value = path_node->value;
+	return (get_env_path(path_env_value, cmd));
 }

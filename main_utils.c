@@ -6,7 +6,7 @@
 /*   By: kkurose <kkurose@student.42tokyo.jp>       +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/09 14:17:46 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/19 07:35:13 by kkurose          ###   ########.fr       */
+/*   Updated: 2025/05/30 02:13:03 by kkurose          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ void	free_redirects(t_redirects **redirects)
 	while (curr)
 	{
 		next = curr->next;
+		if (curr->file_fd != -1)
+			close(curr->file_fd);
 		if (curr->filename)
 			free(curr->filename);
 		if (curr->delimiter)

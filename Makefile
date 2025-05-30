@@ -41,8 +41,8 @@ SRCS		=	main.c\
 				signal/signal.c\
 				signal/signal_child.c
 
-
-OBJS 		=	$(SRCS:.c=.o)
+OBJ_DIR		=	objs
+OBJS 		=	$(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 
 
 LIBFT_DIR = libft/
@@ -63,11 +63,12 @@ $(NAME): $(OBJS) $(LIBFT)
 $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR)
 
-%.o: %.c
+$(OBJ_DIR)/%.o: %.c
+	@mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(LIBFT_INC) -c $< -o $@
-	
+
 clean:
-	$(RM) $(OBJS)
+	$(RM) -r $(OBJ_DIR)
 	$(MAKE) -C $(LIBFT_DIR) clean
 
 fclean: clean

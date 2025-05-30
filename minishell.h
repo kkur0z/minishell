@@ -6,7 +6,7 @@
 /*   By: lchuang <lchuang@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/01/07 21:54:52 by lchuang           #+#    #+#             */
-/*   Updated: 2025/05/29 23:37:04 by lchuang          ###   ########.fr       */
+/*   Updated: 2025/05/30 19:05:27 by lchuang          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -124,4 +124,11 @@ int								extract_key(const char *input, char **key,
 int								extract_value(const char *input,
 									int key_len_from_extract_key, char **value,
 									bool is_append);
+int								handle_dot_stat_failure(char *filename,
+									t_shell_state *shell_state);
+
+int								try_handle_env_assignment(t_ASTNode *cmd,
+									t_shell_state *shell_state);
+char							*find_command_path(const char *cmd,
+									t_shell_state *shell_state);
 #endif

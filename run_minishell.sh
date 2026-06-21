@@ -1,1 +1,0 @@
-valgrind --leak-check=full --track-fds=yes --suppressions=minishell.supp --trace-children=yes -q ./minishell

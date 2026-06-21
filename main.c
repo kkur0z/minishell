@@ -108,11 +108,13 @@ int	main(int argc, char **argv, char **envp)
 	while (1)
 	{
 		g_signal_status = INTERACTIVE;
+# ifndef READLINE_APPLE
 		rl_done = 0;
+# endif
 		if (process_input(&shell_state))
 			break ;
 	}
-	rl_clear_history();
+	clear_history();
 	free_env_list(shell_state.env_list);
 	return (shell_state.last_exit_status);
 }

@@ -17,13 +17,13 @@ volatile sig_atomic_t	g_signal_status = 0;
 
 void	sigint_handler(int signum)
 {
-	extern int	rl_done;
-
 	write(STDOUT_FILENO, "\n", 1);
 	rl_on_new_line();
+# ifndef READLINE_APPLE
 	rl_replace_line("", 0);
 	rl_redisplay();
 	rl_done = true;
+# endif
 	g_signal_status = signum;
 }
 

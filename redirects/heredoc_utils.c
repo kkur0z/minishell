@@ -97,7 +97,9 @@ int	handle_heredoc_exit_status(int status, int read_fd)
 		g_signal_status = SIGINT;
 		errno = EINTR;
 		rl_on_new_line();
+# ifndef READLINE_APPLE
 		rl_replace_line("", 0);
+# endif
 		write(STDOUT_FILENO, "\n", 1);
 		return (-1);
 	}

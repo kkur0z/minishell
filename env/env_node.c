@@ -71,7 +71,7 @@ void	add_env_node_to_list(t_env_var **list_head, t_env_var *new_node)
 t_env_var	*find_env_node(t_env_var *list_head, char *key)
 {
 	t_env_var	*current;
-	int			key_len;
+	size_t		key_len;
 
 	if (!key)
 		return (NULL);

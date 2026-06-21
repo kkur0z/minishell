@@ -1,58 +1,149 @@
-# Done
-### 1.split_input("aaa bbb"->"aaa","bbb)
-- 2/9update　＊libftであり、、、ft_splitです
+# Minishell
 
-### 2.command:pwd,ls,cat... (fork,execvp使い)
+日本語版: [README.ja.md](README.ja.md)
 
-- fork(),execvp()について(2/9update　＊PS使えない)
-pipexであり
+Minishell is a small interactive shell written in C for the 42 curriculum. It implements a Bash-like prompt with command execution, environment handling, redirections, pipes, quoting, expansion, and the required built-in commands from the project subject.
 
-- fork()、waitpid()(一緒に使う)
+## Features
 
-- execl() execlp() execle() execv() execvp() execve()
-六兄弟！！
-42で使えますのは　execve　！
+- Interactive prompt using GNU Readline, with command history.
+- External command execution through `PATH`, relative paths, and absolute paths.
+- Built-ins: `echo -n`, `cd`, `pwd`, `export`, `unset`, `env`, and `exit`.
+- Environment variable management and expansion, including `$?`.
+- Quote handling for single quotes and double quotes.
+- Redirections: `<`, `>`, `>>`, `<<`, and implemented stderr redirection with `2>`.
+- Pipes with `|`.
+- Command sequences with `;`.
+- Signal behavior for `Ctrl-C`, `Ctrl-D`, and `Ctrl-\` in interactive mode.
 
-* access(cmd, X_OK) == 0 できるか？確認用
-* F_OK → ある？
-* R_OK → 読める？
-* W_OK → 書ける？
-* X_OK → できる？
+## Prerequisites
 
+- `cc`
+- `make`
+- GNU Readline development library
+- Git submodule support
 
-### 3.command:exit(breakすればいい)
-### 4.command:cd(chdir,getenv使い)
-### 5.環境変数
-1. print command:export
-2. set (change or add) command: export aaa=123
-3. del command: unset aaa
+On macOS, the Makefile defaults to the system Readline compatibility layer. If you want to build against Homebrew Readline, install it first and use `READLINE=brew`.
 
-- export key=valueって, keyの最初の文字は必ず 英字 or _
+On Linux, install the Readline development package, for example:
 
-### 6.command: ls|grep txt
-### 7.command: ls|grep txt|sort|wc -l
+```sh
+sudo apt-get install libreadline-dev
+```
 
-- fork(),waitpid()
-- pipe(),close(),dup2()
+## Installation
 
-<br>
+Clone the repository and initialize its submodules:
 
-### 8. Parser
-- Tree型で構文解析しました
-  - 例: `cat < file1 | grep a | wc -l > file2 > file3 ; echo a | grep a; echo b`
-  - ![Syntax Tree Structure](img/syntax_tree.png)
-- redirectの対象を格納する構造体s_redirectを作りました
-  - 各 `ASTNode`は`t_redirect *redirects`を保持していて、`e_NodeType`が`COMMAND`であればredirectの対象を格納します
-- quote(`'`&`"`)を取り除くquote_removalを実装しました
-  - 例: `echo "hello world" > outfile.txt ` 
-  - ![Redirect](img/redirect.png)
-# In Progress
-### command: echo hello > file.txt
-### command: ls && echo success , false || echo failed
+```sh
+git clone <repository-url>
+cd minishell
+git submodule update --init --recursive
+```
 
-<br>
+Build the shell:
 
-# To Do
+```sh
+make
+```
 
-### norminette check
-### valgrind check
+macOS with Homebrew Readline:
+
+```sh
+make READLINE=brew
+```
+
+If Homebrew installed Readline in a non-standard location, pass the prefix explicitly:
+
+```sh
+make READLINE=brew BREW_READLINE_PREFIX=/path/to/readline
+```
+
+## Usage
+
+Start the shell:
+
+```sh
+./minishell
+```
+
+Example commands to try:
+
+```sh
+pwd
+echo hello world
+echo "$HOME"
+echo $?
+ls -la | grep minishell
+cat < infile > outfile
+cat << EOF
+hello from heredoc
+EOF
+export NAME=minishell
+env
+cd ..
+exit
+```
+
+## Development Workflow
+
+Common Makefile targets:
+
+```sh
+make
+make clean
+make fclean
+make re
+```
+
+Readline selection is controlled by the `READLINE` Makefile variable:
+
+- `READLINE=apple`: macOS default.
+- `READLINE=brew`: macOS with Homebrew Readline.
+- `READLINE=linux`: Linux default.
+
+## Testing and Checks
+
+There is no committed automated test command in this repository. Useful local checks are:
+
+```sh
+make
+norminette
+```
+
+For memory checks, use Valgrind on Linux. Readline may report its own reachable allocations; focus on leaks from this project code.
+
+## Project Structure
+
+```text
+.
+|-- Makefile
+|-- main.c
+|-- minishell.h
+|-- defined.h
+|-- command/    # built-ins and command execution
+|-- env/        # environment list and export/env/unset helpers
+|-- expand/     # variable expansion and quote removal
+|-- parse/      # AST parser
+|-- redirects/  # redirection and heredoc handling
+|-- signal/     # interactive and child signal handling
+|-- tokenize/   # lexer/tokenizer
+`-- libft/      # required libft submodule
+```
+
+## Troubleshooting
+
+If `make` fails with `libft.h` not found, initialize the submodule:
+
+```sh
+git submodule update --init --recursive
+```
+
+If Readline is not found on macOS, try the Homebrew configuration:
+
+```sh
+brew install readline
+make READLINE=brew
+```
+
+If `make` still cannot locate Homebrew Readline, pass `BREW_READLINE_PREFIX` as shown in the installation section.

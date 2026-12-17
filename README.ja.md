@@ -1,5 +1,6 @@
 # Minishell
 
+Repository Link: [here](https://github.com/kkur0z/minishell)
 English: [README.md](README.md)
 
 Minishell は、42 カリキュラムの課題として C で実装した小さな対話型 shell です。Bash に近いプロンプトを持ち、コマンド実行、環境変数、リダイレクト、パイプ、クォート、展開、課題で求められる built-in commands を扱います。

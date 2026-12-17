@@ -1,5 +1,6 @@
 # Minishell
 
+Repository Link: [here](https://github.com/kkur0z/minishell)
 日本語版: [README.ja.md](README.ja.md)
 
 Minishell is a small interactive shell written in C for the 42 curriculum. It implements a Bash-like prompt with command execution, environment handling, redirections, pipes, quoting, expansion, and the required built-in commands from the project subject.
